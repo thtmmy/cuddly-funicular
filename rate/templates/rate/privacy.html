@@ -1,0 +1,694 @@
+  
+<!DOCTYPE html>
+{% load static %}
+{%  block content %}
+<html lang="en">
+
+
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- Meta -->
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bitcoin is the currency of the future & tradovamarkets  is the largest cloud mining company on the market. Mine bitcoin through the cloud, get started today!" />
+<link rel="canonical" href="{% url 'index' %}" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Home - tradovamarkets" />
+<meta property="og:description" content="Bitcoin is the currency of the future & tradovamarkets  is the largest cloud mining company on the market. Mine bitcoin through the cloud, get started today!" />
+<meta property="og:url" content="../{% url 'index' %}" />
+<meta property="og:site_name" content="tradovamarkets" />
+<meta property="og:image" content="{% static 'img/og.png' %}" />
+<meta name="twitter:image" content="{% static 'img/og.png' %}" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@Zenthor" />
+<meta name="twitter:description" content="Bitcoin is the currency of the future & tradovamarkets is the largest cloud mining company on the market. Mine bitcoin through the cloud, get started today!" />
+<meta name="twitter:title" content="Home - tradovamarkets" />
+
+
+<!-- SITE TITLE -->
+<title>Privacy Policy - tradovamarkets</title>
+<!-- Favicon Icon -->
+<link rel="shortcut icon" type="image/png" href="{% static 'img/favicon.png' %}">
+    <!-- favicon -->
+    
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+   
+ 
+
+
+<!-- Font Awesome CSS -->
+<link rel="stylesheet" href="{% static 'css/font-awesome.css' %}" >
+<link rel="stylesheet" href="{% static 'css/ionicons.css' %}" >
+
+    <link rel="stylesheet" href="{% static 'css/nice-select.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+<!-- Latest Bootstrap min CSS -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+
+<!-- Magnific Popup CSS -->
+<link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+<link rel="stylesheet" href="{% static 'css/spop.css' %}">
+
+   <link href="{% static 'css/wa.css' %}" rel="stylesheet" type="text/css">
+<!-- Latest jQuery --> 
+<script src="{% static 'js/jquery-3.js' %}"></script> 
+    <script src="{% static 'js/jquery.validate.min.js' %}"></script> 
+   
+  <style>
+ #gt_float_wrapper{
+bottom:80px !important;
+left: 0px !important;
+z-index:1000 !important;
+}
+.gt-lang-code{
+display:none;
+}
+.swal2-popup{
+font-size:16px;
+}
+.header .navigation .navbar ul > li{
+width:auto;
+}
+.btn-primary{
+background-image: linear-gradient(to right, #ff6600 0%,#ff8c40 51%,#ff6600);
+border:none;
+}
+.thumb {
+  height: 32px;
+  width: 32px;
+  border-radius: 50px;
+  border: 1px solid;
+  display: inline-block;
+  margin-right: 7px;
+  background: none;
+  color: #fff;
+  text-align: center;
+  padding: 3px 0;
+}
+.dark .thumb {
+  height: 32px;
+  width: 32px;
+  border-radius: 50px;
+  border: 1px solid;
+  display: inline-block;
+  margin-right: 7px;
+  background: none;
+  color: inherit;
+  text-align: center;
+  padding: 3px 0;
+}
+.thumb i {
+  font-size: 18px;
+  line-height: 1.3;
+}
+.dark .thumb i {
+  font-size: 18px;
+  line-height: 1.3;
+}
+@media only screen and (max-width: 991px) {
+  .signin-btn {
+    position: absolute;
+    right: 73px;
+    top: 15px;
+  }
+}
+.py-14{
+margin-top: 28px;
+}
+.py-md-16{
+margin-top:32px;
+}
+.header .navigation .navbar .collapse {
+  justify-content: flex-start;
+}
+.header .navigation .navbar ul > li > a, .signin-btn a {
+color: #fff;
+}
+.navbar-light .navbar-nav .nav-link:focus, .navbar-light .navbar-nav .nav-link:hover {
+  color: rgba(255,255,255,.7);
+}
+.navbar-toggler {
+  background: #fff;
+}
+.navbar-light .navbar-toggler {
+  color: rgba(255,255,255,.55) !important;
+}
+.avatar-lg{
+width: 100px;
+height: 100px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+}
+.avatar-sm{
+width: 30px;
+height: 30px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+vertical-align:middle;
+}
+.avatar-md{
+width: 60px;
+height: 60px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+}
+
+ .green{
+		  background: #26de81;
+		color: #fff;
+		padding: 7px 15px;
+		font-size:small; 
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px; 
+	
+	  }
+	  .red{
+		background: #ff231f;
+		color: #fff;
+		padding: 7px 15px;
+		font-size:small;
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px;
+		
+	  }
+	  .mr-5{
+	  margin-right:5px;
+	  }
+	  .x-small{
+	  	font-size: 12px;
+		font-weight:normal;
+	  }
+</style>
+
+
+    
+<!--chat code goes here-->
+<!-- Smartsupp Live Chat script -->
+<script type="text/javascript">
+var _smartsupp = _smartsupp || {};
+_smartsupp.key = '24c9c6d5e3d75bd453fd4c536d0bfb42f03bda0d';
+window.smartsupp||(function(d) {
+  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+  c.type='text/javascript';c.charset='utf-8';c.async=true;
+  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+})(document);
+</script>
+<noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+
+  
+</head>
+<body id="landing">
+
+    <div id="preloader">
+        <div class="sk-three-bounce">
+            <div class="sk-child sk-bounce1"></div>
+            <div class="sk-child sk-bounce2"></div>
+            <div class="sk-child sk-bounce3"></div>
+        </div>
+    </div>
+
+    <div id="main-wrapper">
+
+        <div class="header bg-dark">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="navigation">
+                            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                                <a class="navbar-brand" href="{% url 'index' %}"><img src="{% static 'img/logo-white.png' %}" alt="" style="height: 30px; max-width:none"></a>
+                                <button class="navbar-toggler" type="button" data-toggle="collapse"
+                                    data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown"
+                                    aria-expanded="false" aria-label="Toggle navigation">
+                                    <span class="navbar-toggler-icon"></span>
+                                </button>
+                                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                                    <ul class="navbar-nav">
+                                                                                
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="{% url 'index' %}">Home</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="{% url 'markets' %}">Markets</a>
+                                        </li>
+										 <li class="nav-item">
+                                            <a class="nav-link" href="{% url 'dashboard' %}">Trade</a>
+                                        </li>
+										 <li class="nav-item">
+                                            <a class="nav-link" href="{% url 'account' %}">Wallet</a>
+                                        </li>
+										
+                                     
+                                       
+                                        
+
+                                    </ul>
+                                </div>
+                                                                <div class="signin-btn">
+                                     <span class="thumb"><i class="fa fa-user"></i></span> <a class="" href="{% url 'login' %}">Log in / Register</a>
+                                </div>
+								                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+ 
+
+   
+ <section>
+      <div class="container py-14 py-md-16 my-10">
+
+    <div class="row">
+      <div class="col-12">
+      
+          
+         <h2 class="display-4 text-center">PRIVACY POLICY</h2>
+        <h6 class="mb-8 fs-14" align="right">Updated on 01-01-2026</h6>
+         <h2><strong>1. Overview&nbsp;</strong><strong></strong></h2>
+
+
+<p>This Privacy Policy applies to your Personal Information when you 
+visit this Site or use the Services.&nbsp;This Privacy Policy explains 
+how we may collect, retain, process, share and transfer your&nbsp;<a>Personal Information</a>&nbsp;when you visit this Site or use the Services.&nbsp;</p>
+
+
+<p>This Privacy Policy is designed to help you obtain information about 
+our privacy practices and to help you understand your privacy choices 
+when you use this Site and the services.&nbsp;</p>
+
+
+<p>Please&nbsp;<a><strong><u><strong>contact us</strong></u></strong></a>&nbsp;via&nbsp;support@zenthorblocks.com&nbsp;if
+ you have questions about our privacy practices that are not addressed 
+in this Privacy Policy.&nbsp;</p>
+
+
+<p>This Privacy Policy is incorporated by reference into any terms of 
+service made available on the Site or in the Services. By using the 
+Services, you agree to the terms of this Privacy Policy. If you do not 
+agree with or you are not comfortable with any aspect of this Privacy 
+Policy, you should immediately stop using the Services.</p>
+
+
+<p>Upon your acceptance of this Privacy Policy, your Personal 
+Information collected by us prior to the time of acceptance shall also 
+be subject to this Privacy Policy.</p>
+
+
+<h2><strong>2.&nbsp;Definitions</strong><strong></strong></h2>
+
+
+<ol type="1"><li>"<strong>Account</strong>" means a User's account with this Site.</li><li>"<strong>Personal Information"</strong>&nbsp;means
+ personal information that can be associated with an identified or 
+identifiable person. &nbsp;"Personal Information" can include name, 
+postal address, telephone number, email address, financial account 
+information, account number, date of birth, and government-issued 
+credentials (e.g., driver's license number, national ID, passport, and 
+Taxpayer ID). &nbsp;Personal Information does not include information 
+that does not identify a specific User.</li><li>"<strong>Services</strong>":&nbsp;any
+ website owned or operated by us, any API Tools (as defined below), or 
+mobile applications (the "App(s)") and all services, features, 
+functionality, and content provided through the Site, API Tools, or App,
+ including: (i) any digital asset platforms and tools that allow trading
+ of supported digital assets; and (ii) any hosted digital wallets for 
+storage of digital&nbsp;assets.&nbsp;</li><li>"<strong>Site</strong>" 
+means this website www.zenthorblocks.com&nbsp;and our mobile apps, official 
+social media platforms, or other online properties through which we 
+offer the Services..</li><li>"<strong>User</strong>" means those users who has successfully registered with this Site.</li></ol>
+
+
+<h2><strong>3. What Personal Information Do We Collect?</strong><strong></strong></h2>
+
+
+<p>We may collect information about you when you visit our Sites or use the Services, including the following:</p>
+
+
+<ul><li><strong>Registration information -&nbsp;</strong>When you create
+ an Account or use the Services, we may require you to provide us with 
+your name, postal address, telephone number, and email address to create
+ an Account.&nbsp;</li><li><strong>Identity Verification information -</strong>&nbsp;We
+ may require you to provide us with additional Personal Information as 
+you use the Services which we may use in collaboration with service 
+providers acting on our behalf to verify your identity, source of funds,
+ and address, and/or to manage risk as required under applicable law. 
+This information may include your date and place of birth, taxpayer or 
+government identification number, a copy of your government-issued 
+identification, or other personal information.</li><li><strong>Transaction and experience information -</strong>&nbsp;When
+ you use the Services, we may collect information about the transaction,
+ as well as other information associated with the transaction such as 
+amount placed for a purchase/sale order. This information may include 
+your digital wallet address, Internet protocol (IP) address, cookie 
+identifiers, mobile carrier, mobile advertising identifiers, MAC 
+address, details about your browser or device, geo-location information,
+ Internet service provider, pages that you visit before and after using 
+the Services, and other information about how you use the 
+Services.&nbsp;These information would be collected to facilitate the 
+Services we provide.&nbsp;</li><li><strong>Information about you from third-party sources -&nbsp;</strong>We
+ may obtain information from third-party sources such as public 
+databases, ID verification partners, and credit bureaus, where permitted
+ by law.&nbsp;Such information may include your name, account number 
+and/or customer ID with a third party, address, job role, public 
+employment profile, credit history, status on any sanctions lists 
+maintained by public authorities, and other relevant data.</li><li><strong>Other information we collect related to your use of the Services -</strong>&nbsp;We
+ may collect additional information, including email address, telephone 
+number, mail address from or about you when you communicate with us, 
+contact our customer support teams or respond to a survey. Such 
+information will be collected to maintain contact with you and to 
+provide the Services.&nbsp;</li></ul>
+
+
+<h2><strong>4.&nbsp;How Do We Process Personal Information?&nbsp;</strong><strong></strong></h2>
+
+
+<p>We may&nbsp;<a>process</a>&nbsp;your information for the following purposes:&nbsp;</p>
+
+
+<ul><li><strong>To operate the Site and provide the Services</strong>, including to:&nbsp;<ul><li>generally manage individual information and accounts;</li></ul><ul><li>authenticate your access to your Account;&nbsp;</li></ul><ul><li>communicate with you about your Account and your transactions;&nbsp;</li></ul><ul><li>provide a personalized experience and implement the preferences you request; and</li></ul><ul><li>keep your Account information up to date and&nbsp;process transactions.</li></ul></li><li><strong>To manage our business needs</strong>,
+ such as monitoring, analyzing, and improving the Services and the 
+Sites' performance and functionality; ensuring quality control and staff
+ training; develop new products and Services; and enforcing our 
+agreements with third-parties;</li><li><strong>To manage risk and verify your identity</strong>.
+ We may use Personal Information to enhance security, monitor and verify
+ service access, combat spam or other malware or security risks; prevent
+ potentially prohibited or illegal activities; and enforce our Terms of 
+Service.</li><li><strong>To market to you</strong>&nbsp;about the 
+Services and the products and the Services of unaffiliated businesses. 
+We may also Process your Personal Information to uniquely tailor the 
+marketing content, advertisements, and offers, and certain Services or 
+Site experiences to better match your interests on the Site.</li><li><strong>To provide personalized Services.</strong>&nbsp;&nbsp;We
+ may use your Personal Information and other information collected in 
+accordance with this Privacy Policy to provide a targeted display, 
+feature, or deliver targeted offers based on your communication 
+preferences.</li><li><strong>To comply with our obligations and to enforce our terms of services,&nbsp;</strong>including to comply with all applicable laws and regulations.</li><li><strong>To&nbsp;</strong><strong>provide customer support</strong><strong>,&nbsp;</strong>for example to&nbsp;respond to your requests, resolve disputes, and troubleshoot problems.</li><li><strong>Other uses.&nbsp;</strong>We
+ may use personal information for any other purpose disclosed to you at 
+the time you provide such information or otherwise with your consent.</li></ul>
+
+
+<h2><strong>5.&nbsp;How Do We Use Cookies and Tracking Technologies?&nbsp;</strong><strong></strong></h2>
+
+
+<p>When you visit the Site or use the Services, we may use 
+cookies,&nbsp;pixel tags, local storage,&nbsp;and other tracking 
+technologies (collectively, "Cookies") to automatically collect 
+information through the Services, for the following purposes:&nbsp;(1) 
+to recognize you as a User and to customize your online experiences, the
+ Services you use, and other online content and advertising; (2) to 
+measure the effectiveness of promotions and perform analytics; (3) to 
+help us understand how our Users use and interact with the Services so 
+that we can improve them and offer you enhanced functionality when using
+ the Services; and (4) to mitigate risk, prevent potential fraudulent 
+activity, improve security and promote trust and safety across this Site
+ and the Services.&nbsp;&nbsp;</p>
+
+
+<p>If you would like to opt-out of the Technologies we employ on the 
+Services, you may do so by blocking, disabling, or deleting them as your
+ browser or device permits. However, certain aspects and features of the
+ Services and this Site are only available through the use of Cookies, 
+so if you choose to disable or decline Cookies, the Services may not 
+work properly.</p>
+
+
+<p>Do Not Track ("DNT") is a privacy preference that users can set in 
+certain web browsers. You can use DNT as a way for Users to inform 
+websites and services that they do not want certain information about 
+their webpage visits collected over time and across websites or online 
+services. Please note that at this time no formal "Do Not Track" 
+standard has been adopted and we do not respond to or honor DNT signals.</p>
+
+
+<h2><strong>6.&nbsp;Do We Share Personal Information?&nbsp;</strong><strong></strong></h2>
+
+
+<p>We may share your Personal Information or other information about you
+ with others in accordance with the Privacy Policy.&nbsp;We may share 
+your Personal Information or other information for the following 
+reasons:</p>
+
+
+<p><strong>With other members of our corporate family:</strong>&nbsp;We 
+may share your Personal Information with other members of our family of 
+entities for various purposes, including but not limited to, to provide 
+the Services you have requested or authorized; to manage risk; to help 
+detect and prevent potentially illegal and fraudulent acts and other 
+violations of our policies and agreements; and to help us manage the 
+availability and connectivity of the Services, and communications.</p>
+
+
+<p><strong>With third parties that provide services to us:&nbsp;</strong>We
+ may share Personal Information with third-party service providers that 
+perform the Services and functions at our direction and on our behalf. 
+These third-party service providers may, for example, provide you with 
+the Services, verify your identity, assist in processing transactions, 
+send you advertisements for the Services, or provide customer 
+support.&nbsp;</p>
+
+
+<p><strong>With other third parties to protect us or others&nbsp;</strong>We may share information about you with other parties for our business purposes, including:</p>
+
+
+<ul><li>to protect the vital interests of a person;&nbsp;</li><li>to protect our property, the Services and legal rights;</li><li>to
+ help assess and manage risk and prevent fraud against us, our Users and
+ fraud involving the Site or use of the Services, including fraud that 
+occurs at or involves our business partners, strategic ventures, or 
+other individuals;</li><li>to companies that we plan to merge with or be acquired by; and</li><li>to support our audit, compliance, and corporate governance functions.&nbsp;</li></ul>
+
+
+<p><strong>With other parties as permitted or required by law and regulations:&nbsp;</strong>We
+ may share information about you with other parties if we need to do so 
+to comply with a law, legal process or regulations; or as required by 
+law enforcement, regulators, government officials, or other third 
+parties in relation to a subpoena, court order, or other legal process 
+or requirement under applicable law or regulation; or when we believe, 
+in our sole discretion, that the disclosure of Personal Information is 
+necessary or appropriate to prevent physical harm or financial loss; or 
+to report suspected illegal activity or to investigate violations of a 
+user agreement;or to satisfy regulatory requirements as applicable to 
+provide our Services.&nbsp;</p>
+
+
+<p><strong>With your consent:&nbsp;</strong>We also will share your 
+Personal Information and other information with your consent or 
+direction, including if you authorize an account connection with a 
+third-party account or platform.&nbsp;</p>
+
+
+<h2><strong>7.&nbsp;Why Do We Retain Personal Information?</strong><strong></strong></h2>
+
+
+<p>We retain Personal Information to fulfill our legal or regulatory 
+obligations and for our business purposes. &nbsp;We may retain Personal 
+Information for longer periods than required by law if it is in our 
+legitimate business interests and not prohibited by law.&nbsp; If your 
+Account is closed, we may take steps to mask Personal Information and 
+other information, but we reserve our ability to retain and access the 
+data for so long as required to comply with applicable laws. &nbsp;We 
+will continue to use and disclose such Personal Information in 
+accordance with this Privacy Policy.</p>
+
+
+<h2><strong>8.&nbsp;How Do We Protect Your Personal Information?</strong><strong></strong></h2>
+
+
+<p>We maintain appropriate technical, physical, and administrative 
+security measures designed to provide reasonable protection for your 
+Personal Information against loss, misuse, unauthorized access, 
+disclosure, and alteration. The security measures include firewalls, 
+data encryption, physical access controls to our data centers, and 
+information access authorization controls.&nbsp;However, we cannot 
+guarantee that loss, misuse, unauthorized acquisition, or alteration of 
+your data will not occur. While we are dedicated to securing our systems
+ and the Services, you are responsible for securing and maintaining the 
+privacy of your password(s) and Account registration information, for 
+example, to choose a password of sufficient length and complexity and 
+not reveal account credentials to any third-parties, and verifying that 
+the Personal Information we maintain about you is accurate and current. 
+&nbsp;We are not responsible for protecting any Personal Information 
+that you transmit to us or receive from us by Internet or wireless 
+connection, including email, phone, or SMS, since we have no way of 
+protecting that information once it leaves and until it reaches us.</p>
+
+
+<h2><strong>9.&nbsp;Can Children Use the Services?&nbsp;</strong><strong></strong></h2>
+
+
+<p>The Site and the Services are not directed to people under the age of
+ 18 ("Minors"). &nbsp;We do not knowingly collect information, including
+ Personal Information, from Minors or other individuals who are not 
+legally able to use the Site and the Services. If we obtain actual 
+knowledge that we have collected Personal Information from a Minor, we 
+will promptly delete it, unless we are legally obligated to retain such 
+data, and take steps to disable that Account.</p>
+
+
+<h2><strong>10. Third-Party Websites and Social Media Platforms&nbsp;</strong><strong></strong></h2>
+
+
+<p>The Services may contain links to websites and services that are 
+owned or operated by third-parties (each, a "Third-party Service"). Any 
+information that you provide on or to a Third-party Service or that is 
+collected by a Third-party Service is provided directly to the owner or 
+operator of the Third-party Service and is subject to the owner's or 
+operator's privacy policy. We're not responsible for the content, 
+privacy or security practices and policies of any Third-party Service. 
+To protect your information, we recommend that you carefully review the 
+privacy policies of all Third-party Services that you access.</p>
+
+
+<p>Our Services may include access to publicly accessible blogs, forums,
+ or social media platforms. Personal information you voluntarily 
+transmit or publish online in a publicly accessible blog, forum, or 
+social media platform may be viewed and used by others without any 
+restrictions. By using such services, you assume the risk that your 
+personal information may be viewed and used by third-parties for any 
+number of purposes.</p>
+
+
+<h2><strong>11.&nbsp;Others</strong><strong></strong></h2>
+
+
+<p><strong>Changes to This Privacy Policy</strong>.&nbsp;We may revise, 
+modify for replace this Privacy Policy from time to time to reflect 
+changes to our business, the Site or the Services, or applicable 
+laws.&nbsp; The revised Privacy Policy will be effective as of the 
+published effective date.&nbsp;If the revised version includes a 
+substantial change, we will provide you with a prior notice by posting 
+notice of the change on the "Policy Update" page of our website. 
+&nbsp;We also may notify Users of the change using email or other 
+means.&nbsp;</p>
+
+
+<p><strong>Transfers of Your Personal Information to Other Countries</strong>.
+ Our operations are supported by a network of computers, cloud-based 
+servers, and other infrastructure and information technology, including,
+ but not limited to, third-party service providers. &nbsp;By using our 
+Sites and the Services, you agree that all information collected via or 
+by this Site may be transferred, processed, and stored anywhere in the 
+world, including but not limited to, in the cloud, on our servers, on 
+the servers of our affiliates, or the servers of our service providers, 
+to provide the Services.&nbsp;And you consent to your Personal 
+Information being transferred to other countries, including countries 
+that have different data protection rules than your country.&nbsp;We 
+will protect your information as described in this Privacy Policy if 
+your Personal Information is transferred to other countries. We do not 
+represent that our Sites and the Services are appropriate or available 
+in any particular jurisdiction.&nbsp;</p>
+
+
+<h2><strong>11.&nbsp;Contact Us&nbsp;</strong><strong></strong></h2>
+
+
+<p>You may&nbsp;<strong><u><strong>contact us</strong></u></strong>&nbsp;if
+ you have general questions about our Privacy Policy and practices or 
+questions about your Account information or Personal 
+Information.&nbsp;We&nbsp;provide users with the ability to review and 
+correct their personal information where it is inaccurate. You may do 
+this at any time by logging in to your account or by&nbsp;contacting us 
+at support@zenthorblocks.com.</p>
+      
+        
+      </div>
+     
+    </div>
+  </div>
+</section>
+
+
+
+<div class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+				
+                        <div class="copyright">
+                            <p>&copy; Copyright <script>
+            var CurrentYear = new Date().getFullYear()
+            document.write(CurrentYear)
+        </script>  <a href="{% url 'index' %}">Tradovamarkets Inc.</a>. All Rights Reserved.</p>
+		<p><a href="mailto:support@zenthorblocks.com">support@zenthorblocks.com</a>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                        <div class="footer-social">
+						<ul>
+						<li><a href="{% url 'terms' %}">Terms & Conditions</a></li>
+						<li>&bull;</li>
+						<li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
+						</ul>
+						                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+<!-- END FOOTER SECTION --> 
+ <div class="gtranslate_wrapper"></div>
+<script>
+    window.gtranslateSettings = {
+        "default_language": "en",
+        "native_language_names": true,
+        "languages": [
+            "zh-CN", "zh-TW", "en", "es", "pt", "fr", "de", 
+            "it", "ru", "ja", "ar", "hi", "ko", "nl", 
+            "sv", "no", "da", "fi", "pl", "hu", "cs", 
+            "ro", "el", "tr", "bg", "sr", "uk", "he", 
+            "id", "ms", "th", "vi", "tl", "sq", "mk", 
+            "sk", "sl", "hr", "bs", "ka", "hy", "az", 
+            "uz", "mn", "et", "lv", "lt", "tg", "fa", 
+            "ps", "ur", "yi", "am", "ne", "mr", "bn", 
+            "pa", "gu", "ta", "te", "kn", "ml", "si", 
+            "lo", "my", "km", "is", "ga", "cy", "eu", 
+            "ca", "la", "sw"
+        ],
+        "wrapper_selector": ".gtranslate_wrapper",
+        "flag_style": "3d"
+    };
+</script>
+<script src="../../cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+
+ 
+
+    <script src="{% static 'js/global.js' %}"></script>
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+    <script src="{% static 'js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/owl-carousel-init.js' %}"></script>
+
+    <script src="{% static 'js/scrollIt.js' %}"></script>
+    <script src="{% static 'js/scrollit-init.js' %}"></script>
+
+    <script src="{% static 'js/apexcharts.min.js' %}"></script>
+    <script src="{% static 'js/apexchart-init.js' %}"></script>
+
+    <script src="{% static 'js/scripts.js' %}"></script>
+
+<script src="{% static 'js/spop.js' %}"></script> 
+<script src="{% static 'js/notification.js' %}"></script> 
+
+
+<script src="{% static 'js/wa.js' %}" type="text/javascript"></script>                             
+
+</body>
+
+ {%  endblock content %}
+</html>

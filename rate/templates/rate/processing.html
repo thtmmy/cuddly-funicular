@@ -1,0 +1,151 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Transaction Processing</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f2f5fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .processing-card {
+            background: white;
+            width: 100%;
+            max-width: 460px;
+            border-radius: 18px;
+            padding: 40px 28px;
+            text-align: center;
+            box-shadow: 0 12px 45px rgba(0,0,0,.08);
+        }
+
+        .loader {
+            width: 85px;
+            height: 85px;
+            border: 6px solid #e5edfa;
+            border-top: 6px solid #1769e0;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 25px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .timer {
+            font-size: 45px;
+            font-weight: bold;
+            color: #1769e0;
+            margin: 20px 0;
+        }
+
+        .transaction-box {
+            background: #f7f9fc;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: left;
+            margin-top: 25px;
+        }
+
+        .transaction-box p {
+            font-size: 13px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .status {
+            color: #d18b00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="processing-card">
+
+    <div class="loader"></div>
+
+    <h4 class="font-weight-bold">Transaction Processing</h4>
+
+    <p class="text-muted">
+        Your withdrawal request has been submitted successfully.
+        Please wait while it remains under processing.
+    </p>
+
+    <div class="timer">
+        <span id="countdown">30</span>s
+    </div>
+
+    <p class="text-muted small">
+        Please do not close this page.
+    </p>
+
+    <div class="transaction-box">
+
+        <p>
+            <span>Reference</span>
+            <strong>{{ withdrawal.reference }}</strong>
+        </p>
+
+        <p>
+            <span>Method</span>
+            <strong>{{ withdrawal.method }}</strong>
+        </p>
+
+        <p>
+            <span>Amount</span>
+            <strong>
+                {{ request.user.profile.currency }}{{ withdrawal.amount|floatformat:2 }}
+            </strong>
+        </p>
+
+        <p>
+            <span>Transaction Status</span>
+            <strong class="status">Processing</strong>
+        </p>
+
+    </div>
+
+    <p class="text-muted small mt-4">
+        You will be returned to your dashboard shortly.
+        Your withdrawal status can be checked there.
+    </p>
+
+</div>
+
+<script>
+    let remaining = 30;
+
+    const countdown = document.getElementById('countdown');
+
+    const timer = setInterval(function () {
+
+        remaining--;
+
+        countdown.textContent = remaining;
+
+        if (remaining <= 0) {
+            clearInterval(timer);
+            window.location.href = "{% url 'dashboard' %}";
+        }
+
+    }, 1000);
+</script>
+
+</body>
+</html>

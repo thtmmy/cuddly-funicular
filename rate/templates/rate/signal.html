@@ -1,0 +1,4004 @@
+<!DOCTYPE html>
+{% load static %}
+{%  block content %}
+<html lang="en">
+
+<head>
+<meta name="google-site-verification" content="" />
+
+<title>Signal Purchase Tradovamarkets</title>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="keywords" content="Tradovamarkets, Forex, Fx, Broker, Low spreads, Indices, Commodities, trading, MT4">
+<meta name="description" content="Trade forex on MT4 or MT5 with a unique subscription model. One low monthly fee for 0 commissions, tight spreads and other exclusive benefits.">
+<meta name="author" content="Tradovamarkets">
+
+<meta name="twitter:title" content="Home - Tradovamarkets" />
+
+
+
+<link href="{% static 'img/favicon.png' %}" rel="shortcut icon" type="image/x-icon" />
+    
+ 
+  
+  <link rel="stylesheet" href="{% static 'css/datatables.css' %}">
+  <script src="{% static 'js/datatables.js' %}"></script>
+  
+ <link rel="stylesheet" href="{% static 'css/font-awesome.css' %}">
+ 
+  <link rel="stylesheet" href="{% static 'css/nice-select.css' %}">
+    <link rel="stylesheet" href="{% static 'css/waves.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/toastr.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+	 <link rel="stylesheet" href="{% static 'css/perfect-scrollbar.css' %}">
+	
+ <link rel="stylesheet" href="{% static 'css/wa.css' %}">
+
+   <script src="{% static 'js/jquery-3.js' %}"></script>
+    <script src="{% static 'js/jquery.validate.min.js' %}"></script>
+ <link type="text/css" rel="stylesheet" href="{% static 'css/sweetalert2.css' %}">
+ <script src="{% static 'js/sweetalert2.js' %}"></script>
+
+   
+     <script src="{% static 'js/waypoints.min.js' %}"></script>
+     <script src="{% static 'js/jquery.counterup.min.js' %}"></script>
+	  <script src="{% static 'js/qrcode.min.js' %}"></script>
+
+    <style>
+
+.avatar-lg{
+width: 100px;
+height: 100px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+}
+.avatar-sm{
+width: 30px;
+height: 30px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+}
+.avatar-md{
+width: 60px;
+height: 60px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+}
+.hidden{
+	 display:none;
+}
+
+.input-group div span{
+background: #2B2C24;	
+border-color: #2B2C24;
+color: #fff;
+border-radius: 20px;
+}
+
+.asked{
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #f00;
+    font-size: 9px;
+    color: #fff;
+    text-align: center;
+    padding: 4px;
+    line-height: 8px;
+	cursor:pointer;
+}
+  .view{
+			
+		background: #2597c7;
+		color: #fff;
+		padding: 3px;
+		font-size:small;  
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px;
+		margin-bottom: 5px;
+	  }
+	  .message{
+		  background: #26de81;
+		color: #fff;
+		padding: 3px;
+		font-size:small; 
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px; 
+		margin-bottom: 5px;
+	  }
+	  .delete{
+		background: #ff231f;
+		color: #fff;
+		padding: 3px;
+		font-size:small;
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px;
+		margin-bottom: 5px;
+	  }
+	  .warning{
+		
+		background: #ffc107;
+		color: #fff;
+		padding: 5px;
+		font-size:small;
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px;
+	  }
+	  .orange{
+		  color: #ff7700;
+	  }
+	  .account .dropdown-toggle::after{
+		  display: none;
+	  }
+	  .accountSel{
+		padding: 10px 0px; 
+		cursor:pointer;
+		min-width: 150px; 
+	  }
+	  .accountSel:hover{
+		opacity: 0.5;  
+	  }
+	#notifyContainer {
+    position: fixed;
+    top: 80px;
+	right: 100px;
+    z-index: 999999;
+	background:#eee;
+	width: auto;
+	height: auto;
+	padding: 10px;
+	animation-delay: 0.5s;
+	animation-name: fadeInDown;
+	transition: all .3s ease 0s;
+}
+.dark #notifyContainer{
+background:#1c2030;
+}
+.popDiv{
+-moz-border-radius: .25rem;
+-webkit-border-radius: .25rem;
+border-radius: .25rem;	
+}
+.profit {
+    position: fixed;
+	top: 40px;
+	right: 100px;
+    z-index: 999999;
+	background:#28a745;
+	width: 200px;
+	height: auto;
+	margin-top: 30px;
+	animation-delay: 0.5s;
+	animation-name: fadeInDown;
+	transition: all .3s ease 0s;
+	color: #fff;
+	cursor:pointer;
+}
+.profit div{
+	display:inline-block;
+	
+}
+
+.loss {
+    position: fixed;
+	top: 40px;
+	right: 100px;
+    z-index: 999999;
+	background:#ff231f;
+	width: 200px;
+	height: auto;
+	margin-top: 30px;
+	animation-delay: 0.5s;
+	animation-name: fadeInDown;
+	transition: all .3s ease 0s;
+	color: #fff;
+	cursor:pointer;
+}
+.loss div{
+	display:inline-block;
+	
+}
+.orderConfirmation {
+    position: fixed;
+    top: 30%;
+	left: 20%;
+    z-index: 999999;
+	background:#f2f3f8;
+color:#1c2030;
+	width: 60%;
+	height: 40%;
+	padding: 40px;
+	margin: 0 auto;
+	animation-delay: 0.5s;
+	animation-name: fadeInDown;
+	transition: all .3s ease 0s;
+}
+.dark .orderConfirmation{
+background:#1c2030;
+color: #fff;
+}
+
+@media(max-width:560px){
+.orderConfirmation {
+	top: 30%;
+	left: 10%;
+	width: 80%;
+	height: 40%;
+}
+}
+#overlayBg {
+    position: fixed;
+	z-index: 999999;
+    top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	background:rgba(0,0,0,0.3);
+}
+.orderComplete {
+   position: fixed;
+	 top: 30%;
+	right: 20%;
+    z-index: 999999;
+	
+	background:#f2f3f8;
+color:#1c2030;
+	width: 200px;
+	height: auto;
+	margin-top: 0 auto;
+	animation-delay: 0.5s;
+	animation-name: fadeInDown;
+	transition: all .3s ease 0s;
+	
+	cursor:pointer;
+	}
+.dark .orderComplete{
+background:#1c2030;
+color: #fff;
+}
+
+.orderComplete div{
+	display:inline-block;
+	
+}
+#timer-beep {
+  position: absolute;
+  top: -100000em;
+}
+
+h5.text-right{
+	color: #2B2C24;
+}
+p.text-right, .nav-link p{
+	color: #26de81 !important;
+}
+/*
+.logo-sm{
+	display: none;
+}
+.logo-lg{
+	display: block;
+}
+@media(max-width:560px){
+	.logo-lg{
+	display: none;
+}
+.logo-sm{
+	display: block;
+}	
+}
+*/
+
+#gt_float_wrapper{
+bottom:80px !important;
+left:0px !important;
+}
+.gt-lang-code{
+display:none;
+}
+.dark .text-white{
+color: #fff !important;
+}
+.light .text-white{
+color: #000 !important;
+}
+.fs-10{
+font-size:10px;
+}
+.fs-24{
+font-size:24px;
+}
+.bold{
+font-weight:bold;
+}
+.connect-wallet{
+text-align:center;
+line-height:1em;
+}
+div.nav-pills > div{
+padding: 10px;
+}
+ .dark header button.navbar-toggler i {
+    color: #fff;
+  }
+  .light .btn-block {
+  
+  width: 100%;
+}
+
+  @media(max-width:1200px){
+  .lg-none{
+  display: none;
+  }
+  }
+  	.switch-box {
+  margin-top: 0px;
+  z-index: 9999;
+}
+.switch-box .switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 30px;
+}
+.switch-box .switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+	.switch-box input:focus + .slider {
+  -webkit-box-shadow: 0 0 1px var(--lightblueColor);
+  box-shadow: 0 0 1px var(--lightblueColor);
+}
+.switch-box input:checked + .slider {
+   background-color:#000;
+  border: 1.5px solid var(--lightblueColor);
+}
+.switch-box .slider.round {
+  border-radius: 34px;
+}
+.switch-box .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color:#f2f3f8;
+  border: 1.5px solid var(--pinkColor);
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.switch-box .slider.round::before {
+  border-radius: 50%;
+
+}
+.switch-box input:checked + .slider::before {
+  -webkit-transform: translateX(24px);
+  transform: translateX(24px);
+
+   background: white url("{% static 'img/night.png' %}");
+    background-position-x: 0%;
+    background-position-y: 0%;
+    background-repeat: repeat;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.switch-box .slider::before {
+  position: absolute;
+
+  content: "";
+
+  height: 25px;
+
+  width: 25px;
+
+  left: 0px;
+
+  bottom: 4px;
+
+  top: 0;
+
+  bottom: 0;
+
+  margin: auto 0;
+
+  -webkit-transition: 0.4s;
+
+  transition: 0.4s;
+
+  -webkit-box-shadow: 0 0px 15px #2020203d;
+
+  box-shadow: 0 0px 15px #2020203d;
+
+ background: white url("{% static 'img/sunny.png' %}");
+
+    background-position-x: 0%;
+    background-position-y: 0%;
+    background-repeat: repeat;
+
+  background-repeat: no-repeat;
+
+  background-position: center;
+
+}
+
+.switch-box .slider {
+  cursor: pointer;
+}
+.hidden{
+display:none !important;
+}
+.input-group-text {
+height:100%;
+}
+.input-group div span {
+  border-radius: 20px !important;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+.input-group-append .input-group-text {
+  border-top-right-radius: 5px !important;
+  border-bottom-right-radius: 5px !important;
+}
+.input-group-prepend .input-group-text {
+  border-top-left-radius: 5px !important;
+  border-bottom-left-radius: 5px !important;
+}
+
+.light .input-group div span{
+color: #000;
+background: #f2f3f8;
+  border-color: #f2f3f8;
+}
+.dark .input-group div span{
+color: #fff;
+background: #000;
+  border-color: #000;
+}
+.dark .form-control {
+  height: auto;
+ }
+.dark .btn-danger {
+  color: #fff;
+  background-color: #e50202 !important;
+  border-color: #e50202 !important;
+}
+.btn{
+  color: #fff;
+  }
+ select.form-control { 
+ -webkit-appearance: auto ;
+  -moz-appearance: auto ;
+  appearance: auto ;
+   } 
+</style>
+<!-- livechat code goes here-->
+
+</head>
+
+<body id="dashboard">
+
+    <div id="preloader">
+        <div class="sk-three-bounce">
+            <div class="sk-child sk-bounce1"></div>
+            <div class="sk-child sk-bounce2"></div>
+            <div class="sk-child sk-bounce3"></div>
+        </div>
+    </div>
+	
+<audio id="timer-beep">
+  <source src="{% static 'beep.mp3" type="audio/mpeg" />
+  <source src="{% static 'beep.ogg" type="audio/ogg" />
+</audio>
+<div id="notifyContainer" class="notifyContainer animated popDiv hidden">
+<p>Your account type has been changed to <span id="accPop"></span></p>
+</div>
+
+  <div id="t_profit" class="profit animated popDiv hidden">
+<div style="width:68%; padding: 0px 20px;">
+<h6 style="color:#fff">PROFIT</h6>
+<span style="color:#fff">+$<span id="amPro"></span></span>
+</div>
+<div style="width:30%; background:rgba(0,0,0,0.2)" align="center">
+<h6 style="margin-top:20px">
+<span class="fa fa-check" style="font-size:25px; color: #fff"></span>
+</h6>
+<span>&nbsp;</span>
+</div>
+</div>
+
+ <div id="t_loss" class="loss animated popDiv hidden">
+<div style="width:68%; padding: 0px 20px;">
+<h6 style="color:#fff">LOSS</h6>
+<span style="color:#fff">+$<span id="amLoss"></span></span>
+</div>
+<div style="width:30%; background:rgba(0,0,0,0.2)" align="center">
+<h6 style="margin-top:20px">
+<span class="fa fa-check" style="font-size:25px; color: #fff"></span>
+</h6>
+<span>&nbsp;</span>
+</div>
+</div>
+<!--
+<div id="orderComplete" class="orderComplete hidden popDiv">
+<div style="width:68%; padding: 0px 20px; margin:0">
+<h6 id="ordPlaced"></h6>
+<span class="green">{{ request.user.profile.currency }}<b id="amPlaced"></b></span>
+</div>
+<div style="width:30%; background:rgba(0,0,0,0.2);" align="center">
+<h6>&nbsp;</h6>
+<p class="fa fa-check" style="font-size:25px;"></p>
+</div>
+</div>
+-->
+<div id="overlayBg" class="hidden"></div>
+<div id="orderConfirmation" class="orderConfirmation animated hidden" align="center">
+<span class="fa fa-times delete" style="position:absolute; top:10px; right:10px; cursor:pointer" id="closeOrder"></span>
+<h3>Order Confirmation</h3>
+<p>Execute <span id="orderType" style="text-transform:capitalize"></span> order on <span id="assetType"></span></p>
+<br /><br />
+<a class="btn btn-success" id="confirm_btn">Confirm</a>
+</div>
+    <div id="main-wrapper">
+
+        <div class="header dashboard">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <nav class="navbar navbar-expand-lg navbar-light px-0 justify-content-between">
+                            <a class="navbar-brand" href="{% url 'dashboard' %}"><img src="{% static 'img/logo.png' %}" alt="" style="height:30px; width:auto; max-width:none"></a>
+
+                            <div class="header-right d-flex my-2 align-items-center">
+							 <div class="dashboard_log">
+                                    <div class="profile_log dropdown">
+                                        <div class="user" data-toggle="dropdown">
+										               <div class="text-success" id="realAcc">
+              <small>REAL ACCOUNT</small><i class="hideBal fa fa-eye-slash" title="hide balance" style="margin: 0 20px"></i><i class="showBal fa fa-eye hidden" title="show balance" style="margin: 0 20px"></i>
+              <h4>{{ request.user.profile.currency }}<span class="selcount realcount" data-value="{{ request.user.amount.balance|floatformat:2 }}" data-target="{{ request.user.amount.balance|floatformat:2 }}">{{ request.user.amount.balance|floatformat:2 }}</span>  <i class="icon fa fa-angle-down"></i></h4>
+              </div>
+              			   <div class="text-warning hidden" id="practiceAcc2">
+              <small>PRACTICE ACCOUNT</small><i class="hideBal fa fa-eye-slash" title="hide balance" style="margin: 0 20px"></i><i class="showBal fa fa-eye hidden" title="show balance" style="margin: 0 20px"></i>
+              <h4>{{ request.user.profile.currency }}<span class="counterval selcount practicecount" data-count="10000" data-value="10000" data-target="10,000.00">10,000.00</span> <i class="icon fa fa-angle-down"></i></h4>
+              </div>           
+              
+              <div class="text-success hidden" id="realAcc2">
+              <small>REAL ACCOUNT</small><i class="hideBal fa fa-eye-slash" title="hide balance" style="margin: 0 20px"></i><i class="showBal fa fa-eye hidden" title="show balance" style="margin: 0 20px"></i>
+              <h4>{{ request.user.profile.currency }}<span class="selcount realcount" data-value="{{ request.user.amount.balance|floatformat:2 }}" data-target="{{ request.user.amount.balance|floatformat:2 }}">{{ request.user.amount.balance|floatformat:2 }}</span>  <i class="icon fa fa-angle-down"></i></h4>
+              </div>
+                                           
+                                        </div>
+
+                                        <div class="dropdown-menu dropdown-menu-right" style="width:300px">
+										<div class="dropdown-header d-flex align-items-center justify-content-between" style="border-bottom:1px solid">
+                <h6>MY ACCOUNTS</h6>
+				</div>
+                                             <div class="dropdown-body">
+             
+             
+			  
+                                            <div class="user-balance" style="border-bottom:1px solid; margin-top:20px">
+                                                <div class="available">
+                                                    <div class="accountSel" data-value="practice">
+              <span style="font-size:small; font-weight:700" class="text-warning">PRACTICE ACCOUNT</span>
+              <h6>{{ request.user.profile.currency }}<span class="counterval practicecount" data-count="10000">10,000.00</span></h6>
+              <span class="hidden" data-count="10000" data-value="10000" id="practiceBal">10000</span>
+			  <span class="hidden" data-count="10000" data-value="10000" id="practiceBal">10000</span>
+              </div>
+                                                </div>
+                                                <div class="total">
+                                                   <a href="javascript:void(0)" id="topUp" title="Top-up Practice Account" class="btn btn-success"><small>Top-up <i class="fa fa-refresh"></i></small></a>
+                                                </div>
+                                            </div>
+											
+											<div class="user-balance">
+											<div class="available">
+                                               <div class="accountSel" data-value="real">
+              <span style="font-size:small; font-weight:700" class="text-success">REAL ACCOUNT</span>
+              <h6>{{ request.user.profile.currency }}<span class="realcount">{{ request.user.amount.balance|floatformat:2 }}</span></h6>
+              <span class="hidden" id="realBal">{{ request.user.amount.balance|floatformat:2 }}</span>
+              </div>
+                                                                                       							</div>
+																												 <div class="total">
+                                             
+                                                   <a href="{% url 'withdraw' %}" title="Withdraw Funds" class="btn btn-danger" style="margin-bottom:10px"><small>Withdraw</i></small></a>
+												   <br>
+                                                   <a href="{% url 'deposit' %}" title="Deposit Funds" class="btn btn-success"><small>Deposit</i></small></a>
+                                                </div>
+                                            </div>
+                                           
+                                         
+                                        </div>
+                                    </div>
+                              </div>
+							   
+			  </div>
+							<!--Switch Btn-->
+   <div class='switch-box' style="margin-right:20px"><label id='switch' class='switch'><input type='checkbox' onchange='toggleTheme()'><span class='slider round'></span></label></div>
+   
+                            
+                                <div class="dashboard_log">
+                                    <div class="profile_log dropdown">
+                                        <div class="user" data-toggle="dropdown">
+                                            <span class="thumb"><i class="mdi mdi-account"></i></span>
+                                            <span class="arrow"><i class="la la-angle-down"></i></span>
+                                        </div>
+
+                                        <div class="dropdown-menu dropdown-menu-right" style="width:300px">
+                                            <div class="user-email">
+                                                <div class="user">
+                                                    <span class="thumb"><i class="mdi mdi-account"></i></span>
+                                                    <div class="user-info">
+                                                        <h6>{{ request.user.first_name }} {{ request.user.last_name }}</h6>
+                                                        <span>{{ request.user.email }}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="user-balance">
+                                                <div class="available">
+                                                    <p>Available</p>
+                                                    <span>${{ request.user.amount.balance|floatformat:2 }}</span>
+                                                </div>
+                                              <div class="total">
+                                                    <p>Total Equity</p>
+                                                    <span>${{ request.user.amount.balance|floatformat:2 }}</span>
+                                                </div>
+                                            </div>
+											<div class="user-balance">
+                                               
+<p>
+    Account Status:&nbsp;
+
+    {% if request.user.amount.status == 'active' %}
+        <span class="message" style="color: green;">Active</span>
+
+    {% elif request.user.amount.status == 'frozen' %}
+        <span class="message" style="color: orange;">Frozen</span>
+
+    {% elif request.user.amount.status == 'deactivated' %}
+        <span class="message" style="color: red;">Deactivated</span>
+    {% endif %}
+</p>
+                                                                                            
+                                            </div>
+                                            <a href="{% url 'account' %}" class="dropdown-item">
+                                                <i class="mdi mdi-account"></i> Account
+                                            </a>
+                                            <a href="{% url 'account' %}" class="dropdown-item">
+                                                <i class="mdi mdi-history"></i> History
+                                            </a>
+                                            <a href="{% url 'settings' %}" class="dropdown-item">
+                                                <i class="mdi mdi-settings"></i> Settings
+                                            </a>
+											<!--
+                                            <a href="lock.html" class="dropdown-item">
+                                                <i class="mdi mdi-lock"></i> Lock
+                                            </a>-->
+<form method="POST" action="{% url 'logout' %}" style="margin: 0;">
+    {% csrf_token %}
+    <button type="submit" class="dropdown-item logout"
+            style="border: none; background: none; width: 100%; text-align: left;">
+        <i class="mdi mdi-logout"></i> Logout
+    </button>
+</form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="menu">
+                <ul>
+                    <li>
+                        <a href="{% url 'dashboard' %}" data-toggle="tooltip" data-placement="right" title="Trade" class="nav-item navHome">
+                            <span><i class="mdi mdi-view-dashboard"></i></span>
+                        </a>
+                    </li>
+                   <!-- <li>
+                        <a href="exchange.html" data-toggle="tooltip" data-placement="right" title="Exchange">
+                            <span><i class="mdi mdi-tumblr-reblog"></i></span>
+                        </a>
+                    </li>-->
+                    <li>
+                        <a href="{% url 'account' %}" data-toggle="tooltip" data-placement="right" title="Account" class="nav-item navAcc">
+                            <span><i class="mdi mdi-account"></i></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'deposit' %}" data-toggle="tooltip" data-placement="right" title="Deposit" class="nav-item navDep">
+                            <span><i class="mdi mdi-database"></i></span>
+                        </a>
+                    </li>
+					 <li>
+                        <a href="{% url 'withdraw' %}" data-toggle="tooltip" data-placement="right" title="Withdraw" class="nav-item navWit">
+                            <span><i class="mdi mdi-download"></i></span>
+                        </a>
+                    </li>
+					<li>
+                        <a href="{% url 'bot' %}" data-toggle="tooltip" data-placement="right" title="Trading Bots" class="nav-item navBot">
+                            <span><i class="mdi mdi-robot"></i></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'settings' %}" data-toggle="tooltip" data-placement="right" title="Settings" class="nav-item navSett">
+                            <span><i class="mdi mdi-settings"></i></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+ 
+<script>
+$(function(){
+$('.nav-item').removeClass('active');
+$('.navAcc').addClass('active');				
+})
+</script>
+  
+<style>
+.mr-3{
+margin-right: 30px;
+}
+.light #deposits .nav-tabs li a.active {
+  background: #f2f3f8;
+  color: #000;
+  border-bottom: 1px solid #f2f3f8;
+}
+.dark #deposits .nav-tabs li a.active {
+  background: #000;
+  color: #fff;
+  border-bottom: 1px solid #000;
+}
+.btn{
+color: #fff !important;
+}
+.input-group .btn {
+  z-index: 0;
+}
+.dark .input-group .btn {
+  z-index: 0;
+}
+</style>
+
+        <div class="page-title dashboard">
+            <div class="container">
+                <div class="row">
+                    <div class="col-6">
+                        <div class="page-title-content">
+                            <p>Welcome Back,
+                                <span> {{ request.user.first_name }} {{ request.user.last_name }}</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <ul class="text-right breadcrumbs list-unstyle">
+                             <li><a href="../"><i class="mdi mdi-home"></i></a></li>
+                            <li class="active"><a href="">Signal</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="card sub-menu">
+                            <div class="card-body active">
+                                <ul class="d-flex show">
+                                    <li class="nav-item">
+                                        <a href="{% url 'account' %}" class="nav-link">
+                                            <i class="mdi mdi-bullseye"></i>
+                                            <span>Overview</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="{% url 'deposit' %}" class="nav-lin">
+                                            <i class="mdi mdi-database"></i>
+                                            <span>Deposit</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="{% url 'withdraw' %}" class="nav-link">
+                                            <i class="mdi mdi-download"></i>
+                                            <span>Withdraw</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-itemk active">
+                                        <a href="{% url 'signal' %}" class="nav-linkk active">
+                                            <i class="mdi mdi-signal"></i>
+                                            <span>Signal</span>
+                                        </a>
+                                    </li>
+									<!--<li class="nav-item">
+                                        <a href="{% url 'dashboard/swap" class="nav-link">
+                                            <i class="mdi mdi-swap-horizontal"></i>
+                                            <span>Swap</span>
+                                        </a>
+                                    </li>-->
+									  <li class="nav-item">
+                                        <a href="{% url 'copytrade' %}" class="nav-link">
+                                            <i class="mdi mdi-laptop"></i>
+                                            <span>Copy Trading</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="{% url 'referrals' %}" class="nav-link">
+                                            <i class="mdi mdi-diamond"></i>
+                                            <span>Referrals</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+       
+                    <div class="col-xl-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Wallet Deposit Address</h4>
+                            </div>
+                            <div class="card-body" id="deposits">
+							<div style="margin-bottom: 20px">
+							  <ul class="nav nav-tabs" id="myCat" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" data-toggle="tab" href=".crypto">Crypto</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" data-toggle="tab" href=".fiat">Fiat</a>
+                                    </li>
+                                    
+									 
+                                </ul>
+								</div>
+								<!-- start crypto -->
+								<div class="crypto tabDiv">
+<ul class="nav nav-tabs" role="tablist">
+
+    <li class="nav-item">
+        <a class="nav-link active" data-toggle="tab" href="#btc">
+            <img src="https://assets.coincap.io/assets/icons/btc@2x.png" alt="BTC" class="avatar-sm"> BTC
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#eth">
+            <img src="https://assets.coincap.io/assets/icons/eth@2x.png" alt="ETH" class="avatar-sm"> ETH
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#usdt">
+            <img src="https://assets.coincap.io/assets/icons/usdt@2x.png" alt="USDT" class="avatar-sm"> USDT
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#bch">
+            <img src="https://assets.coincap.io/assets/icons/bch@2x.png" alt="BCH" class="avatar-sm"> BCH
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#bnb">
+            <img src="https://assets.coincap.io/assets/icons/bnb@2x.png" alt="BNB" class="avatar-sm"> BNB
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#sol">
+            <img src="https://assets.coincap.io/assets/icons/sol@2x.png" alt="SOL" class="avatar-sm"> SOL
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#doge">
+            <img src="https://assets.coincap.io/assets/icons/doge@2x.png" alt="DOGE" class="avatar-sm"> DOGE
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#hbar">
+            <img src="https://assets.coincap.io/assets/icons/hbar@2x.png" alt="HBAR" class="avatar-sm"> HBAR
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#bonk">
+            <img src="https://assets.coincap.io/assets/icons/bonk@2x.png" alt="BONK" class="avatar-sm"> BONK
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#xrp">
+            <img src="https://assets.coincap.io/assets/icons/xrp@2x.png" alt="XRP" class="avatar-sm"> XRP
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#shib">
+            <img src="https://assets.coincap.io/assets/icons/shib@2x.png" alt="SHIB" class="avatar-sm"> SHIB
+        </a>
+    </li>
+
+</ul>
+								
+								
+                                <div class="tab-content crypto">
+                                    <div class="tab-pane fade show active" id="btc">
+									<div class="card-body">
+									 <div class="card-header">
+									  <h4 class="card-title">Buy Signal via Bitcoin</h4>
+                         
+                                        </div>
+                                <form method="post" action="" id="btcForm" enctype="multipart/form-data">
+                            <div class="form-row mt-4">
+                            <div class="col-md-12">
+                         <label for="addressBtc">Select Signal</label>
+                       <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <select id="signalBtc" class="form-control" name="signal" required>
+                                                    <option data-value="1500" value="MQL3">MQL3</option>
+                                                                               <option data-value="2500" value="MQL4">MQL4</option>
+                                                                                   <option data-value="3000" value="MQL5">MQL5</option>
+                                                       </select>
+                           </div>
+                     
+                        </div>
+                        <div class="col-md-12 mt-2">
+                         <label for="amountBtc">Amount</label>
+                         <p>Signal price is $<span id="minBtc">1500</span></p>
+                           <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <input type="hidden" class="form-control" placeholder="" name="method" value="Bitcoin">
+                           <div class="input-group-append">
+ 					<span class="input-group-text">{{ request.user.profile.currency }}</span></div>
+                          <input id="amountBtc" type="text" class="form-control" placeholder="Enter amount" value="1500" name="amount" onkeypress="javascript:return isNumber(event)" readonly="readonly" required>
+                          
+                     </div>
+                     </div>
+                     
+                        
+                         <div class="col-md-12 mt-4">
+                            <button class="btn btn-success" type="submit" name="btc_btn" id="btc_btn">Submit</button>
+                            </div>
+                            </div>
+                            </form>
+							</div>
+						<div class="card-body hidden" id="confirmBTC">
+                            <h5 class="card-title">Confirm Your Purchase</h5>
+							<br />
+							  <table class="table table-striped mb-0 table-responsive-sm">
+		<thead>
+		<tr>
+		<th>Signal</th>
+<th>Amount</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="btcSig"></span></td>
+<td>{{ request.user.profile.currency }}<span id="btcAmo">0</span>  </td>
+</tr>
+</tbody>
+</table>
+                            <div class="row wallet-address mt-4">
+                                                          <div class="col-md-12">
+                                
+                             
+                                <div class="input-group">
+                                  <input type="text" class="form-control" value="bc1q5wq8fkqnju4ae8t3ezsgu5ymrrdfvapn5hem9h" id="mywallet" readonly="">
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"><button onclick="myWallet()" class="btn btn-info" id="copyBtn">COPY</button></span>
+                                  </div>
+                                </div>
+                                
+                              </div>
+                              <div class="col-md-12">
+                             
+							   <div id="btcqrcode" class="qrcode" title="bc1q5wq8fkqnju4ae8t3ezsgu5ymrrdfvapn5hem9h"></div>
+                              </div>
+                               <div class="col-md-12 mt-4">
+                                                       <label>Upload Payment Proof</label>
+                               <p>Maximum file size is 10MB</p>
+                               <input type="file" form="btcForm" name="file" class="form-control imgFile" required="required" />
+                                <input type="hidden" form="btcForm" name="MAX_FILE_SIZE" value="10485760" class="form-control" />
+                              
+                                <div class="mt-2">
+                                <img style="width:100px; height:auto" class="imgPrev" src="" />
+                                </div>
+								 <div class="mt-2 mb-4" align="center">
+                                <button class="btn btn-danger cancel_btn" ng-disabled="loading" style="padding:10px"><span class="arrow-next"><i class="fa fa-times-circle"></i></span> Cancel</button> 
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <button class="btn btn-success paid" id="paid_btc" ng-disabled="loading" style="padding:10px"> I have paid <span class="arrow-next"><i class="fa fa-check-circle"></i></span>
+            </button>
+			</div>
+            </div>
+			 <ul>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                             Funds will be credited to your Tradovamarkets account after 3 network confirmations.
+                                            </li>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                                Deposits to this address are unlimited. If your payment is not detected automtically, please click "I have paid" button above for confirmation.
+                                            </li>
+                                        </ul>
+                                        </div>
+                            
+                          </div>
+
+                                       
+                                    </div>
+									
+									
+									<div class="tab-pane fade show" id="eth">
+                                      					<div class="card-body">
+									  <div class="card-header">
+									  <h4 class="card-title">Buy Signal via Ethereum</h4>
+                         
+                                        </div>
+                                <form method="post" action="" id="ethForm" enctype="multipart/form-data">
+                            <div class="form-row mt-4">
+                            <div class="col-md-12">
+                         <label for="addressEth">Select Signal</label>
+                       <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <select id="signalEth" class="form-control" name="signal" required>
+                                                    <option data-value="1500" value="MQL3">MQL3</option>
+                                                                               <option data-value="2500" value="MQL4">MQL4</option>
+                                                                                   <option data-value="3000" value="MQL5">MQL5</option>
+                                                       </select>
+                           </div>
+                     
+                        </div>
+                        <div class="col-md-12 mt-2">
+                         <label for="amountEth">Amount</label>
+                         <p>Signal price is $<span id="minEth">1500</span></p>
+                           <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <input type="hidden" class="form-control" placeholder="" name="method" value="Ethereum">
+                           <div class="input-group-append">
+ 					<span class="input-group-text">{{ request.user.profile.currency }}</span></div>
+                          <input id="amountEth" type="text" class="form-control" placeholder="Enter amount" value="1500" name="amount" onkeypress="javascript:return isNumber(event)" readonly="readonly" required>
+                          
+                     </div>
+                     </div>
+                     
+                        
+                         <div class="col-md-12 mt-4">
+                            <button class="btn btn-success" type="submit" name="eth_btn" id="eth_btn">Submit</button>
+                            </div>
+                            </div>
+                            </form>
+							</div>
+						<div class="card-body hidden" id="confirmETH">
+                            <h5 class="card-title">Confirm Your Purchase</h5>
+							<br />
+							  <table class="table table-striped mb-0 table-responsive-sm">
+		<thead>
+		<tr>
+		<th>Signal</th>
+<th>Amount</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="ethSig"></span></td>
+<td>{{ request.user.profile.currency }}<span id="ethAmo">0</span>  </td>
+</tr>
+</tbody>
+</table>
+                            <div class="row wallet-address mt-4">
+                                                          <div class="col-md-12">
+                               
+                                <div class="input-group">
+                                  <input type="text" class="form-control" value="0x8092628E93Df41165460c38B8A11D02B088180f5" id="myethwallet" readonly="">
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"><button onclick="myEthWallet()" class="btn btn-info" id="copyEthBtn">COPY</button></span>
+                                  </div>
+                                </div>
+                                
+                              </div>
+                              <div class="col-md-12">
+                             
+							   <div id="ethqrcode" class="qrcode" title="0x8092628E93Df41165460c38B8A11D02B088180f5"></div>
+                              </div>
+                               <div class="col-md-12 mt-4">
+                                                       <label>Upload Payment Proof</label>
+                               <p>Maximum file size is 10MB</p>
+                               <input type="file" form="ethForm" name="file" class="form-control imgFile" required="required" />
+                                <input type="hidden" form="ethForm" name="MAX_FILE_SIZE" value="10485760" class="form-control" />
+                              
+                                <div class="mt-2">
+                                <img style="width:100px; height:auto" class="imgPrev" src="" />
+                                </div>
+								 <div class="mt-2 mb-4" align="center">
+                                <button class="btn btn-danger cancel_btn" ng-disabled="loading" style="padding:10px"><span class="arrow-next"><i class="fa fa-times-circle"></i></span> Cancel</button> 
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <button class="btn btn-success paid" id="paid_eth" ng-disabled="loading" style="padding:10px"> I have paid <span class="arrow-next"><i class="fa fa-check-circle"></i></span>
+            </button>
+			</div>
+            </div>
+			 <ul>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                             Funds will be credited to your Tradovamarkets account after 3 network confirmations.
+                                            </li>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                                Deposits to this address are unlimited. If your payment is not detected automtically, please click "I have paid" button above for confirmation.
+                                            </li>
+                                        </ul>
+                                        </div>
+                            
+                          </div>      
+                                    </div>
+									
+										
+									<div class="tab-pane fade show" id="usdt">
+                                          					<div class="card-body">
+									  <div class="card-header">
+									  <h4 class="card-title">Buy Signal via USDT</h4>
+                         
+                                        </div>
+                                <form method="post" action="" id="usdtForm" enctype="multipart/form-data">
+                            <div class="form-row mt-4">
+                            <div class="col-md-12">
+                         <label for="addressUsdt">Select Signal</label>
+                       <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <select id="signalUsdt" class="form-control" name="signal" required>
+                                                    <option data-value="1500" value="MQL3">MQL3</option>
+                                                                               <option data-value="2500" value="MQL4">MQL4</option>
+                                                                                   <option data-value="3000" value="MQL5">MQL5</option>
+                                                       </select>
+                           </div>
+                     
+                        </div>
+                        <div class="col-md-12 mt-2">
+                         <label for="amountUsdt">Amount</label>
+                         <p>Signal price is $<span id="minUsdt">1500</span></p>
+                           <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <input type="hidden" class="form-control" placeholder="" name="method" value="USDT">
+                           <div class="input-group-append">
+ 					<span class="input-group-text">{{ request.user.profile.currency }}</span></div>
+                          <input id="amountUsdt" type="text" class="form-control" placeholder="Enter amount" value="1500" name="amount" onkeypress="javascript:return isNumber(event)" readonly="readonly" required>
+                          
+                     </div>
+                     </div>
+                     
+                        
+                         <div class="col-md-12 mt-4">
+                            <button class="btn btn-success" type="submit" name="usdt_btn" id="usdt_btn">Submit</button>
+                            </div>
+                            </div>
+                            </form>
+							</div>
+						<div class="card-body hidden" id="confirmUSDT">
+                            <h5 class="card-title">Confirm Your Purchase</h5>
+							<br />
+							  <table class="table table-striped mb-0 table-responsive-sm">
+		<thead>
+		<tr>
+		<th>Signal</th>
+<th>Amount</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="usdtSig"></span></td>
+<td>{{ request.user.profile.currency }}<span id="usdtAmo">0</span>  </td>
+</tr>
+</tbody>
+</table>
+                            <div class="row wallet-address mt-4">
+                           
+							
+														 
+							 
+							  <div class="form-row mt-4">
+                        <div class="col-md-12">
+							 <label>Select Network</label>
+							
+							 <div class="input-group">
+                                  <select name="network" class="form-control" id="usdtnetwork">
+								  								  <option value="TRC20" data-target="TLABTGqQ6xHh5SRRvCfX9bjhcxTYdvXHB5">TRC20</option>
+								  								  <option value="ERC20" data-target="0x8092628E93Df41165460c38B8A11D02B088180f5">ERC20</option>
+								  								  <option value="BEP20" data-target="0x8092628E93Df41165460c38B8A11D02B088180f5">BEP20</option>
+								  								  <option value="SOL" data-target="5BcRVTD4XTvV85VFbQg5XknwD5ta1q7eEDxf38yx3QZQ">SOL</option>
+								  								  <option value="PoS" data-target="0x8092628E93Df41165460c38B8A11D02B088180f5">PoS</option>
+								                            </select>        
+                                  </div>
+							</div></div>
+							
+							                          
+                                
+                              
+                                
+  							<div class="usdtfull mt-4 row">
+							
+							 <div class="col-md-12">
+                                <div class="input-group">
+                                  <input type="text" class="form-control" value="TLABTGqQ6xHh5SRRvCfX9bjhcxTYdvXHB5" id="myusdtwallet" readonly="">
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"><button onclick="myUsdtWallet()" class="btn btn-info" id="copyUsdtBtn">COPY</button></span>
+                                  </div>
+                                </div>
+                                
+                              </div>
+                              <div class="col-md-12">
+                             
+							   <div id="usdtqrcode" class="qrcode" title="TLABTGqQ6xHh5SRRvCfX9bjhcxTYdvXHB5"></div>
+                              </div>
+                               <div class="col-md-12 mt-4">
+                                                       <label>Upload Payment Proof</label>
+                               <p>Maximum file size is 10MB</p>
+                               <input type="file" form="usdtForm" name="file" class="form-control imgFile" required="required" />
+                                <input type="hidden" form="usdtForm" name="MAX_FILE_SIZE" value="10485760" class="form-control" />
+                              
+                                <div class="mt-2">
+                                <img style="width:100px; height:auto" class="imgPrev" src="" />
+                                </div>
+								 <div class="mt-2 mb-4" align="center">
+                                <button class="btn btn-danger cancel_btn" ng-disabled="loading" style="padding:10px"><span class="arrow-next"><i class="fa fa-times-circle"></i></span> Cancel</button> 
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <button class="btn btn-success paid" id="paid_usdt" ng-disabled="loading" style="padding:10px"> I have paid <span class="arrow-next"><i class="fa fa-check-circle"></i></span>
+            </button>
+			</div>
+            </div>
+			 <ul>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                             Funds will be credited to your Tradovamarkets account after 3 network confirmations.
+                                            </li>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                                Deposits to this address are unlimited. If your payment is not detected automtically, please click "I have paid" button above for confirmation.
+                                            </li>
+                                        </ul>
+										</div>
+										
+										
+										
+            <div class="usdtempty hidden mt-4">
+			 <p>USDT <span class="netName"></span> funding is not available at the moment. Please contact support for help on how to fund your account or select another network.</p>
+			
+			</div>
+			                            </div>
+                            
+                          </div>  
+                                    </div>
+									
+									<div class="tab-pane fade show" id="bch">
+                                           					<div class="card-body">
+									   <div class="card-header">
+									  <h4 class="card-title">Buy Signal via Bitcoin Cash</h4>
+                         
+                                        </div>
+                                <form method="post" action="" id="bchForm" enctype="multipart/form-data">
+                            <div class="form-row mt-4">
+                            <div class="col-md-12">
+                         <label for="addressBch">Select Signal</label>
+                       <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <select id="signalBch" class="form-control" name="signal" required>
+                                                    <option data-value="1500" value="MQL3">MQL3</option>
+                                                                               <option data-value="2500" value="MQL4">MQL4</option>
+                                                                                   <option data-value="3000" value="MQL5">MQL5</option>
+                                                       </select>
+                           </div>
+                     
+                        </div>
+                        <div class="col-md-12 mt-2">
+                         <label for="amountBch">Amount</label>
+                         <p>Signal price is $<span id="minBch">1500</span></p>
+                           <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <input type="hidden" class="form-control" placeholder="" name="method" value="Bitcoin Cash">
+                           <div class="input-group-append">
+ 					<span class="input-group-text">{{ request.user.profile.currency }}</span></div>
+                          <input id="amountBch" type="text" class="form-control" placeholder="Enter amount" value="1500" name="amount" onkeypress="javascript:return isNumber(event)" readonly="readonly" required>
+                          
+                     </div>
+                     </div>
+                     
+                        
+                         <div class="col-md-12 mt-4">
+                            <button class="btn btn-success" type="submit" name="bch_btn" id="bch_btn">Submit</button>
+                            </div>
+                            </div>
+                            </form>
+							</div>
+						<div class="card-body hidden" id="confirmBCH">
+                            <h5 class="card-title">Confirm Your Purchase</h5>
+							<br />
+							  <table class="table table-striped mb-0 table-responsive-sm">
+		<thead>
+		<tr>
+		<th>Signal</th>
+<th>Amount</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="bchSig"></span></td>
+<td>{{ request.user.profile.currency }}<span id="bchAmo">0</span>  </td>
+</tr>
+</tbody>
+</table>
+                            <div class="row wallet-address mt-4">
+                                                          <div class="col-md-12">
+                               
+                                <div class="input-group">
+                                  <input type="text" class="form-control" value="qrzaveh8dnl9jlluv47ptwry92m0a3szeqecxvml09" id="mybchwallet" readonly="">
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"><button onclick="myBchWallet()" class="btn btn-info" id="copyBchBtn">COPY</button></span>
+                                  </div>
+                                </div>
+                                
+                              </div>
+                              <div class="col-md-12">
+                             
+							   <div id="bchqrcode" class="qrcode" title="qrzaveh8dnl9jlluv47ptwry92m0a3szeqecxvml09"></div>
+                              </div>
+                               <div class="col-md-12 mt-4">
+                                                       <label>Upload Payment Proof</label>
+                               <p>Maximum file size is 10MB</p>
+                               <input type="file" form="bchForm" name="file" class="form-control imgFile" required="required" />
+                                <input type="hidden" form="bchForm" name="MAX_FILE_SIZE" value="10485760" class="form-control" />
+                              
+                                <div class="mt-2">
+                                <img style="width:100px; height:auto" class="imgPrev" src="" />
+                                </div>
+								 <div class="mt-2 mb-4" align="center">
+                                <button class="btn btn-danger cancel_btn" ng-disabled="loading" style="padding:10px"><span class="arrow-next"><i class="fa fa-times-circle"></i></span> Cancel</button> 
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <button class="btn btn-success paid" id="paid_bch" ng-disabled="loading" style="padding:10px"> I have paid <span class="arrow-next"><i class="fa fa-check-circle"></i></span>
+            </button>
+			</div>
+            </div>
+			 <ul>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                             Funds will be credited to your Tradovamarkets account after 3 network confirmations.
+                                            </li>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                                Deposits to this address are unlimited. If your payment is not detected automtically, please click "I have paid" button above for confirmation.
+                                            </li>
+                                        </ul>
+                                        </div>
+                            
+                          </div>
+
+                                       
+                                    </div>
+									
+												
+									<div class="tab-pane fade show" id="bnb">
+                                        
+                                           					<div class="card-body">
+									 <div class="card-header">
+									  <h4 class="card-title">Buy Signal via Binance Coin</h4>
+                         
+                                        </div>
+                                <form method="post" action="" id="bnbForm" enctype="multipart/form-data">
+                            <div class="form-row mt-4">
+                            <div class="col-md-12">
+                         <label for="addressBnb">Select Signal</label>
+                       <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <select id="signalBnb" class="form-control" name="signal" required>
+                                                    <option data-value="1500" value="MQL3">MQL3</option>
+                                                                               <option data-value="2500" value="MQL4">MQL4</option>
+                                                                                   <option data-value="3000" value="MQL5">MQL5</option>
+                                                       </select>
+                           </div>
+                     
+                        </div>
+                        <div class="col-md-12 mt-2">
+                         <label for="amountBnb">Amount</label>
+                         <p>Signal price is $<span id="minBnb">1500</span></p>
+                           <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <input type="hidden" class="form-control" placeholder="" name="method" value="Binance Coin">
+                           <div class="input-group-append">
+ 					<span class="input-group-text">{{ request.user.profile.currency }}</span></div>
+                          <input id="amountBnb" type="text" class="form-control" placeholder="Enter amount" value="1500" name="amount" onkeypress="javascript:return isNumber(event)" readonly="readonly" required>
+                          
+                     </div>
+                     </div>
+                     
+                        
+                         <div class="col-md-12 mt-4">
+                            <button class="btn btn-success" type="submit" name="bnb_btn" id="bnb_btn">Submit</button>
+                            </div>
+                            </div>
+                            </form>
+							</div>
+						<div class="card-body hidden" id="confirmBNB">
+                            <h5 class="card-title">Confirm Your Purchase</h5>
+							<br />
+							  <table class="table table-striped mb-0 table-responsive-sm">
+		<thead>
+		<tr>
+		<th>Signal</th>
+<th>Amount</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="bnbSig"></span></td>
+<td>{{ request.user.profile.currency }}<span id="bnbAmo">0</span>  </td>
+</tr>
+</tbody>
+</table>
+                            <div class="row wallet-address mt-4">
+                                                          <div class="col-md-12">
+                               
+                                <div class="input-group">
+                                  <input type="text" class="form-control" value="0x8092628E93Df41165460c38B8A11D02B088180f5" id="mybnbwallet" readonly="">
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"><button onclick="myBnbWallet()" class="btn btn-info" id="copyBnbBtn">COPY</button></span>
+                                  </div>
+                                </div>
+                                
+                              </div>
+                              <div class="col-md-12">
+                             
+							   <div id="bnbqrcode" class="qrcode" title="0x8092628E93Df41165460c38B8A11D02B088180f5"></div>
+                              </div>
+                               <div class="col-md-12 mt-4">
+                                                       <label>Upload Payment Proof</label>
+                               <p>Maximum file size is 10MB</p>
+                               <input type="file" form="bnbForm" name="file" class="form-control imgFile" required="required" />
+                                <input type="hidden" form="bnbForm" name="MAX_FILE_SIZE" value="10485760" class="form-control" />
+                              
+                                <div class="mt-2">
+                                <img style="width:100px; height:auto" class="imgPrev" src="" />
+                                </div>
+								 <div class="mt-2 mb-4" align="center">
+                                <button class="btn btn-danger cancel_btn" ng-disabled="loading" style="padding:10px"><span class="arrow-next"><i class="fa fa-times-circle"></i></span> Cancel</button> 
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <button class="btn btn-success paid" id="paid_bnb" ng-disabled="loading" style="padding:10px"> I have paid <span class="arrow-next"><i class="fa fa-check-circle"></i></span>
+            </button>
+			</div>
+            </div>
+			 <ul>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                             Funds will be credited to your Tradovamarkets account after 3 network confirmations.
+                                            </li>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                                Deposits to this address are unlimited. If your payment is not detected automtically, please click "I have paid" button above for confirmation.
+                                            </li>
+                                        </ul>
+                                        </div>
+                            
+                          </div>
+  
+                                    </div>
+									
+										
+									<div class="tab-pane fade show" id="sol">
+                                        
+     					<div class="card-body">
+									 <div class="card-header">
+									  <h4 class="card-title">Buy Signal via Solana</h4>
+                         
+                                        </div>
+                                <form method="post" action="" id="solForm" enctype="multipart/form-data">
+                            <div class="form-row mt-4">
+                            <div class="col-md-12">
+                         <label for="addressSol">Select Signal</label>
+                       <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <select id="signalSol" class="form-control" name="signal" required>
+                                                    <option data-value="1500" value="MQL3">MQL3</option>
+                                                                               <option data-value="2500" value="MQL4">MQL4</option>
+                                                                                   <option data-value="3000" value="MQL5">MQL5</option>
+                                                       </select>
+                           </div>
+                     
+                        </div>
+                        <div class="col-md-12 mt-2">
+                         <label for="amountSol">Amount</label>
+                         <p>Signal price is $<span id="minSol">1500</span></p>
+                           <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <input type="hidden" class="form-control" placeholder="" name="method" value="Solana">
+                           <div class="input-group-append">
+ 					<span class="input-group-text">{{ request.user.profile.currency }}</span></div>
+                          <input id="amountSol" type="text" class="form-control" placeholder="Enter amount" value="1500" name="amount" onkeypress="javascript:return isNumber(event)" readonly="readonly" required>
+                          
+                     </div>
+                     </div>
+                     
+                        
+                         <div class="col-md-12 mt-4">
+                            <button class="btn btn-success" type="submit" name="sol_btn" id="sol_btn">Submit</button>
+                            </div>
+                            </div>
+                            </form>
+							</div>
+						<div class="card-body hidden" id="confirmSOL">
+                            <h5 class="card-title">Confirm Your Purchase</h5>
+							<br />
+							  <table class="table table-striped mb-0 table-responsive-sm">
+		<thead>
+		<tr>
+		<th>Signal</th>
+<th>Amount</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="solSig"></span></td>
+<td>{{ request.user.profile.currency }}<span id="solAmo">0</span>  </td>
+</tr>
+</tbody>
+</table>
+                            <div class="row wallet-address mt-4">
+                                                          <div class="col-md-12">
+                               
+                                <div class="input-group">                                  <input type="text" class="form-control" value="5BcRVTD4XTvV85VFbQg5XknwD5ta1q7eEDxf38yx3QZQ" id="mysolwallet" readonly="">
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"><button onclick="mySolWallet()" class="btn btn-info" id="copySolBtn">COPY</button></span>
+                                  </div>
+                                </div>
+                                
+                              </div>
+                              <div class="col-md-12">
+                             
+							   <div id="solqrcode" class="qrcode" title="5BcRVTD4XTvV85VFbQg5XknwD5ta1q7eEDxf38yx3QZQ"></div>
+                              </div>
+                               <div class="col-md-12 mt-4">
+                                                       <label>Upload Payment Proof</label>
+                               <p>Maximum file size is 10MB</p>
+                               <input type="file" form="solForm" name="file" class="form-control imgFile" required="required" />
+                                <input type="hidden" form="solForm" name="MAX_FILE_SIZE" value="10485760" class="form-control" />
+                              
+                                <div class="mt-2">
+                                <img style="width:100px; height:auto" class="imgPrev" src="" />
+                                </div>
+								 <div class="mt-2 mb-4" align="center">
+                                <button class="btn btn-danger cancel_btn" ng-disabled="loading" style="padding:10px"><span class="arrow-next"><i class="fa fa-times-circle"></i></span> Cancel</button> 
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <button class="btn btn-success paid" id="paid_sol" ng-disabled="loading" style="padding:10px"> I have paid <span class="arrow-next"><i class="fa fa-check-circle"></i></span>
+            </button>
+			</div>
+            </div>
+			 <ul>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                             Funds will be credited to your Tradovamarkets account after 3 network confirmations.
+                                            </li>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                                Deposits to this address are unlimited. If your payment is not detected automtically, please click "I have paid" button above for confirmation.
+                                            </li>
+                                        </ul>
+                                        </div>
+                            
+                          </div>
+ 
+                                    </div>
+									
+										
+									<div class="tab-pane fade show" id="doge">
+                                          					<div class="card-body">
+									  <div class="card-header">
+									  <h4 class="card-title">Buy Signal via Dogecoin</h4>
+                         
+                                        </div>
+                                <form method="post" action="" id="dogeForm" enctype="multipart/form-data">
+                            <div class="form-row mt-4">
+                            <div class="col-md-12">
+                         <label for="addressDoge">Select Signal</label>
+                       <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <select id="signalDoge" class="form-control" name="signal" required>
+                                                    <option data-value="1500" value="MQL3">MQL3</option>
+                                                                               <option data-value="2500" value="MQL4">MQL4</option>
+                                                                                   <option data-value="3000" value="MQL5">MQL5</option>
+                                                       </select>
+                           </div>
+                     
+                        </div>
+                        <div class="col-md-12 mt-2">
+                         <label for="amountDoge">Amount</label>
+                         <p>Signal price is $<span id="minDoge">1500</span></p>
+                           <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <input type="hidden" class="form-control" placeholder="" name="method" value="Dogecoin">
+                           <div class="input-group-append">
+ 					<span class="input-group-text">{{ request.user.profile.currency }}</span></div>
+                          <input id="amountDoge" type="text" class="form-control" placeholder="Enter amount" value="1500" name="amount" onkeypress="javascript:return isNumber(event)" readonly="readonly" required>
+                          
+                     </div>
+                     </div>
+                     
+                        
+                         <div class="col-md-12 mt-4">
+                            <button class="btn btn-success" type="submit" name="doge_btn" id="doge_btn">Submit</button>
+                            </div>
+                            </div>
+                            </form>
+							</div>
+						<div class="card-body hidden" id="confirmDOGE">
+                            <h5 class="card-title">Confirm Your Purchase</h5>
+							<br />
+							  <table class="table table-striped mb-0 table-responsive-sm">
+		<thead>
+		<tr>
+		<th>Signal</th>
+<th>Amount</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="dogeSig"></span></td>
+<td>{{ request.user.profile.currency }}<span id="dogeAmo">0</span>  </td>
+</tr>
+</tbody>
+</table>
+                            <div class="row wallet-address mt-4">
+                                                          <div class="col-md-12">
+                               
+                                <div class="input-group">
+                                  <input type="text" class="form-control" value="DFG6UYQMxPFVVHKWroYnzj1RGSHwJBWG1B" id="mydogewallet" readonly="">
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"><button onclick="myDogeWallet()" class="btn btn-info" id="copyDogeBtn">COPY</button></span>
+                                  </div>
+                                </div>
+                                
+                              </div>
+                              <div class="col-md-12">
+                             
+							   <div id="dogeqrcode" class="qrcode" title="DFG6UYQMxPFVVHKWroYnzj1RGSHwJBWG1B"></div>
+                              </div>
+                               <div class="col-md-12 mt-4">
+                                                       <label>Upload Payment Proof</label>
+                               <p>Maximum file size is 10MB</p>
+                               <input type="file" form="dogeForm" name="file" class="form-control imgFile" required="required" />
+                                <input type="hidden" form="dogeForm" name="MAX_FILE_SIZE" value="10485760" class="form-control" />
+                              
+                                <div class="mt-2">
+                                <img style="width:100px; height:auto" class="imgPrev" src="" />
+                                </div>
+								 <div class="mt-2 mb-4" align="center">
+                                <button class="btn btn-danger cancel_btn" ng-disabled="loading" style="padding:10px"><span class="arrow-next"><i class="fa fa-times-circle"></i></span> Cancel</button> 
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <button class="btn btn-success paid" id="paid_doge" ng-disabled="loading" style="padding:10px"> I have paid <span class="arrow-next"><i class="fa fa-check-circle"></i></span>
+            </button>
+			</div>
+            </div>
+			 <ul>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                             Funds will be credited to your Tradovamarkets account after 3 network confirmations.
+                                            </li>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                                Deposits to this address are unlimited. If your payment is not detected automtically, please click "I have paid" button above for confirmation.
+                                            </li>
+                                        </ul>
+                                        </div>
+                            
+                          </div>
+  
+                                    </div>
+									
+										
+									<div class="tab-pane fade show" id="hbar">
+                                           					<div class="card-body">
+									  <div class="card-header">
+									  <h4 class="card-title">Buy Signal via Hedera</h4>
+                         
+                                        </div>
+                                <form method="post" action="" id="hbarForm" enctype="multipart/form-data">
+                            <div class="form-row mt-4">
+                            <div class="col-md-12">
+                         <label for="addressHbar">Select Signal</label>
+                       <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <select id="signalHbar" class="form-control" name="signal" required>
+                                                    <option data-value="1500" value="MQL3">MQL3</option>
+                                                                               <option data-value="2500" value="MQL4">MQL4</option>
+                                                                                   <option data-value="3000" value="MQL5">MQL5</option>
+                                                       </select>
+                           </div>
+                     
+                        </div>
+                        <div class="col-md-12 mt-2">
+                         <label for="amountHbar">Amount</label>
+                         <p>Signal price is $<span id="minHbar">1500</span></p>
+                           <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <input type="hidden" class="form-control" placeholder="" name="method" value="Hedera">
+                           <div class="input-group-append">
+ 					<span class="input-group-text">{{ request.user.profile.currency }}</span></div>
+                          <input id="amountHbar" type="text" class="form-control" placeholder="Enter amount" value="1500" name="amount" onkeypress="javascript:return isNumber(event)" readonly="readonly" required>
+                          
+                     </div>
+                     </div>
+                     
+                        
+                         <div class="col-md-12 mt-4">
+                            <button class="btn btn-success" type="submit" name="hbar_btn" id="hbar_btn">Submit</button>
+                            </div>
+                            </div>
+                            </form>
+							</div>
+						<div class="card-body hidden" id="confirmHBAR">
+                            <h5 class="card-title">Confirm Your Purchase</h5>
+							<br />
+							  <table class="table table-striped mb-0 table-responsive-sm">
+		<thead>
+		<tr>
+		<th>Signal</th>
+<th>Amount</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="hbarSig"></span></td>
+<td>{{ request.user.profile.currency }}<span id="hbarAmo">0</span>  </td>
+</tr>
+</tbody>
+</table>
+                            <div class="row wallet-address mt-4">
+                                         <div class="col-md-12">
+             <p>Hedera funding is not available at the moment. Please contact support for help on how to fund your account with Hedera or select another deposit method.</p>
+             </div>
+                                         </div>
+                            
+                          </div>
+ 
+                                    </div>
+									
+										
+									<div class="tab-pane fade show" id="bonk">
+                                        
+                                          					<div class="card-body">
+									 <div class="card-header">
+									  <h4 class="card-title">Buy Signal via Bonk</h4>
+                         
+                                        </div>
+                                <form method="post" action="" id="bonkForm" enctype="multipart/form-data">
+                            <div class="form-row mt-4">
+                            <div class="col-md-12">
+                         <label for="addressBonk">Select Signal</label>
+                       <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <select id="signalBonk" class="form-control" name="signal" required>
+                                                    <option data-value="1500" value="MQL3">MQL3</option>
+                                                                               <option data-value="2500" value="MQL4">MQL4</option>
+                                                                                   <option data-value="3000" value="MQL5">MQL5</option>
+                                                       </select>
+                           </div>
+                     
+                        </div>
+                        <div class="col-md-12 mt-2">
+                         <label for="amountBonk">Amount</label>
+                         <p>Signal price is $<span id="minBonk">1500</span></p>
+                           <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <input type="hidden" class="form-control" placeholder="" name="method" value="Bonk">
+                           <div class="input-group-append">
+ 					<span class="input-group-text">{{ request.user.profile.currency }}</span></div>
+                          <input id="amountBonk" type="text" class="form-control" placeholder="Enter amount" value="1500" name="amount" onkeypress="javascript:return isNumber(event)" readonly="readonly" required>
+                          
+                     </div>
+                     </div>
+                     
+                        
+                         <div class="col-md-12 mt-4">
+                            <button class="btn btn-success" type="submit" name="bonk_btn" id="bonk_btn">Submit</button>
+                            </div>
+                            </div>
+                            </form>
+							</div>
+						<div class="card-body hidden" id="confirmBONK">
+                            <h5 class="card-title">Confirm Your Purchase</h5>
+							<br />
+							  <table class="table table-striped mb-0 table-responsive-sm">
+		<thead>
+		<tr>
+		<th>Signal</th>
+<th>Amount</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="bonkSig"></span></td>
+<td>{{ request.user.profile.currency }}<span id="bonkAmo">0</span>  </td>
+</tr>
+</tbody>
+</table>
+                            <div class="row wallet-address mt-4">
+                                         <div class="col-md-12">
+             <p>Bonk funding is not available at the moment. Please contact support for help on how to fund your account with Bonk or select another deposit method.</p>
+             </div>
+                                         </div>
+                            
+                          </div>
+
+                                    </div>
+									
+										
+									<div class="tab-pane fade show" id="xrp">
+                                         					<div class="card-body">
+									  <div class="card-header">
+									  <h4 class="card-title">Buy Signal via Ripple</h4>
+                         
+                                        </div>
+                                <form method="post" action="" id="xrpForm" enctype="multipart/form-data">
+                            <div class="form-row mt-4">
+                            <div class="col-md-12">
+                         <label for="addressXrp">Select Signal</label>
+                       <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <select id="signalXrp" class="form-control" name="signal" required>
+                                                    <option data-value="1500" value="MQL3">MQL3</option>
+                                                                               <option data-value="2500" value="MQL4">MQL4</option>
+                                                                                   <option data-value="3000" value="MQL5">MQL5</option>
+                                                       </select>
+                           </div>
+                     
+                        </div>
+                        <div class="col-md-12 mt-2">
+                         <label for="amountXrp">Amount</label>
+                         <p>Signal price is $<span id="minXrp">1500</span></p>
+                           <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <input type="hidden" class="form-control" placeholder="" name="method" value="Ripple">
+                           <div class="input-group-append">
+ 					<span class="input-group-text">{{ request.user.profile.currency }}</span></div>
+                          <input id="amountXrp" type="text" class="form-control" placeholder="Enter amount" value="1500" name="amount" onkeypress="javascript:return isNumber(event)" readonly="readonly" required>
+                          
+                     </div>
+                     </div>
+                     
+                        
+                         <div class="col-md-12 mt-4">
+                            <button class="btn btn-success" type="submit" name="xrp_btn" id="xrp_btn">Submit</button>
+                            </div>
+                            </div>
+                            </form>
+							</div>
+						<div class="card-body hidden" id="confirmXRP">
+                            <h5 class="card-title">Confirm Your Purchase</h5>
+							<br />
+							  <table class="table table-striped mb-0 table-responsive-sm">
+		<thead>
+		<tr>
+		<th>Signal</th>
+<th>Amount</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="xrpSig"></span></td>
+<td>{{ request.user.profile.currency }}<span id="xrpAmo">0</span>  </td>
+</tr>
+</tbody>
+</table>
+                            <div class="row wallet-address mt-4">
+                                                          <div class="col-md-12">
+                               
+                                <div class="input-group">
+                                  <input type="text" class="form-control" value="rEgvWGwn3ezqgYNxPtQ3cUY8RkMSw1va8e" id="myxrpwallet" readonly="">
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"><button onclick="myXrpWallet()" class="btn btn-info" id="copyXrpBtn">COPY</button></span>
+                                  </div>
+                                </div>
+                                
+                              </div>
+                              <div class="col-md-12">
+                             
+							   <div id="xrpqrcode" class="qrcode" title="rEgvWGwn3ezqgYNxPtQ3cUY8RkMSw1va8e"></div>
+                              </div>
+                               <div class="col-md-12 mt-4">
+                                                       <label>Upload Payment Proof</label>
+                               <p>Maximum file size is 10MB</p>
+                               <input type="file" form="xrpForm" name="file" class="form-control imgFile" required="required" />
+                                <input type="hidden" form="xrpForm" name="MAX_FILE_SIZE" value="10485760" class="form-control" />
+                              
+                                <div class="mt-2">
+                                <img style="width:100px; height:auto" class="imgPrev" src="" />
+                                </div>
+								 <div class="mt-2 mb-4" align="center">
+                                <button class="btn btn-danger cancel_btn" ng-disabled="loading" style="padding:10px"><span class="arrow-next"><i class="fa fa-times-circle"></i></span> Cancel</button> 
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <button class="btn btn-success paid" id="paid_xrp" ng-disabled="loading" style="padding:10px"> I have paid <span class="arrow-next"><i class="fa fa-check-circle"></i></span>
+            </button>
+			</div>
+            </div>
+			 <ul>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                             Funds will be credited to your Tradovamarkets account after 3 network confirmations.
+                                            </li>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                                Deposits to this address are unlimited. If your payment is not detected automtically, please click "I have paid" button above for confirmation.
+                                            </li>
+                                        </ul>
+                                        </div>
+                            
+                          </div>
+
+                                    </div>
+									
+										
+									<div class="tab-pane fade show" id="shib">
+                                          					<div class="card-body">
+									  <div class="card-header">
+									  <h4 class="card-title">Buy Signal via Shiba Inu</h4>
+                         
+                                        </div>
+                                <form method="post" action="" id="shibForm" enctype="multipart/form-data">
+                            <div class="form-row mt-4">
+                            <div class="col-md-12">
+                         <label for="addressShib">Select Signal</label>
+                       <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <select id="signalShib" class="form-control" name="signal" required>
+                                                    <option data-value="1500" value="MQL3">MQL3</option>
+                                                                               <option data-value="2500" value="MQL4">MQL4</option>
+                                                                                   <option data-value="3000" value="MQL5">MQL5</option>
+                                                       </select>
+                           </div>
+                     
+                        </div>
+                        <div class="col-md-12 mt-2">
+                         <label for="amountShib">Amount</label>
+                         <p>Signal price is $<span id="minShib">1500</span></p>
+                           <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <input type="hidden" class="form-control" placeholder="" name="method" value="Shiba Inu">
+                           <div class="input-group-append">
+ 					<span class="input-group-text">{{ request.user.profile.currency }}</span></div>
+                          <input id="amountShib" type="text" class="form-control" placeholder="Enter amount" value="1500" name="amount" onkeypress="javascript:return isNumber(event)" readonly="readonly" required>
+                          
+                     </div>
+                     </div>
+                     
+                        
+                         <div class="col-md-12 mt-4">
+                            <button class="btn btn-success" type="submit" name="shib_btn" id="shib_btn">Submit</button>
+                            </div>
+                            </div>
+                            </form>
+							</div>
+						<div class="card-body hidden" id="confirmSHIB">
+                            <h5 class="card-title">Confirm Your Purchase</h5>
+							<br />
+							  <table class="table table-striped mb-0 table-responsive-sm">
+		<thead>
+		<tr>
+		<th>Signal</th>
+<th>Amount</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="shibSig"></span></td>
+<td>{{ request.user.profile.currency }}<span id="shibAmo">0</span>  </td>
+</tr>
+</tbody>
+</table>
+                            <div class="row wallet-address mt-4">
+                                                          <div class="col-md-12">
+                               
+                                <div class="input-group">
+                                  <input type="text" class="form-control" value="0xBfC0E3A6E52AC7069b5019Eb591b562D6f146a5B" id="myshibwallet" readonly="">
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"><button onclick="myShibWallet()" class="btn btn-info" id="copyShibBtn">COPY</button></span>
+                                  </div>
+                                </div>
+                                
+                              </div>
+                              <div class="col-md-12">
+                             
+							   <div id="shibqrcode" class="qrcode" title="0xBfC0E3A6E52AC7069b5019Eb591b562D6f146a5B"></div>
+                              </div>
+                               <div class="col-md-12 mt-4">
+                                                       <label>Upload Payment Proof</label>
+                               <p>Maximum file size is 10MB</p>
+                               <input type="file" form="shibForm" name="file" class="form-control imgFile" required="required" />
+                                <input type="hidden" form="shibForm" name="MAX_FILE_SIZE" value="10485760" class="form-control" />
+                              
+                                <div class="mt-2">
+                                <img style="width:100px; height:auto" class="imgPrev" src="" />
+                                </div>
+								 <div class="mt-2 mb-4" align="center">
+                                <button class="btn btn-danger cancel_btn" ng-disabled="loading" style="padding:10px"><span class="arrow-next"><i class="fa fa-times-circle"></i></span> Cancel</button> 
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <button class="btn btn-success paid" id="paid_shib" ng-disabled="loading" style="padding:10px"> I have paid <span class="arrow-next"><i class="fa fa-check-circle"></i></span>
+            </button>
+			</div>
+            </div>
+			 <ul>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                             Funds will be credited to your Tradovamarkets account after 3 network confirmations.
+                                            </li>
+                                            <li>
+                                                <i class="mdi mdi-checkbox-blank-circle"></i>
+                                                Deposits to this address are unlimited. If your payment is not detected automtically, please click "I have paid" button above for confirmation.
+                                            </li>
+                                        </ul>
+                                        </div>
+                            
+                          </div>
+ 
+                                    </div>
+									
+									
+                                </div>
+								</div>
+								<!-- end crypto -->
+								<!-- start fiat-->
+								<div class="fiat tabDiv hidden">
+<ul class="nav nav-tabs" role="tablist">
+
+    <li class="nav-item">
+        <a class="nav-link active" data-toggle="tab" href="#cash">
+            <img src="https://cdn.simpleicons.org/cashapp/00D632"
+                 alt="Cash App" class="avatar-sm">
+            CASH APP
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#bank">
+            <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png"
+                 alt="Bank Transfer" class="avatar-sm">
+            BANK
+        </a>
+    </li>
+
+</ul>
+								 <div class="tab-content fiat">
+								 	
+									<div class="tab-pane fade show active" id="cash">
+                                        					<div class="card-body">
+									  <div class="card-header">
+									  <h4 class="card-title">Buy Signal via Cash App</h4>
+                         
+                                        </div>
+                                <form method="post" action="" id="cashForm" enctype="multipart/form-data">
+                            <div class="form-row mt-4">
+                            <div class="col-md-12">
+                         <label for="addressCash">Select Signal</label>
+                       <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <select id="signalCash" class="form-control" name="signal" required>
+                                                    <option data-value="1500" value="MQL3">MQL3</option>
+                                                                               <option data-value="2500" value="MQL4">MQL4</option>
+                                                                                   <option data-value="3000" value="MQL5">MQL5</option>
+                                                       </select>
+                           </div>
+                     
+                        </div>
+                        <div class="col-md-12 mt-2">
+                         <label for="amountCash">Amount</label>
+                         <p>Signal price is $<span id="minCash">1500</span></p>
+                           <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <input type="hidden" class="form-control" placeholder="" name="method" value="Cash App">
+                           <div class="input-group-append">
+ 					<span class="input-group-text">{{ request.user.profile.currency }}</span></div>
+                          <input id="amountCash" type="text" class="form-control" placeholder="Enter amount" value="1500" name="amount" onkeypress="javascript:return isNumber(event)" readonly="readonly" required>
+                          
+                     </div>
+                     </div>
+                     
+                        
+                         <div class="col-md-12 mt-4">
+                            <button class="btn btn-success" type="submit" name="cash_btn" id="cash_btn">Submit</button>
+                            </div>
+                            </div>
+                            </form>
+							</div>
+						<div class="card-body hidden" id="confirmCASH">
+                            <h5 class="card-title">Confirm Your Purchase</h5>
+							<br />
+							  <table class="table table-striped mb-0 table-responsive-sm">
+		<thead>
+		<tr>
+		<th>Signal</th>
+<th>Amount</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="cashSig"></span></td>
+<td>{{ request.user.profile.currency }}<span id="cashAmo">0</span></td>
+</tr>
+</tbody>
+</table>
+                            <div class="row wallet-address mt-4">
+                                         <div class="col-md-12">
+             <p>Cash App funding is not available at the moment. Please contact support for help on how to fund your account with Cash App or select another deposit method.</p>
+             </div>
+                                         </div>
+                            
+                          </div>
+
+                                       
+                                    </div>
+									
+										
+									<div class="tab-pane fade show" id="bank">
+                                        					<div class="card-body">
+									  <div class="card-header">
+									  <h4 class="card-title">Buy Signal via Bank</h4>
+                         
+                                        </div>
+                                <form method="post" action="" id="bankForm" enctype="multipart/form-data">
+                            <div class="form-row mt-4">
+                            <div class="col-md-12">
+                         <label for="addressBank">Select Signal</label>
+                       <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <select id="signalBank" class="form-control" name="signal" required>
+                                                    <option data-value="1500" value="MQL3">MQL3</option>
+                                                                               <option data-value="2500" value="MQL4">MQL4</option>
+                                                                                   <option data-value="3000" value="MQL5">MQL5</option>
+                                                       </select>
+                           </div>
+                     
+                        </div>
+                        <div class="col-md-12 mt-2">
+                         <label for="amountBank">Amount</label>
+                         <p>Signal price is $<span id="minBank">1500</span></p>
+                           <div class="input-group input-group-merge input-group-alternative">
+                    
+                          <input type="hidden" class="form-control" placeholder="" name="method" value="Bank Transfer">
+                           <div class="input-group-append">
+ 					<span class="input-group-text">{{ request.user.profile.currency }}</span></div>
+                          <input id="amountBank" type="text" class="form-control" placeholder="Enter amount" value="1500" name="amount" onkeypress="javascript:return isNumber(event)" readonly="readonly" required>
+                          
+                     </div>
+                     </div>
+                     
+                        
+                         <div class="col-md-12 mt-4">
+                            <button class="btn btn-success" type="submit" name="bank_btn" id="bank_btn">Submit</button>
+                            </div>
+                            </div>
+                            </form>
+							</div>
+						<div class="card-body hidden" id="confirmBANK">
+                            <h5 class="card-title">Confirm Your Purchase</h5>
+							<br />
+							  <table class="table table-striped mb-0 table-responsive-sm">
+		<thead>
+		<tr>
+		<th>Signal</th>
+<th>Amount</th>
+
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="bankSig"></span></td>
+<td>{{ request.user.profile.currency }}<span id="bankAmo">0</span></td>
+</tr>
+</tbody>
+</table>
+                            <div class="row wallet-address mt-4">
+                                         <div class="col-md-12">
+             <p>Bank Transfer funding is not available at the moment. Please contact support for help on how to fund your account with Bank Transfer or select another deposit method.</p>
+             </div>
+                                         </div>
+                            
+                          </div>
+
+                                       
+                                    </div>
+									
+									
+									
+									
+								 </div>
+								</div>
+								<!-- end fiat -->
+								
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<script>
+$(function(){
+$('#myCat li a').click(function(){
+$('.tabDiv').addClass('hidden');
+$($(this).attr('href')).removeClass('hidden');
+});
+});
+</script>
+ <script>
+const btcqrcode = document.getElementById("btcqrcode");
+const btctextInput = document.getElementById("mywallet");
+const btcqr = new QRCode(btcqrcode);
+btcqr.makeCode(btctextInput.value.trim());
+
+const bchqrcode = document.getElementById("bchqrcode");
+const bchtextInput = document.getElementById("mybchwallet");
+const bchqr = new QRCode(bchqrcode);
+bchqr.makeCode(bchtextInput.value.trim());
+
+const ethqrcode = document.getElementById("ethqrcode");
+const ethtextInput = document.getElementById("myethwallet");
+const ethqr = new QRCode(ethqrcode);
+ethqr.makeCode(ethtextInput.value.trim());
+
+const bnbqrcode = document.getElementById("bnbqrcode");
+const bnbtextInput = document.getElementById("mybnbwallet");
+const bnbqr = new QRCode(bnbqrcode);
+bnbqr.makeCode(bnbtextInput.value.trim());
+
+
+const dogeqrcode = document.getElementById("dogeqrcode");
+const dogetextInput = document.getElementById("mydogewallet");
+const dogeqr = new QRCode(dogeqrcode);
+dogeqr.makeCode(dogetextInput.value.trim()); 
+
+const xrpqrcode = document.getElementById("xrpqrcode");
+const xrptextInput = document.getElementById("myxrpwallet");
+const xrpqr = new QRCode(xrpqrcode);
+xrpqr.makeCode(xrptextInput.value.trim()); 
+
+const solqrcode = document.getElementById("solqrcode");
+const soltextInput = document.getElementById("mysolwallet");
+const solqr = new QRCode(solqrcode);
+solqr.makeCode(soltextInput.value.trim());
+
+const shibqrcode = document.getElementById("shibqrcode");
+const shibtextInput = document.getElementById("myshibwallet");
+const shibqr = new QRCode(shibqrcode);
+shibqr.makeCode(shibtextInput.value.trim()); 
+
+const hbarqrcode = document.getElementById("hbarqrcode");
+const hbartextInput = document.getElementById("myhbarwallet");
+const hbarqr = new QRCode(hbarqrcode);
+hbarqr.makeCode(hbartextInput.value.trim()); 
+
+const bonkqrcode = document.getElementById("bonkqrcode");
+const bonktextInput = document.getElementById("mybonkwallet");
+const bonkqr = new QRCode(bonkqrcode);
+bonkqr.makeCode(bonktextInput.value.trim());  
+
+const cashqrcode = document.getElementById("cashqrcode");
+const cashtextInput = document.getElementById("mycashwallet");
+const cashqr = new QRCode(cashqrcode);
+cashqr.makeCode(cashtextInput.value.trim()); 
+
+const usdtqrcode = document.getElementById("usdtqrcode");
+const usdttextInput = document.getElementById("myusdtwallet");
+const usdtqr = new QRCode(usdtqrcode);
+usdtqr.makeCode(usdttextInput.value.trim());
+</script>
+<script>
+$(function(){
+$('#usdtnetwork').on('change', function(){
+$("#copyUsdtBtn").html('COPY');
+$("#usdtqrcode").html('');
+var network = $(this).val();
+var usdtwallet = $(this).find('option:selected').data('target');
+if(network == '' || usdtwallet == ''){
+$('.usdtfull').addClass('hidden');
+$('.usdtempty').removeClass('hidden');
+$('.netName').text(network);
+}
+else{
+$('.usdtempty').addClass('hidden');
+$('.usdtfull').removeClass('hidden');
+$('#myusdtwallet').val(usdtwallet);
+$('#usdtqrcode').attr('title',usdtwallet);
+const usdtqrcode = document.getElementById("usdtqrcode");
+//const usdttextInput = document.getElementById("myusdtwallet");
+const usdtqr = new QRCode(usdtqrcode);
+usdtqr.makeCode(usdtwallet.trim());
+}
+});
+}); 
+</script>
+<script>
+$(function(){
+$('.cancel_btn').click(function(){
+		window.location.href="";
+	});
+})
+
+var mindep = parseFloat(20);
+</script>
+
+<script>
+function scrollTarget(href){
+	$('html, body').stop().animate({
+		scrollTop:$(href).offset().top
+		}, 'slow');
+};
+</script>
+<script>
+$(function(){
+	
+	var signal_name = $('#signalBtc').val();
+	var signal_price = $('#signalBtc').find('option:selected').data('value');
+	$('#minBtc').html(signal_price);
+	$('#amountBtc').val(signal_price);
+	
+	$('#signalBtc').on('change',function(){
+		var signal_name = $(this).val();
+		signal_price = $(this).find('option:selected').data('value');
+		$('#minBtc').html(signal_price);
+		$('#amountBtc').val(signal_price);
+		if($('#amountBtc').val() != signal_price){
+			$('#btc_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#btc_btn').removeAttr('disabled');	
+		}
+	});
+	
+	$('#amountBtc').on('keyup', function(){
+		if($(this).val() != signal_price){
+			$('#btc_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#btc_btn').removeAttr('disabled');	
+		}
+	});
+	$('#btc_btn').on('click',function(e){
+		e.preventDefault();
+		if($('#amountBtc').val() != signal_price){
+			$('#confirmBTC').addClass('hidden');	
+			alert('Signal price is ' + signal_price);
+		}
+		
+		
+		else{
+			$('#confirmBTC').removeClass('hidden');
+			
+			$('#btcSig').text($('#signalBtc').val());
+			$('#btcAmo').text($('#btcForm input[name="amount"]').val());	
+			var amountBtc = parseFloat('0.00');
+			$('#btcfullamount').text((parseFloat($('#btcForm input[name="amount"]').val()) / amountBtc).toFixed(2));
+			scrollTarget('#confirmBTC');
+		}
+	});
+	
+	
+	$('#paid_btc').click(function(){
+		$('#btcForm').submit();
+	});
+	
+})
+</script>
+
+<script>
+$(function(){
+	
+	var signal_name = $('#signalEth').val();
+	var signal_price = $('#signalEth').find('option:selected').data('value');
+	$('#minEth').html(signal_price);
+	$('#amountEth').val(signal_price);
+	
+	$('#signalEth').on('change',function(){
+		var signal_name = $(this).val();
+		signal_price = $(this).find('option:selected').data('value');
+		$('#minEth').html(signal_price);
+		$('#amountEth').val(signal_price);
+		if($('#amountEth').val() != signal_price){
+			$('#eth_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#eth_btn').removeAttr('disabled');	
+		}
+	});
+	
+	$('#amountEth').on('keyup', function(){
+		if($(this).val() != signal_price){
+			$('#eth_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#eth_btn').removeAttr('disabled');	
+		}
+	});
+	$('#eth_btn').on('click',function(e){
+		e.preventDefault();
+		if($('#amountEth').val() != signal_price){
+			$('#confirmETH').addClass('hidden');	
+			alert('Signal price is ' + signal_price);
+		}
+		
+		else{
+			$('#confirmETH').removeClass('hidden');
+		
+			$('#ethSig').text($('#signalEth').val());
+			$('#ethAmo').text($('#ethForm input[name="amount"]').val());	
+			var amountEth = parseFloat('0.00');
+			$('#ethfullamount').text((parseFloat($('#ethForm input[name="amount"]').val()) / amountEth).toFixed(2));
+			scrollTarget('#confirmETH');
+		}
+	});
+	
+	
+	$('#paid_eth').click(function(){
+		$('#ethForm').submit();
+	});
+	
+})
+</script>
+
+<script>
+$(function(){
+	
+	var signal_name = $('#signalUsdt').val();
+	var signal_price = $('#signalUsdt').find('option:selected').data('value');
+	$('#minUsdt').html(signal_price);
+	$('#amountUsdt').val(signal_price);
+	
+	$('#signalUsdt').on('change',function(){
+		var signal_name = $(this).val();
+		signal_price = $(this).find('option:selected').data('value');
+		$('#minUsdt').html(signal_price);
+		$('#amountUsdt').val(signal_price);
+		if($('#amountUsdt').val() != signal_price){
+			$('#usdt_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#usdt_btn').removeAttr('disabled');	
+		}
+	});
+	
+	$('#amountUsdt').on('keyup', function(){
+		if($(this).val() != signal_price){
+			$('#usdt_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#usdt_btn').removeAttr('disabled');	
+		}
+	});
+	$('#usdt_btn').on('click',function(e){
+		e.preventDefault();
+		if($('#amountUsdt').val() != signal_price){
+			$('#confirmUSDT').addClass('hidden');	
+			alert('Signal price is ' + signal_price);
+		}
+		
+		else{
+			$('#confirmUSDT').removeClass('hidden');
+		
+			$('#usdtSig').text($('#signalUsdt').val());
+			$('#usdtAmo').text($('#usdtForm input[name="amount"]').val());	
+			var amountUsdt = parseFloat('0.00');
+			$('#usdtfullamount').text((parseFloat($('#usdtForm input[name="amount"]').val()) / amountUsdt).toFixed(2));
+			scrollTarget('#confirmUSDT');
+		}
+	});
+	
+	
+	$('#paid_usdt').click(function(){
+		$('#usdtForm').submit();
+	});
+	
+})
+</script>
+
+<script>
+$(function(){
+	
+	var signal_name = $('#signalBch').val();
+	var signal_price = $('#signalBch').find('option:selected').data('value');
+	$('#minBch').html(signal_price);
+	$('#amountBch').val(signal_price);
+	
+	$('#signalBch').on('change',function(){
+		var signal_name = $(this).val();
+		signal_price = $(this).find('option:selected').data('value');
+		$('#minBch').html(signal_price);
+		$('#amountBch').val(signal_price);
+		if($('#amountBch').val() != signal_price){
+			$('#bch_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#bch_btn').removeAttr('disabled');	
+		}
+	});
+	
+	$('#amountBch').on('keyup', function(){
+		if($(this).val() != signal_price){
+			$('#bch_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#bch_btn').removeAttr('disabled');	
+		}
+	});
+	$('#bch_btn').on('click',function(e){
+		e.preventDefault();
+		if($('#amountBch').val() != signal_price){
+			$('#confirmBCH').addClass('hidden');	
+			alert('Signal price is ' + signal_price);
+		}
+		
+		
+		else{
+			$('#confirmBCH').removeClass('hidden');
+		
+			$('#bchSig').text($('#signalBch').val());
+			$('#bchAmo').text($('#bchForm input[name="amount"]').val());	
+			var amountBch = parseFloat('0.00');
+			$('#bchfullamount').text((parseFloat($('#bchForm input[name="amount"]').val()) / amountBch).toFixed(2));
+			scrollTarget('#confirmBCH');
+		}
+	});
+	
+	
+	$('#paid_bch').click(function(){
+		$('#bchForm').submit();
+	});
+	
+})
+</script>
+
+<script>
+$(function(){
+	
+	var signal_name = $('#signalBnb').val();
+	var signal_price = $('#signalBnb').find('option:selected').data('value');
+	$('#minBnb').html(signal_price);
+	$('#amountBnb').val(signal_price);
+	
+	$('#signalBnb').on('change',function(){
+		var signal_name = $(this).val();
+		signal_price = $(this).find('option:selected').data('value');
+		$('#minBnb').html(signal_price);
+		$('#amountBnb').val(signal_price);
+		if($('#amountBnb').val() != signal_price){
+			$('#bnb_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#bnb_btn').removeAttr('disabled');	
+		}
+	});
+	
+	$('#amountBnb').on('keyup', function(){
+		if($(this).val() != signal_price){
+			$('#bnb_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#bnb_btn').removeAttr('disabled');	
+		}
+	});
+	$('#bnb_btn').on('click',function(e){
+		e.preventDefault();
+		if($('#amountBnb').val() != signal_price){
+			$('#confirmBNB').addClass('hidden');	
+			alert('Signal price is ' + signal_price);
+		}
+		
+		
+		else{
+			$('#confirmBNB').removeClass('hidden');
+		
+			$('#bnbSig').text($('#signalBnb').val());
+			$('#bnbAmo').text($('#bnbForm input[name="amount"]').val());	
+			var amountBnb = parseFloat('0.00');
+			$('#bnbfullamount').text((parseFloat($('#bnbForm input[name="amount"]').val()) / amountBnb).toFixed(2));
+			scrollTarget('#confirmBNB');
+		}
+	});
+	
+	
+	$('#paid_bnb').click(function(){
+		$('#bnbForm').submit();
+	});
+	
+})
+</script>
+
+<script>
+$(function(){
+	var signal_name = $('#signalDoge').val();
+	var signal_price = $('#signalDoge').find('option:selected').data('value');
+	$('#minDoge').html(signal_price);
+	$('#amountDoge').val(signal_price);
+	
+	$('#signalDoge').on('change',function(){
+		var signal_name = $(this).val();
+		signal_price = $(this).find('option:selected').data('value');
+		$('#minDoge').html(signal_price);
+		$('#amountDoge').val(signal_price);
+		if($('#amountDoge').val() != signal_price){
+			$('#doge_btn').attr('disabled', 'disabled');
+		}
+				else{
+			$('#doge_btn').removeAttr('disabled');	
+		}
+	});
+	
+	$('#amountDoge').on('keyup', function(){
+		if($(this).val() != signal_price){
+			$('#doge_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#doge_btn').removeAttr('disabled');	
+		}
+	});
+	$('#doge_btn').on('click',function(e){
+		e.preventDefault();
+		if($('#amountDoge').val() != signal_price){
+			$('#confirmDOGE').addClass('hidden');	
+			alert('Signal price is ' + signal_price);
+		}
+		
+		else{
+			$('#confirmDOGE').removeClass('hidden');
+		
+			$('#dogeSig').text($('#signalDoge').val());
+			$('#dogeAmo').text($('#dogeForm input[name="amount"]').val());	
+			var amountDoge = parseFloat('0.00');
+			$('#dogefullamount').text((parseFloat($('#dogeForm input[name="amount"]').val()) / amountDoge).toFixed(2));
+			scrollTarget('#confirmDOGE');
+		}
+	});
+	
+	
+	$('#paid_doge').click(function(){
+		$('#dogeForm').submit();
+	});
+	
+})
+</script>
+
+<script>
+$(function(){
+	var signal_name = $('#signalXrp').val();
+	var signal_price = $('#signalXrp').find('option:selected').data('value');
+	$('#minXrp').html(signal_price);
+	$('#amountXrp').val(signal_price);
+	
+	$('#signalXrp').on('change',function(){
+		var signal_name = $(this).val();
+		signal_price = $(this).find('option:selected').data('value');
+		$('#minXrp').html(signal_price);
+		$('#amountXrp').val(signal_price);
+		if($('#amountXrp').val() != signal_price){
+			$('#xrp_btn').attr('disabled', 'disabled');
+		}
+				else{
+			$('#xrp_btn').removeAttr('disabled');	
+		}
+	});
+	
+	$('#amountXrp').on('keyup', function(){
+		if($(this).val() != signal_price){
+			$('#xrp_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#xrp_btn').removeAttr('disabled');	
+		}
+	});
+	$('#xrp_btn').on('click',function(e){
+		e.preventDefault();
+		if($('#amountXrp').val() != signal_price){
+			$('#confirmXRP').addClass('hidden');	
+			alert('Signal price is ' + signal_price);
+		}
+		
+		else{
+			$('#confirmXRP').removeClass('hidden');
+		
+			$('#xrpSig').text($('#signalXrp').val());
+			$('#xrpAmo').text($('#xrpForm input[name="amount"]').val());	
+			var amountXrp = parseFloat('0.00');
+			$('#xrpfullamount').text((parseFloat($('#xrpForm input[name="amount"]').val()) / amountXrp).toFixed(2));
+			scrollTarget('#confirmXRP');
+		}
+	});
+	
+	
+	$('#paid_xrp').click(function(){
+		$('#xrpForm').submit();
+	});
+	
+})
+</script>
+
+<script>
+$(function(){
+	var signal_name = $('#signalSol').val();
+	var signal_price = $('#signalSol').find('option:selected').data('value');
+	$('#minSol').html(signal_price);
+	$('#amountSol').val(signal_price);
+	
+	$('#signalSol').on('change',function(){
+		var signal_name = $(this).val();
+		signal_price = $(this).find('option:selected').data('value');
+		$('#minSol').html(signal_price);
+		$('#amountSol').val(signal_price);
+		if($('#amountSol').val() != signal_price){
+			$('#sol_btn').attr('disabled', 'disabled');
+		}
+				else{
+			$('#sol_btn').removeAttr('disabled');	
+		}
+	});
+	
+	$('#amountSol').on('keyup', function(){
+		if($(this).val() != signal_price){
+			$('#sol_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#sol_btn').removeAttr('disabled');	
+		}
+	});
+	$('#sol_btn').on('click',function(e){
+		e.preventDefault();
+		if($('#amountSol').val() != signal_price){
+			$('#confirmSOL').addClass('hidden');	
+			alert('Signal price is ' + signal_price);
+		}
+		
+		else{
+			$('#confirmSOL').removeClass('hidden');
+		
+			$('#solSig').text($('#signalSol').val());
+			$('#solAmo').text($('#solForm input[name="amount"]').val());	
+			var amountSol = parseFloat('0.00');
+			$('#solfullamount').text((parseFloat($('#solForm input[name="amount"]').val()) / amountSol).toFixed(2));
+			scrollTarget('#confirmSOL');
+		}
+	});
+	
+	
+	$('#paid_sol').click(function(){
+		$('#solForm').submit();
+	});
+	
+})
+</script>
+
+<script>
+$(function(){
+	var signal_name = $('#signalShib').val();
+	var signal_price = $('#signalShib').find('option:selected').data('value');
+	$('#minShib').html(signal_price);
+	$('#amountShib').val(signal_price);
+	
+	$('#signalShib').on('change',function(){
+		var signal_name = $(this).val();
+		signal_price = $(this).find('option:selected').data('value');
+		$('#minShib').html(signal_price);
+		$('#amountShib').val(signal_price);
+		if($('#amountShib').val() != signal_price){
+			$('#shib_btn').attr('disabled', 'disabled');
+		}
+				else{
+			$('#shib_btn').removeAttr('disabled');	
+		}
+	});
+	
+	$('#amountShib').on('keyup', function(){
+		if($(this).val() != signal_price){
+			$('#shib_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#shib_btn').removeAttr('disabled');	
+		}
+	});
+	$('#shib_btn').on('click',function(e){
+		e.preventDefault();
+		if($('#amountShib').val() != signal_price){
+			$('#confirmSHIB').addClass('hidden');	
+			alert('Signal price is ' + signal_price);
+		}
+		
+		else{
+			$('#confirmSHIB').removeClass('hidden');
+		
+			$('#shibSig').text($('#signalShib').val());
+			$('#shibAmo').text($('#shibForm input[name="amount"]').val());	
+			var amountShib = parseFloat('0.00');
+			$('#shibfullamount').text((parseFloat($('#shibForm input[name="amount"]').val()) / amountShib).toFixed(2));
+			scrollTarget('#confirmSHIB');
+		}
+	});
+	
+	
+	$('#paid_shib').click(function(){
+		$('#shibForm').submit();
+	});
+	
+})
+</script>
+
+<script>
+$(function(){
+	var signal_name = $('#signalHbar').val();
+	var signal_price = $('#signalHbar').find('option:selected').data('value');
+	$('#minHbar').html(signal_price);
+	$('#amountHbar').val(signal_price);
+	
+	$('#signalHbar').on('change',function(){
+		var signal_name = $(this).val();
+		signal_price = $(this).find('option:selected').data('value');
+		$('#minHbar').html(signal_price);
+		$('#amountHbar').val(signal_price);
+		if($('#amountHbar').val() != signal_price){
+			$('#hbar_btn').attr('disabled', 'disabled');
+		}
+				else{
+			$('#hbar_btn').removeAttr('disabled');	
+		}
+	});
+	
+	$('#amountHbar').on('keyup', function(){
+		if($(this).val() != signal_price){
+			$('#hbar_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#hbar_btn').removeAttr('disabled');	
+		}
+	});
+	$('#hbar_btn').on('click',function(e){
+		e.preventDefault();
+		if($('#amountHbar').val() != signal_price){
+			$('#confirmHBAR').addClass('hidden');	
+			alert('Signal price is ' + signal_price);
+		}
+		
+		else{
+			$('#confirmHBAR').removeClass('hidden');
+		
+			$('#hbarSig').text($('#signalHbar').val());
+			$('#hbarAmo').text($('#hbarForm input[name="amount"]').val());	
+			var amountHbar = parseFloat('0.00');
+			$('#hbarfullamount').text((parseFloat($('#hbarForm input[name="amount"]').val()) / amountHbar).toFixed(2));
+			scrollTarget('#confirmHBAR');
+		}
+	});
+	
+	
+	$('#paid_hbar').click(function(){
+		$('#hbarForm').submit();
+	});
+	
+})
+</script>
+
+<script>
+$(function(){
+	var signal_name = $('#signalBonk').val();
+	var signal_price = $('#signalBonk').find('option:selected').data('value');
+	$('#minBonk').html(signal_price);
+	$('#amountBonk').val(signal_price);
+	
+	$('#signalBonk').on('change',function(){
+		var signal_name = $(this).val();
+		signal_price = $(this).find('option:selected').data('value');
+		$('#minBonk').html(signal_price);
+		$('#amountBonk').val(signal_price);
+		if($('#amountBonk').val() != signal_price){
+			$('#bonk_btn').attr('disabled', 'disabled');
+		}
+				else{
+			$('#bonk_btn').removeAttr('disabled');	
+		}
+	});
+	
+	$('#amountBonk').on('keyup', function(){
+		if($(this).val() != signal_price){
+			$('#bonk_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#bonk_btn').removeAttr('disabled');	
+		}
+	});
+	$('#bonk_btn').on('click',function(e){
+		e.preventDefault();
+		if($('#amountBonk').val() != signal_price){
+			$('#confirmBONK').addClass('hidden');	
+			alert('Signal price is ' + signal_price);
+		}
+		
+		else{
+			$('#confirmBONK').removeClass('hidden');
+		
+			$('#bonkSig').text($('#signalBonk').val());
+			$('#bonkAmo').text($('#bonkForm input[name="amount"]').val());	
+			var amountBonk = parseFloat('0.00');
+			$('#bonkfullamount').text((parseFloat($('#bonkForm input[name="amount"]').val()) / amountBonk).toFixed(2));
+			scrollTarget('#confirmBONK');
+		}
+	});
+	
+	
+	$('#paid_bonk').click(function(){
+		$('#bonkForm').submit();
+	});
+	
+})
+</script>
+
+
+<script>
+$(function(){
+	var signal_name = $('#signalCash').val();
+	var signal_price = $('#signalCash').find('option:selected').data('value');
+	$('#minCash').html(signal_price);
+	$('#amountCash').val(signal_price);
+	
+	$('#signalCash').on('change',function(){
+		var signal_name = $(this).val();
+		signal_price = $(this).find('option:selected').data('value');
+		$('#minCash').html(signal_price);
+		$('#amountCash').val(signal_price);
+		if($('#amountCash').val() != signal_price){
+			$('#cash_btn').attr('disabled', 'disabled');
+		}
+				else{
+			$('#cash_btn').removeAttr('disabled');	
+		}
+	});
+	
+	$('#amountCash').on('keyup', function(){
+		if($(this).val() != signal_price){
+			$('#cash_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#cash_btn').removeAttr('disabled');	
+		}
+	});
+	$('#cash_btn').on('click',function(e){
+		e.preventDefault();
+		if($('#amountCash').val() != signal_price){
+			$('#confirmCASH').addClass('hidden');	
+			alert('Signal price is ' + signal_price);
+		}
+		
+		else{
+			$('#confirmCASH').removeClass('hidden');
+		
+			$('#cashSig').text($('#signalCash').val());
+			$('#cashAmo').text($('#cashForm input[name="amount"]').val());	
+			scrollTarget('#confirmCASH');
+		}
+	});
+	
+	
+	$('#paid_cash').click(function(){
+		$('#cashForm').submit();
+	});
+	
+})
+</script>
+
+<script>
+$(function(){
+	var signal_name = $('#signalBank').val();
+	var signal_price = $('#signalBank').find('option:selected').data('value');
+	$('#minBank').html(signal_price);
+	$('#amountBank').val(signal_price);
+	
+	$('#signalBank').on('change',function(){
+		var signal_name = $(this).val();
+		signal_price = $(this).find('option:selected').data('value');
+		$('#minBank').html(signal_price);
+		$('#amountBank').val(signal_price);
+		if($('#amountBank').val() != signal_price){
+			$('#bank_btn').attr('disabled', 'disabled');
+		}
+				else{
+			$('#bank_btn').removeAttr('disabled');	
+		}
+	});
+	
+	$('#amountBank').on('keyup', function(){
+		if($(this).val() != signal_price){
+			$('#bank_btn').attr('disabled', 'disabled');
+		}
+		
+		else{
+			$('#bank_btn').removeAttr('disabled');	
+		}
+	});
+	$('#bank_btn').on('click',function(e){
+		e.preventDefault();
+		if($('#amountBank').val() != signal_price){
+			$('#confirmBANK').addClass('hidden');	
+			alert('Signal price is ' + signal_price);
+		}
+		
+		else{
+			$('#confirmBANK').removeClass('hidden');
+		
+			$('#bankSig').text($('#signalBank').val());
+			$('#bankAmo').text($('#bankForm input[name="amount"]').val());	
+			scrollTarget('#confirmBANK');
+		}
+	});
+	
+	
+	$('#paid_bank').click(function(){
+		$('#bankForm').submit();
+	});
+	
+})
+</script>
+ 
+<script>
+function myWallet(){
+var copyText = document.getElementById("mywallet");
+copyText.select();
+document.execCommand("copy");
+document.getElementById("copyBtn").innerHTML = "COPIED";
+}
+
+function myEthWallet(){
+var copyText = document.getElementById("myethwallet");
+copyText.select();
+document.execCommand("copy");
+document.getElementById("copyEthBtn").innerHTML = "COPIED";
+}
+
+function myUsdtWallet(){
+var copyText = document.getElementById("myusdtwallet");
+copyText.select();
+document.execCommand("copy");
+document.getElementById("copyUsdtBtn").innerHTML = "COPIED";
+}
+
+function myBchWallet(){
+var copyText = document.getElementById("mybchwallet");
+copyText.select();
+document.execCommand("copy");
+document.getElementById("copyBchBtn").innerHTML = "COPIED";
+}
+
+function myBnbWallet(){
+var copyText = document.getElementById("mybnbwallet");
+copyText.select();
+document.execCommand("copy");
+document.getElementById("copyBnbBtn").innerHTML = "COPIED";
+}
+
+function myDogeWallet(){
+var copyText = document.getElementById("mydogewallet");
+copyText.select();
+document.execCommand("copy");
+document.getElementById("copyDogeBtn").innerHTML = "COPIED";
+}
+function myXrpWallet(){
+var copyText = document.getElementById("myxrpwallet");
+copyText.select();
+document.execCommand("copy");
+document.getElementById("copyXrpBtn").innerHTML = "COPIED";
+}
+function mySolWallet(){
+var copyText = document.getElementById("mysolwallet");
+copyText.select();
+document.execCommand("copy");
+document.getElementById("copySolBtn").innerHTML = "COPIED";
+}
+function myShibWallet(){
+var copyText = document.getElementById("myshibwallet");
+copyText.select();
+document.execCommand("copy");
+document.getElementById("copyShibBtn").innerHTML = "COPIED";
+}
+function myHbarWallet(){
+var copyText = document.getElementById("myhbarwallet");
+copyText.select();
+document.execCommand("copy");
+document.getElementById("copyHbarBtn").innerHTML = "COPIED";
+}
+function myBonkWallet(){
+var copyText = document.getElementById("mybonkwallet");
+copyText.select();
+document.execCommand("copy");
+document.getElementById("copyBonkBtn").innerHTML = "COPIED";
+}
+function myCashWallet(){
+var copyText = document.getElementById("mycashwallet");
+copyText.select();
+document.execCommand("copy");
+document.getElementById("copyCashBtn").innerHTML = "COPIED";
+}
+
+function isNumber(evt) {
+        var iKeyCode = (evt.which) ? evt.which : evt.keyCode
+        if (iKeyCode != 46 && iKeyCode > 31 && (iKeyCode < 48 || iKeyCode > 57))
+            return false;
+
+        return true;
+    } 
+  
+</script>
+ 
+
+
+<script>
+$('.btn.paid').attr('disabled','disabled');
+var MAX_FILE_SIZE = 10*1024*1024; // 10MB
+$(".imgFile").on('change',function(event){
+	 var file = this.files[0];
+        var imagefile = file.type;
+		var fileSize = file.size;
+		var $this = $(this);
+        var match= ["image/jpeg","image/png","image/jpg"];
+        if(!((imagefile==match[0]) || (imagefile==match[1]) || (imagefile==match[2]))){
+            alert('Please select a valid file (jpeg / jpg / png).');
+            $(this).val('');
+			$(this).parent('div').find('.btn.paid').attr('disabled','disabled');
+            return false;
+			
+        }
+		else if(fileSize > MAX_FILE_SIZE){
+			 alert('Your file is larger than the maximum size allowed.');
+            $(this).val('');
+			$(this).parent('div').find('.btn.paid').attr('disabled','disabled');
+            return false;
+		}
+		else {
+			$(this).parent('div').find('.btn.paid').removeAttr('disabled');
+    readURL(this,$this);
+	
+		}
+});
+function readURL(input,thisfile) {    
+  if (input.files && input.files[0]) {   
+    var reader = new FileReader();
+    var filename = thisfile.val();
+	
+    filename = filename.substring(filename.lastIndexOf('\\')+1);
+
+    reader.onload = function(e) {
+      debugger;      
+     thisfile.closest('div').find('.imgPrev').attr('src', e.target.result);
+     thisfile.closest('div').find('.imgPrev').hide();
+     thisfile.closest('div').find('.imgPrev').fadeIn(500);
+	     
+      //$('.custom-label').text('File Preview');
+	  //$("#avatarlabel").html(filename);             
+    }
+    reader.readAsDataURL(input.files[0]);    
+  } 
+  
+}
+</script>
+
+        <div class="footer dashboard">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-8 col-12">
+                        <div class="copyright">
+                            <p>&copy; Copyright
+                                <script>
+                                    var CurrentYear = new Date().getFullYear()
+                                    document.write(CurrentYear)
+                                </script> Tradovamarkets Inc.. All Rights Reserved.
+                            </p>
+                        </div>
+                    </div>
+					                 </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="{% static 'js/global.js' %}"></script>
+
+    <script src="{% static 'js/amcharts.js' %}"></script>
+    <script src="{% static 'js/serial.js' %}"></script>
+    <script src="{% static 'js/dataloader.min.js' %}"></script>
+
+    <script src="{% static 'js/amchart-init.js' %}"></script>
+
+    <script src="{% static 'js/toastr.min.js' %}"></script>
+    <!--<script src="{% static 'js/toastr-init.js' %}"></script>-->
+
+    <script src="{% static 'js/circle-progress.min.js' %}"></script>
+    <script src="{% static 'js/circle-progress-init.js' %}"></script>
+
+
+  
+	 <!--  flot-chart js -->
+    <script src="{% static 'js/perfect-scrollbar.min.js' %}"></script>
+    <script src="{% static 'js/apexchart-init.js' %}"></script>
+
+
+ 
+
+
+    <script src="{% static 'js/dashboard.js' %}"></script>
+    <script src="{% static 'js/scripts.js' %}"></script>
+    <script src="{% static 'js/settings.js' %}"></script>
+    <script src="{% static 'js/quixnav-init.js' %}"></script>
+    <script src="{% static 'js/styleSwitcher.js' %}"></script>
+    
+  
+<script>
+
+  // change theme
+   function setTheme(themeName) {
+    localStorage.setItem('body_theme', themeName);
+}
+
+function toggleTheme() {
+	
+    if (localStorage.getItem('body_theme') === 'dark') {
+		$('.switch-box').find('input').removeAttr('checked');
+			
+      $('header').attr('class', 'light-bb');
+      $('body').attr('class', 'light');
+       $('.navbar-brand img').attr('src', '{% static 'img/logo2.png');
+	   $('#darkTV').addClass('hidden');
+	  $('#lightTV').removeClass('hidden');
+	   $('#darkNews').addClass('hidden');
+	  $('#lightNews').removeClass('hidden');
+	  $('.text-white').attr('style', 'color:black !important');
+	  setTheme('light');
+    } 
+	else {
+        	
+		 $('.switch-box').find('input').attr('checked', 'checked');
+      $('header').attr('class', 'dark-bb');
+      $('body').attr('class', 'dark');
+       $('.navbar-brand img').attr('src', '{% static 'img/logo.png');
+	   $('#lightTV').addClass('hidden');
+	  $('#darkTV').removeClass('hidden');
+	   $('#lightNews').addClass('hidden');
+	  $('#darkNews').removeClass('hidden');
+	  $('.text-white').attr('style', 'color:white !important');
+	  setTheme('dark');
+    }
+}
+
+   $(function () {
+    if (localStorage.getItem('body_theme') === 'dark') {
+     	
+			 $('.switch-box').find('input').attr('checked', 'checked');
+      $('header').attr('class', 'dark-bb');
+      $('body').attr('class', 'dark');
+      $('.navbar-brand img').attr('src', '{% static 'img/logo.png');
+	   $('#lightTV').addClass('hidden');
+	  $('#darkTV').removeClass('hidden');
+	    $('#lightNews').addClass('hidden');
+	  $('#darkNews').removeClass('hidden');
+	    $('.text-white').attr('style', 'color:white !important');
+		  setTheme('dark');
+    } else {
+      
+     	$('.switch-box').find('input').removeAttr('checked');
+			
+      $('header').attr('class', 'light-bb');
+      $('body').attr('class', 'light');
+       $('.navbar-brand img').attr('src', '{% static 'img/logo2.png');
+	   $('#darkTV').addClass('hidden');
+	  $('#lightTV').removeClass('hidden');
+	   $('#darkNews').addClass('hidden');
+	  $('#lightNews').removeClass('hidden');
+	  $('.text-white').attr('style', 'color:black !important');
+	    setTheme('light');
+    }
+});
+ 
+  </script>
+ <!--
+  <script>
+    $('tbody, .market-news ul').mCustomScrollbar({
+      theme: 'minimal',
+    });
+  </script>
+  -->
+   <script>
+	   $('.hideBal').on('click',function(e){
+		  e.stopPropagation();
+		   $('.selcount').html('******');
+		   $('.hideBal').addClass('hidden');
+		   $('.showBal').removeClass('hidden');
+	   })
+	   $('.showBal').on('click',function(e){
+		   e.stopPropagation();
+		   $('.selcount').each(function() {
+			  
+              $(this).html($(this).attr('data-target'));
+        });
+		 
+		   $('.showBal').addClass('hidden');
+		   $('.hideBal').removeClass('hidden');
+	   })
+	   </script> 
+  <script>
+  function makeTimer(timer) {
+	
+	//		var endTime = new Date("29 April 2018 9:56:00 GMT+01:00");	
+		//var endTime = new Date("10 November 2021 16:56:00 GMT+05:00");			
+			//endTime = (Date.parse(endTime) / 1000);
+		$('.timeLeft').each(function(){
+			$this = $(this);
+			var timer = $this.data('value');
+			var endTime = timer;
+			var now = new Date();
+			now = (Date.parse(now) / 1000);
+			if(now == endTime){
+				$this.html("<span class='warning'>" + 0 + "d : " + 0 + "h : " + 0 + "m : " + 0 + "s</span>");
+				var trade_id = $this.data('id');
+				var acctype = $this.data('role');
+				var amount = $this.data('target');
+				var returns = $this.data('tab');
+				var userid = '8829545';
+				 var dataString = "userid=" + userid + "&id=" + trade_id + "&acctype=" + acctype;
+	
+						$.ajax({  
+ url:"{% url 'dashboard/end-trade.php?userid=" + userid + "&id=" + trade_id + "&acctype=" + acctype, 
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{ 
+if(data=='NIL'){
+	 
+	 } 
+else{
+	document.getElementById('timer-beep').play();
+	if(data == 'profit'){
+	if(acctype == 'practice'){
+		var practice = parseFloat($('#practiceBal').html());
+		var bal = practice + returns;
+		$('#practiceBal').html(bal);
+		var $this = $('.practicecount');
+		$('#practiceHist').load(location.href + ' .practiceHist');
+			
+	}
+	else{
+		var real = parseFloat($('#realBal').html());
+		var bal = real + returns;
+		$('#realBal').html(bal);
+		var $this = $('.realcount');
+		$('#realHist').load(location.href + ' .realHist');
+			
+	}
+		
+		
+		$('#t_profit').removeClass('hidden');
+		$('#t_profit').fadeIn(30, function(){
+			
+		$('#amPro').html(returns);
+		});
+		setTimeout(
+		function(){
+			$('#t_profit').fadeOut();
+		}, 5000);
+		
+        countTo = bal;
+      $({
+        countNum: $this.text()
+      }).animate({
+          countNum: countTo
+        },
+
+        {
+
+          duration: 2000,
+          easing: 'swing',
+          step: function() {
+            $this.text(Math.floor(this.countNum).toFixed(2));
+          },
+          complete: function() {
+            $this.text(((this.countNum)).toLocaleString(undefined,
+			{
+				maximumFractionDigits: 4,
+				minimumFractionDigits: 2
+			}
+			));
+            //alert('finished');
+			window.location.href="";
+          }
+
+        });
+	}
+	else if(data == 'loss'){
+			if(acctype == 'practice'){
+		$('#practiceHist').load(location.href + ' .practiceHist');
+			
+	}
+	else{
+		
+		$('#realHist').load(location.href + ' .realHist');
+			
+	}
+		
+		$('#t_loss').removeClass('hidden');
+		$('#t_loss').fadeIn(30, function(){
+			
+		$('#amLoss').html('0.00');
+		});
+		setTimeout(
+		function(){
+			$('#t_loss').fadeOut();
+			window.location.href="";
+		}, 5000);
+	}
+	
+}
+
+	
+ }
+
+	});
+				
+			}
+			else if(endTime == '' || now > endTime){
+				$this.html("<span class='delete'>" + 0 + "d : " + 0 + "h : " + 0 + "m : " + 0 + "s</span>");
+			}
+			else{
+			var timeLeft = endTime - now;
+		
+			var days = Math.floor(timeLeft / 86400); 
+			var hours = Math.floor((timeLeft - (days * 86400)) / 3600);
+			var minutes = Math.floor((timeLeft - (days * 86400) - (hours * 3600 )) / 60);
+			var seconds = Math.floor((timeLeft - (days * 86400) - (hours * 3600) - (minutes * 60)));
+  
+			//if (hours < "10") { hours = "0" + hours; }
+			//if (minutes < "10") { minutes = "0" + minutes; }
+			//if (seconds < "10") { seconds = "0" + seconds; }
+			
+	$this.html("<span class='view'>" + days + "d : " + hours + "h : " + minutes + "m : " + seconds + "s</span>");
+			}
+		})
+	//return days + "d : " + hours + "h : " + minutes + "m : " + seconds + "s";
+
+	}
+
+	setInterval(function() { makeTimer(); }, 1000);
+	setInterval(function() { 
+	$('#practiceHist').load(location.href + ' .practiceHist');
+	$('#realHist').load(location.href + ' .realHist');
+	}, 60000);
+  </script>
+ <script>
+ $(function(){
+	$('#closeOrder').click(function(){
+		$('#orderConfirmation').fadeOut(30);
+		$('#overlayBg').addClass('hidden');
+	});
+	
+	$('#orderComplete').click(function(){
+		$(this).fadeOut();
+	});
+	$('#t_profit').click(function(){
+		$(this).fadeOut();
+	});
+	$('#t_loss').click(function(){
+		$(this).fadeOut();
+	});
+	
+	$('.order-btn').click(function(e){
+		e.preventDefault();
+		
+		var type = $(this).data('value');
+		var amount = parseFloat($('#trade_amount').val());
+		var ass = $('.trade_asset').find('option:selected').html();
+		var acctype = $('#acc_type').val();
+		
+		if(acctype == 'practice'){
+		var bal = parseFloat($('#practiceBal').html());
+		}
+		else{
+			var bal = parseFloat($('#realBal').html());
+		}
+		if(amount > bal){
+			alert('Amount entered is more than the balance in your trading account');	
+		} 
+		else if(amount > 0){
+			$('#orderConfirmation').removeClass('hidden');
+			$('#orderConfirmation').fadeIn(30, function(){
+				$('#overlayBg').removeClass('hidden');
+				$('#orderType').html(type);
+				$('#assetType').html(ass);
+				$('#trade_type').val(type);
+				
+			})
+		}
+		 
+	});
+$('#confirm_btn').on('click',function(){
+	 $('#orderConfirmation').fadeOut(30);
+		$('#overlayBg').addClass('hidden');
+	 var am = parseFloat($('#trade_amount').val());
+	 var catid = $('.trade_options').find('option:selected').data('value');
+	 var asset = $('.trade_asset').find('option:selected').html();
+	 var type = $('#trade_type').val();
+	 var trade_time = $('.trade-timer').val();
+	 var userid = '8829545';
+	 var acctype = $('#acc_type').val();
+	 
+	 var dataString = "userid=" + userid + "&type=" + type + "&time=" + trade_time + "&asset=" + asset + "&catid=" + catid + "&amount=" + am + "&acctype=" + acctype;
+	
+						$.ajax({  
+ url:"{% url 'dashboard/add-trade.php?userid=" + userid + "&type=" + type + "&time=" + trade_time + "&asset=" + asset + "&catid=" + catid + "&amount=" + am + "&acctype=" + acctype,  
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{  
+if(data=='done'){
+	
+	if(acctype == 'practice'){
+		var practice = parseFloat($('#practiceBal').html());
+		var bal = practice - am;
+		$('#practiceBal').html(bal);
+		var $this = $('.practicecount');
+		$('#practiceHist').load(location.href + ' .practiceHist');
+		scrollTarget('#practiceHist');
+			
+	}
+	else{
+		var real = parseFloat($('#realBal').html());
+		var bal = real - am;
+		$('#realBal').html(bal);
+		var $this = $('.realcount');
+		$('#realHist').load(location.href + ' .realHist');
+		scrollTarget('#realHist');
+			
+	}
+		
+					
+$(function(){
+toastr.success("Order on " + asset + " has been placed for $" + am, "Order Placed!", {
+        // timeOut: 500000,
+        closeButton: !0,
+        debug: !1,
+        newestOnTop: !0,
+        progressBar: !0,
+        positionClass: "toast-top-right demo_rtl_class",
+        preventDuplicates: !0,
+        onclick: null,
+        showDuration: "300",
+        hideDuration: "1000",
+        extendedTimeOut: "1000",
+        showEasing: "swing",
+        hideEasing: "linear",
+        showMethod: "fadeIn",
+        hideMethod: "fadeOut",
+        tapToDismiss: !1,
+        closeHtml: '<div class="circle_progress"></div><span class="progress_count"></span> <i class="la fa fa-times"></i>'
+    });
+});
+
+		/*
+		$('#orderComplete').removeClass('hidden');
+		$('#orderComplete').fadeIn(30, function(){
+			$('#ordPlaced').html(asset);
+		$('#amPlaced').html(am);
+		});
+		
+		setTimeout(
+		function(){
+			$('#orderComplete').fadeOut();
+		}, 5000);
+		*/
+		
+        countTo = bal;
+      $({
+        countNum: $this.text()
+      }).animate({
+          countNum: countTo
+        },
+
+        {
+
+          duration: 2000,
+          easing: 'swing',
+          step: function() {
+            $this.text(Math.floor(this.countNum).toFixed(2));
+          },
+          complete: function() {
+            $this.text(((this.countNum)).toLocaleString(undefined,
+			{
+				maximumFractionDigits: 4,
+				minimumFractionDigits: 2
+			}
+			));
+            //alert('finished');
+          }
+
+        });
+   
+	
+}
+else if(data=='BAL'){
+	  alert('Amount entered is more than the balance in your trading account');
+	 }
+	else if(data=='NIL'){
+	  alert("Failed to submit trade, please try again later");
+	 }
+	
+ }
+
+	});
+	
+});
+ })
+ </script>
+ 
+ <script>
+ $(function(){
+	$('.marg').click(function(){
+		$('.marg').removeClass('active');
+		$(this).addClass('active');
+	  });
+	
+	 $('#trade_amount').on('keyup', function(){
+		 var amount = parseFloat($(this).val());
+		 var percent = parseFloat($('.trade_options').find('option:selected').data('role'));
+		 var comm = parseFloat($('.trade_options').find('option:selected').data('target'));
+		 var profit = amount + ((amount * percent)/100);
+		 var fee = (amount * comm)/100;
+		 $('#trade_profit').html(profit.toFixed(2));
+		  $('#trade_fee').html(fee.toFixed(2));
+		  $('.buyCost').html(amount.toFixed(2));
+		    $('.sellCost').html(amount.toFixed(2));
+	 });
+	 
+ $('#topUp').on('click',function(e){
+ e.stopPropagation();
+	 var userid = '8829545';
+	 var dataString = "top=" + userid;
+						$.ajax({  
+ url:'{% url 'dashboard/top-up.php?top=' + userid,  
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{  
+if(data=='done'){
+	$('#practiceBal').html(10000);
+	 $('.counterval').each(function() {
+      var $this = $(this),
+        countTo = $this.attr('data-count');
+      $({
+        countNum: $this.text()
+      }).animate({
+          countNum: countTo
+        },
+
+        {
+
+          duration: 2000,
+          easing: 'swing',
+          step: function() {
+            $this.text(Math.floor(this.countNum).toFixed(2));
+          },
+          complete: function() {
+            $this.text(((this.countNum)).toLocaleString(undefined,
+			{
+				maximumFractionDigits: 4,
+				minimumFractionDigits: 2
+			}
+			));
+            //alert('finished');
+          }
+
+        });
+    });
+	
+}
+else if(data=='NIL'){
+	  alert("Failed to top-up practice account, please try again later");
+	 }
+	
+ }
+
+	});
+	
+   
+
+});
+
+ $('.accountSel').on('click',function(){
+	 $('#notifyContainer').addClass('hidden');
+	 var type = $(this).data('value');
+	 var userid = '8829545';
+	 var dataString = "switch=" + userid + "&type=" + type;
+						$.ajax({  
+ url:'{% url 'dashboard/switch.php?"switch=' + userid + '&type=' + type,  
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{  
+if(data=='done'){
+	
+	if(type == 'practice'){
+		$('#realAcc').addClass('hidden');	
+		$('#realAcc2').addClass('hidden');
+		$('#practiceAcc').addClass('hidden');
+		$('#practiceAcc2').removeClass('hidden');	
+		var $this = $('#practiceAcc2').find('.selcount');
+		var accPop = '<span class="text-warning">Practice</span>'; 
+		$('#realHist').addClass('hidden');
+		$('#practiceHist').removeClass('hidden');
+	}
+	else{
+		
+		$('#practiceAcc').addClass('hidden');
+		$('#practiceAcc2').addClass('hidden');
+			$('#realAcc').addClass('hidden');	
+		$('#realAcc2').removeClass('hidden');
+		var $this = $('#realAcc2').find('.selcount');	
+		var accPop = '<span class="text-success">Real</span>';
+		$('#practiceHist').addClass('hidden');
+		$('#realHist').removeClass('hidden');
+	}
+		$('#acc_type').val(type);
+		$('#notifyContainer').removeClass('hidden');
+		$('#accPop').html(accPop);
+		setTimeout(
+		function(){
+			$('#notifyContainer').addClass('hidden');
+		}, 2000);
+		
+        countTo = $this.attr('data-value');
+      $({
+        countNum: $this.text()
+      }).animate({
+          countNum: countTo
+        },
+
+        {
+
+          duration: 2000,
+          easing: 'swing',
+          step: function() {
+            $this.text(Math.floor(this.countNum).toFixed(2));
+          },
+          complete: function() {
+            $this.text(((this.countNum)).toLocaleString(undefined,
+			{
+				maximumFractionDigits: 4,
+				minimumFractionDigits: 2
+			}
+			));
+            //alert('finished');
+          }
+
+        });
+   
+	$('.showBal').addClass('hidden');
+		   $('.hideBal').removeClass('hidden');
+}
+else if(data=='NIL'){
+	  alert("Failed to switch trading account, please try again later");
+	 }
+	
+ }
+
+	});
+	
+   
+
+});
+
+$('.trade_options').on('change',function(){
+	$this = $(this);
+	$this.closest('form').find("input[name=trade_amount]").val("");
+	$('#trade_percent').html($this.find('option:selected').data('role') + "%");
+	$('#trade_profit').html(0);
+	$('#trade_fee').html(0);
+	 var catname = $this.val();
+	 var catid = $this.find('option:selected').data('value');
+	 var dataString = "catid=" + catid;
+						$.ajax({  
+ url:'{% url 'dashboard/get_assets.php?catid=' + catid,  
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{  
+if(data=='NIL'){
+	  alert("Failed to get assets, please try again later");
+	 }
+else {
+		
+		var obj=$.parseJSON(data);
+		$this.closest('form').find('.trade_asset').html(obj.res);
+		chart_m(obj.tar);
+		
+	}
+	
+ }
+
+	});
+	
+   
+
+});
+ })
+ </script>
+
+ <script>
+
+$('.trade_asset').on('change', function(){
+	chart_m($(this).find('option:selected').data('target'));
+})
+  function chart_m(e){
+      document.getElementById("tradingview_e8053").innerHTML = ""; 
+      var script = document.createElement("script"); 
+          
+          script.text = 'new TradingView.widget('+
+            '{' + 
+            '"width": "100%",' +
+			'"height": 565,' +
+            '"symbol": "' + e + '",' + 
+            '"interval": "1",'+ 
+            '"timezone": "Etc/UTC",'+
+            '"theme": "Dark",'+
+            '"style": "1",'+
+            '"toolbar_bg": "#f1f3f6",'+
+            '"enable_publishing": false,'+
+            '"withdateranges": true,'+
+            '"hide_side_toolbar": false,'+
+            '"allow_symbol_change": true,'+
+			'"show_popup_button": true,'+
+			  '"popup_width": "1000",'+
+               '"popup_height": "650",'+
+            '"container_id": "tradingview_e8053",'+
+            '"locale": "en"' +
+          '}'+
+          ');' 
+          document.getElementById("tradingview_e8053").appendChild(script);
+		  document.getElementById("tradingview_f72df").innerHTML = ""; 
+      var script2 = document.createElement("script"); 
+          
+          script2.text = 'new TradingView.widget('+
+            '{' + 
+            '"width": "100%",' +
+			'"height": 565,' +
+            '"symbol": "' + e + '",' + 
+            '"interval": "1",'+ 
+            '"timezone": "Etc/UTC",'+
+            '"theme": "Light",'+
+            '"style": "1",'+
+            '"toolbar_bg": "#f1f3f6",'+
+            '"enable_publishing": false,'+
+            '"withdateranges": true,'+
+            '"hide_side_toolbar": false,'+
+            '"allow_symbol_change": true,'+
+			'"show_popup_button": true,'+
+			  '"popup_width": "1000",'+
+               '"popup_height": "650",'+
+            '"container_id": "tradingview_f72df",'+
+            '"locale": "en"' +
+          '}'+
+          ');' 
+          document.getElementById("tradingview_f72df").appendChild(script2);
+        
+          console.log(script);
+		  console.log(script2);
+          }
+</script>
+
+
+<script type="text/javascript">
+var tday=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var tmonth=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+
+function GetClock(){
+var tzOffset = +0;//set this to the number of hours offset from UTC
+
+var d=new Date();
+var dx=d.toGMTString();
+dx=dx.substr(0,dx.length -3);
+d.setTime(Date.parse(dx))
+d.setHours(d.getHours()+tzOffset);
+var nday=d.getDay(),nmonth=d.getMonth(),ndate=d.getDate(),nyear=d.getFullYear();
+var nhour=d.getHours(),nmin=d.getMinutes(),nsec=d.getSeconds(),ap;
+
+if(nhour==0){ap=" AM";nhour=12;}
+else if(nhour<12){ap=" AM";}
+else if(nhour==12){ap=" PM";}
+else if(nhour>12){ap=" PM";nhour-=12;}
+
+if(nmin<=9) nmin="0"+nmin;
+if(nsec<=9) nsec="0"+nsec;
+
+var clocktext=ndate+" "+tmonth[nmonth]+" "+nhour+":"+nmin+":"+nsec+ap+"";
+document.getElementById('clockbox').innerHTML=clocktext;
+}
+
+GetClock();
+setInterval(GetClock,1000);
+</script>
+
+
+
+<div class="gtranslate_wrapper"></div>
+<script>window.gtranslateSettings = {"default_language":"en","languages":["en","fr","it","es"],"wrapper_selector":".gtranslate_wrapper"}</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+<script src="{% static 'js/wa.js' %}" type="text/javascript"></script>
+<!-- Smartsupp Live Chat script -->
+<script type="text/javascript">
+var _smartsupp = _smartsupp || {};
+_smartsupp.key = '24c9c6d5e3d75bd453fd4c536d0bfb42f03bda0d';
+window.smartsupp||(function(d) {
+  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+  c.type='text/javascript';c.charset='utf-8';c.async=true;
+  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+})(document);
+</script>
+<noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+
+</body>
+ {%  endblock content %}
+
+</html>

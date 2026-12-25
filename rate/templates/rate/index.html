@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+{% load static %}
+{%  block content %}
+<html lang="en">
+
+
+
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- Meta -->
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bitcoin is the currency of the future & tradovamarkets  is the largest cloud mining company on the market. Mine bitcoin through the cloud, get started today!" />
+<link rel="canonical" href="{% url 'index' %}" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Home - tradovamarkets" />
+<meta property="og:description" content="Bitcoin is the currency of the future & tradovamarkets  is the largest cloud mining company on the market. Mine bitcoin through the cloud, get started today!" />
+<meta property="og:url" content="{% url 'index' %}" />
+<meta property="og:site_name" content="tradovamarkets" />
+<meta property="og:image" content="{% static 'img/og.png' %}" />
+<meta name="twitter:image" content="{% static 'img/og.png' %}" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@Zenthor" />
+<meta name="twitter:description" content="Bitcoin is the currency of the future & tradovamarkets is the largest cloud mining company on the market. Mine bitcoin through the cloud, get started today!" />
+<meta name="twitter:title" content="Home - tradovamarkets" />
+
+
+<!-- SITE TITLE -->
+<title>tradovamarkets : No. 1 Platform</title>
+<!-- Favicon Icon -->
+<link rel="shortcut icon" type="image/png" href="{% static 'img/favicon.png' %}">
+    <!-- favicon -->
+    
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+   
+ 
+
+
+<!-- Font Awesome CSS -->
+<link rel="stylesheet" href="{% static 'css/font-awesome.css' %}" >
+<link rel="stylesheet" href="{% static 'css/ionicons.css' %}" >
+
+    <link rel="stylesheet" href="{% static 'css/nice-select.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+<!-- Latest Bootstrap min CSS -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+
+<!-- Magnific Popup CSS -->
+<link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+<link rel="stylesheet" href="{% static 'css/spop.css' %}">
+
+   <link href="{% static 'css/wa.css' %}" rel="stylesheet" type="text/css">
+<!-- Latest jQuery --> 
+<script src="{% static 'js/jquery-3.js' %}"></script> 
+    <script src="{% static 'js/jquery.validate.min.js' %}"></script> 
+   
+  <style>
+ #gt_float_wrapper{
+bottom:80px !important;
+left: 0px !important;
+z-index:1000 !important;
+}
+.gt-lang-code{
+display:none;
+}
+.swal2-popup{
+font-size:16px;
+}
+.header .navigation .navbar ul > li{
+width:auto;
+}
+.btn-primary{
+background-image: linear-gradient(to right, #ff6600 0%,#ff8c40 51%,#ff6600);
+border:none;
+}
+.thumb {
+  height: 32px;
+  width: 32px;
+  border-radius: 50px;
+  border: 1px solid;
+  display: inline-block;
+  margin-right: 7px;
+  background: none;
+  color: #fff;
+  text-align: center;
+  padding: 3px 0;
+}
+.dark .thumb {
+  height: 32px;
+  width: 32px;
+  border-radius: 50px;
+  border: 1px solid;
+  display: inline-block;
+  margin-right: 7px;
+  background: none;
+  color: inherit;
+  text-align: center;
+  padding: 3px 0;
+}
+.thumb i {
+  font-size: 18px;
+  line-height: 1.3;
+}
+.dark .thumb i {
+  font-size: 18px;
+  line-height: 1.3;
+}
+@media only screen and (max-width: 991px) {
+  .signin-btn {
+    position: absolute;
+    right: 73px;
+    top: 15px;
+  }
+}
+.py-14{
+margin-top: 28px;
+}
+.py-md-16{
+margin-top:32px;
+}
+.header .navigation .navbar .collapse {
+  justify-content: flex-start;
+}
+.header .navigation .navbar ul > li > a, .signin-btn a {
+color: #fff;
+}
+.navbar-light .navbar-nav .nav-link:focus, .navbar-light .navbar-nav .nav-link:hover {
+  color: rgba(255,255,255,.7);
+}
+.navbar-toggler {
+  background: #fff;
+}
+.navbar-light .navbar-toggler {
+  color: rgba(255,255,255,.55) !important;
+}
+.avatar-lg{
+width: 100px;
+height: 100px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+}
+.avatar-sm{
+width: 30px;
+height: 30px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+vertical-align:middle;
+}
+.avatar-md{
+width: 60px;
+height: 60px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+}
+
+ .green{
+		  background: #26de81;
+		color: #fff;
+		padding: 7px 15px;
+		font-size:small; 
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px; 
+	
+	  }
+	  .red{
+		background: #ff231f;
+		color: #fff;
+		padding: 7px 15px;
+		font-size:small;
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px;
+		
+	  }
+	  .mr-5{
+	  margin-right:5px;
+	  }
+	  .x-small{
+	  	font-size: 12px;
+		font-weight:normal;
+	  }
+</style>
+
+
+    
+<!--chat code goes here-->
+<!-- Smartsupp Live Chat script -->
+<script type="text/javascript">
+var _smartsupp = _smartsupp || {};
+_smartsupp.key = '24c9c6d5e3d75bd453fd4c536d0bfb42f03bda0d';
+window.smartsupp||(function(d) {
+  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+  c.type='text/javascript';c.charset='utf-8';c.async=true;
+  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+})(document);
+</script>
+<noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+
+  
+</head>
+<body id="landing">
+
+    <div id="preloader">
+        <div class="sk-three-bounce">
+            <div class="sk-child sk-bounce1"></div>
+            <div class="sk-child sk-bounce2"></div>
+            <div class="sk-child sk-bounce3"></div>
+        </div>
+    </div>
+
+    <div id="main-wrapper">
+
+        <div class="header bg-dark">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="navigation">
+                            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                                <a class="navbar-brand" href="{% url 'index' %}"><img src="{% static 'img/logo-white.png' %}" alt="" style="height: 30px; max-width:none"></a>
+                                <button class="navbar-toggler" type="button" data-toggle="collapse"
+                                    data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown"
+                                    aria-expanded="false" aria-label="Toggle navigation">
+                                    <span class="navbar-toggler-icon"></span>
+                                </button>
+                                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                                    <ul class="navbar-nav">
+                                                                                
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="{% url 'index' %}">Home</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="{% url 'market' %}">Markets</a>
+                                        </li>
+										 <li class="nav-item">
+                                            <a class="nav-link" href="{% url 'dashboard' %}">Trade</a>
+                                        </li>
+										 <li class="nav-item">
+                                            <a class="nav-link" href="{% url 'account' %}">Wallet</a>
+                                        </li>
+										
+                                     
+                                       
+                                        
+
+                                    </ul>
+                                </div>
+                                                                <div class="signin-btn">
+                                     <span class="thumb"><i class="fa fa-user"></i></span> <a class="" href="{% url 'login' %}">Log in / Register</a>
+                                </div>
+								                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+ 
+<script src="{% url 'contact' %}"></script>
+<style>
+.newsletter_form form {
+	position: relative;
+}
+.newsletter_form p {
+	color: #ffffff;
+}
+.newsletter_form input {
+	background-color: #fff;
+	color:#7a7a7a;
+}
+.newsletter_form input:focus {
+	outline:none;
+}
+.newslattter_section {
+	border-radius: 5px;
+	padding: 40px;
+}
+.newsletter_form .input_outline_white {
+    background-color: transparent;
+    border: 2px solid #fff;
+	color: #fff;
+	padding-right: 160px;
+}
+.newsletter_form_s2 .input_outline_white {
+	padding-right: 50px;
+	height: 46px;
+}
+.newsletter_form .btn_icon {
+    padding: 0;
+    height: 35px;
+    width: 35px;
+    line-height: 35px;
+    text-align: center;
+	border-radius: 40px;
+	cursor: pointer;
+	position: absolute;
+  right: 5px;
+  top: 5px;
+}
+.newsletter_form .input_outline_white::-webkit-input-placeholder {
+	color: #fff;
+	opacity: 1;
+}
+.newsletter_form .input_outline_white:-moz-placeholder {
+	color: #fff;
+	opacity: 1;
+}
+.newsletter_form .input_outline_white::-moz-placeholder {
+	color: #fff;
+	opacity: 1;
+}
+.newsletter_form .input_outline_white:-ms-input-placeholder {
+	color: #fff;
+	opacity: 1;
+}
+button.radius_btn {
+    border-radius: 5px;
+}
+.newsletter_form button.radius_btn {
+	padding: 5px 35px;
+	right: 5px;
+	top: 7px;
+}
+.input-rounded {
+  border-radius: 50px;
+}
+input {
+  border: 0;
+  padding: 10px 20px;
+    padding-right: 20px;
+  width: 100%;
+}
+
+.required{
+color: #f00;
+}
+.no-match, .no-data, .gain-match, .gain-data{
+display:none;
+}
+</style>  
+
+
+        <div class="intro bg-dark">
+            <div class="container">
+                <div class="row justify-content-between align-items-center">
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="intro-content">
+                            <h1 class="text-white">Trade with <strong class="text-primary">tradovamarkets</strong>. <br> Digital Assets The Easy &amp; Secure Way
+                            </h1>
+                           <p>tradovamarkets Inc. Is a digital investment company that is focused on trading and hedging top cap digital assets like Bitcoin, Bitcoin Cash, Ethereum, Litecoin & Ripple.</p>
+                        </div>
+
+                        <div class="intro-btn">
+                            <a href="{% url 'login' %}" class="btn btn-primary">Get Started</a>
+                            <!--<a href="#" class="btn btn-outline-primary">Browse Now</a>-->
+                        </div>
+                    </div>
+                    <div class="col-xl-5 col-lg-6 col-12">
+                        <img src="{% static 'img/home_bg.png' %}" class="img-fluid" />
+                    </div>
+                </div>
+            </div>
+			<!--<script src="https://widgets.coingecko.com/coingecko-coin-price-marquee-widget.js' %}"></script>
+<coingecko-coin-price-marquee-widget  coin-ids="bitcoin,ethereum,eos,ripple,litecoin" currency="usd" background-color="#fff" locale="en"></coingecko-coin-price-marquee-widget>-->
+        </div>
+
+
+<div class="price-grid section-padding">
+    <div class="container">
+        <div class="row">
+
+            <!-- Bitcoin -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 mb-4">
+                <div class="card">
+                    <div class="tradingview-widget-container">
+                        <div class="tradingview-widget-container__widget"></div>
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+                        {
+                            "symbol": "COINBASE:BTCUSD",
+                            "width": "100%",
+                            "height": "220",
+                            "locale": "en",
+                            "dateRange": "1D",
+                            "colorTheme": "light",
+                            "isTransparent": false,
+                            "autosize": true,
+                            "largeChartUrl": ""
+                        }
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ethereum -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 mb-4">
+                <div class="card">
+                    <div class="tradingview-widget-container">
+                        <div class="tradingview-widget-container__widget"></div>
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+                        {
+                            "symbol": "COINBASE:ETHUSD",
+                            "width": "100%",
+                            "height": "220",
+                            "locale": "en",
+                            "dateRange": "1D",
+                            "colorTheme": "light",
+                            "isTransparent": false,
+                            "autosize": true,
+                            "largeChartUrl": ""
+                        }
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bitcoin Cash -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 mb-4">
+                <div class="card">
+                    <div class="tradingview-widget-container">
+                        <div class="tradingview-widget-container__widget"></div>
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+                        {
+                            "symbol": "COINBASE:BCHUSD",
+                            "width": "100%",
+                            "height": "220",
+                            "locale": "en",
+                            "dateRange": "1D",
+                            "colorTheme": "light",
+                            "isTransparent": false,
+                            "autosize": true,
+                            "largeChartUrl": ""
+                        }
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Litecoin -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 mb-4">
+                <div class="card">
+                    <div class="tradingview-widget-container">
+                        <div class="tradingview-widget-container__widget"></div>
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+                        {
+                            "symbol": "BINANCE:LTCUSDT",
+                            "width": "100%",
+                            "height": "220",
+                            "locale": "en",
+                            "dateRange": "1D",
+                            "colorTheme": "light",
+                            "isTransparent": false,
+                            "autosize": true,
+                            "largeChartUrl": ""
+                        }
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Binance Coin -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 mb-4">
+                <div class="card">
+                    <div class="tradingview-widget-container">
+                        <div class="tradingview-widget-container__widget"></div>
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+                        {
+                            "symbol": "BINANCE:BNBUSDT",
+                            "width": "100%",
+                            "height": "220",
+                            "locale": "en",
+                            "dateRange": "1D",
+                            "colorTheme": "light",
+                            "isTransparent": false,
+                            "autosize": true,
+                            "largeChartUrl": ""
+                        }
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <!-- XRP -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 mb-4">
+                <div class="card">
+                    <div class="tradingview-widget-container">
+                        <div class="tradingview-widget-container__widget"></div>
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+                        {
+                            "symbol": "BINANCE:XRPUSDT",
+                            "width": "100%",
+                            "height": "220",
+                            "locale": "en",
+                            "dateRange": "1D",
+                            "colorTheme": "light",
+                            "isTransparent": false,
+                            "autosize": true,
+                            "largeChartUrl": ""
+                        }
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dogecoin -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 mb-4">
+                <div class="card">
+                    <div class="tradingview-widget-container">
+                        <div class="tradingview-widget-container__widget"></div>
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+                        {
+                            "symbol": "BINANCE:DOGEUSDT",
+                            "width": "100%",
+                            "height": "220",
+                            "locale": "en",
+                            "dateRange": "1D",
+                            "colorTheme": "light",
+                            "isTransparent": false,
+                            "autosize": true,
+                            "largeChartUrl": ""
+                        }
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trump Coin -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 mb-4">
+                <div class="card">
+                    <div class="tradingview-widget-container">
+                        <div class="tradingview-widget-container__widget"></div>
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+                        {
+                            "symbol": "BINANCE:TRUMPUSDT",
+                            "width": "100%",
+                            "height": "220",
+                            "locale": "en",
+                            "dateRange": "1D",
+                            "colorTheme": "light",
+                            "isTransparent": false,
+                            "autosize": true,
+                            "largeChartUrl": ""
+                        }
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+		
+		    <div class="section-padding" >
+            <div class="container">
+                <div class="row">
+                  <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+				  <div class="card">
+				  <div class="card-header">
+				  
+				  <div class="col-6">
+				  <h4 class="card-title">Popular Contracts <i class="fa fa-fire text-warning"></i></h4>
+				  </div>
+				  <div class="col-6" align="right">
+				  <a href="{% url 'market' %}">See more <i class="fa fa-long-arrow-right"></i></a>
+				
+				  </div>
+				  </div>
+				  <div class="card-body">
+				  <table class="table coinTable">
+                <thead>
+                  <tr>
+                    <th>Pair / Cap</th>
+                    <th>Latest Trading Price</th>
+                    <th>24h Change</th>
+                  </tr>
+                </thead>
+                <tbody>
+				<tr class="no-data mt-4">
+<td></td>
+<td align="center">No data...</td>
+<td></td>
+</tr>
+                </tbody>
+              </table>
+			  </div>
+			  </div>
+				  </div>
+					<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+				  <div class="card">
+				  <div class="card-header">
+				  
+				  <div class="col-6">
+				  <h4 class="card-title">Top Gainers <i class="fa fa-long-arrow-up text-success"></i></h4>
+				  </div>
+				  <div class="col-6" align="right">
+				  <a href="{% url 'market' %}">See more <i class="fa fa-long-arrow-right"></i></a>
+				
+				  </div>
+				  </div>
+				  <div class="card-body">
+				  <table class="table coinTable">
+                <thead>
+                  <tr>
+                    <th>Pair / Cap</th>
+                    <th>Latest Trading Price</th>
+                    <th>24h Change</th>
+                  </tr>
+                </thead>
+                <tbody>
+				                <tr class="gain-data mt-4">
+<td></td>
+<td align="center">No data...</td>
+<td></td>
+</tr>
+				</tbody>
+				
+              </table>
+			  </div>
+			  </div>
+				  
+				  </div>
+					
+                </div>
+            </div>
+        </div>
+
+        <div class="getstart section-padding">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-12">
+                        <div class="section-title">
+                            <h2>About  tradovamarkets</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                        <img class="animation" data-animation="zoomIn" data-animation-delay="0.2s" src="{% static 'img/about_img.png' %}" alt="aboutimg"/>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                        <p>tradovamarkets Global Professional Station is an innovative digital asset platform that serves professional trading users around the world and is committed to discovering high-quality and innovative digital asset investment opportunities. Currently, it provides more than 40 digital assets trading and investment services. tradovamarkets is a leading blockchain financial asset service provider. It has provided high-quality services to millions of users in more than 130 countries around the world. It has independent offices, trading operations and operation centers in Singapore, South Korea, Hong Kong, and medium-sized countries and regions. tradovamarkets and its sub-brands are in a leading position in the world in terms of technology platform, product line, security risk control system, operation and customer service system.
+</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+	 <div class="getstart section-padding">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-12">
+                        <div class="section-title">
+                            <h2>Three Easy Steps to Start Earning</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4">
+                        <div class="getstart-content">
+                            <span><i class="fa fa-user-plus"></i></span>
+                            <h3>Create an Account</h3>
+							  <p class="lead">Creating an account is a free and painless process. Complete the registration form and get one step closer to earning.</p>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4">
+                        <div class="getstart-content">
+                            <span><i class="fa fa-bank"></i></span>
+                            <h3>Create Deposit</h3>
+							 <p class="lead">Continue to make deposits on a range of plans available on your account - as provided by the platform.</p>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4">
+                        <div class="getstart-content">
+                            <span><i class="fa fa-exchange"></i></span>
+                            <h3>Start Earning</h3>
+							  <p class="lead">Start earning by trading digital assets. You also earn referral bonuses and commissions on your downlines.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="portfolio section-padding">
+            <div class="container">
+                <div class="row py-lg-5 justify-content-center">
+                    <div class="col-xl-7">
+                        <div class="section-title text-center">
+                            <h2>Create your portfolio today</h2>
+                            <p>tradovamarkets has a variety of features that make it the best place to start trading</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-xl-8 col-lg-8">
+                        <div class="portfolio_list">
+                            <div class="row">
+                                <div class="col-xl-6">
+                                    <div class="media">
+                                        <span class="port-icon"> <i class="fa fa-bar-chart"></i></span>
+                                        <div class="media-body">
+                                            <h4>Manage your portfolio</h4>
+                                            <p>Buy and sell popular digital currencies, keep track of them in the one place.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xl-6">
+                                    <div class="media">
+                                        <span class="port-icon"> <i class="fa fa-calendar-check-o"></i></span>
+                                        <div class="media-body">
+                                            <h4>Recurring buys</h4>
+                                            <p>Invest in cryptocurrency slowly over time by scheduling buys daily,
+                                                weekly,
+                                                or monthly.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xl-6">
+                                    <div class="media">
+                                        <span class="port-icon"> <i class="fa fa-lock"></i></span>
+                                        <div class="media-body">
+                                            <h4>Vault protection</h4>
+                                            <p>For added security, store your funds in a vault with time delayed
+                                                withdrawals.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xl-6">
+                                    <div class="media">
+                                        <span class="port-icon"> <i class="fa fa-mobile"></i></span>
+                                        <div class="media-body">
+                                            <h4>Mobile apps</h4>
+                                            <p>Stay on top of the markets with the tradovamarkets app for Android
+                                                or
+                                                iOS.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-lg-4">
+                        <div class="">
+                             <img src="{% static 'img/mobile.png' %}" class="img-fluid" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="trade-app section-padding">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-6">
+                        <div class="section-title text-center">
+                            <h2>Why Choose Us?</h2>
+                          
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xl-4 col-lg-4 col-md-12">
+                        <div class="card trade-app-content">
+                            <div class="card-body">
+                                <span><img src="{% static 'img/wc_icon4.png' %}" alt="wc_icon1" width="50" height="" /></span>
+                                <h4 class="card-title">Fully Secured Environment</h4>
+                                <p>
+
+Using state-of-the art servers, we have guarded our servers with high-end SSL technology and the latest DDoS Guard to protect against attacks.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-lg-4 col-md-12">
+                        <div class="card trade-app-content">
+                            <div class="card-body">
+                                <span><img src="{% static 'img/wc_icon5.png' %}" alt="wc_icon2" width="50" height="" /></span>
+                                <h4 class="card-title">Seamless Experience</h4>
+                                <p>
+
+Earning has never been this easy. Whether you are making payments or making payouts or you are simply checking up on your investments, navigating the platform is seamless and easy.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-lg-4 col-md-12">
+                        <div class="card trade-app-content">
+                            <div class="card-body">
+                                <span><img src="{% static 'img/wc_icon6.png' %}" alt="wc_icon3" width="50" height=""/></span>
+                                <h4 class="card-title">Experienced Support</h4>
+                                <p>
+
+With trained and experienced support staffs, all your queries are just one click away from getting answered. Our support team provides 24/7 support and assistance to customers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                    
+            </div>
+        </div>
+
+
+     
+            
+
+     
+        <div class="get-touch section-padding">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-6">
+                        <div class="section-title">
+                            <h2>Get in touch. Stay in touch.</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-6">
+                       
+                              <img src="{% static 'img/contact-us-main.png' %}" class="img-fluid" />
+                       
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-6">
+                        <div class="get-touch-content">
+                           <div class="media">
+                                <span><i class="fa fa-shield"></i></span>
+                                <div class="media-body">
+                                    <h4>24 / 7 Support</h4>
+                                    <p>Got a problem? Just get in touch. Our support team is available 24/7.
+                                    </p>
+                                </div>
+                            </div>
+                            <form class="currency_validate" action="#" method="post">
+                                <div class="form-group">
+                                    <label class="mr-sm-2">Name<span class="required">*</span></label>
+                                    <div class="input-group mb-3">
+                                        
+                                        <input type="text" name="name" class="form-control" value="" id="name">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="mr-sm-2">Email<span class="required">*</span></label>
+                                    <div class="input-group mb-3">
+                                      
+                                        <input type="text" name="email" class="form-control" value="" id="email">
+                                    </div>
+                                   
+                                </div>
+								<div class="form-group">
+                                    <label class="mr-sm-2">Message<span class="required">*</span></label>
+                                    <div class="input-group mb-3">
+                                      
+                                        <textarea name="message" class="form-control" value="" id="message"></textarea>
+                                    </div>
+                                   
+                                </div>
+								<div class="alert alert-danger" id="error" style="display:none"></div>
+								<div class="alert alert-success" id="success" style="display:none"></div>
+                                <button type="submit" name="submit" id="send_btn" class="btn btn-primary btn-block">
+                                    Send <i class="fa fa-arrow-right"></i>
+                                </button>
+
+                            </form>
+                        
+                        </div>
+                    </div>
+                  
+                        
+                  
+                        
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="bottom section-padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+                        <div class="bottom-logo">
+                            <img class="pb-3" src="{% static 'img/logo-white.png' %}" alt="" style="width:auto; height:50px">
+
+                          <p>tradovamarkets Inc. Is a digital investment company that is focused on trading and hedging top cap digital assets like Bitcoin, Bitcoin Cash, Ethereum, Litecoin & Ripple.</p>
+							<p></p>
+                        </div>
+                    </div>
+                   <!-- <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6">
+                        <div class="bottom-widget">
+                            <h4 class="widget-title">Company</h4>
+                            <ul>
+                                <li><a href="#" data-scroll-nav="0">Home</a></li>
+                                <li><a href="#" data-scroll-nav="1">About</a></li>
+                                <li><a href="#" data-scroll-nav="2">Pricing</a></li>
+                                
+                            </ul>
+                        </div>
+                    </div>-->
+                    <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6">
+                        <div class="bottom-widget">
+                            <h4 class="widget-title">Support</h4>
+                            <ul>
+                                
+                                <li><a href="{% url 'terms' %}">Service Agreement</a></li>
+								<li><a href="{% url 'privacy' %}">Privacy Statement</a></li>
+                              
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
+                        <div class="bottom-widget newsletter_form newsletter_form_s2">
+                            <h4 class="widget-title">Subscribe To Newletter</h4>
+                           
+                        <div class="footer_desc small_text mb-3">
+                        <p class="animation" data-animation="fadeInUp" data-animation-delay="0.4s" id="succnews">By subscribing to our mailing list you will always be update with the latest news from us.</p>
+                        </div>
+						<div id="errnews" class="alert alert-danger" style="display:none"></div>
+						<div id="succnews" class="alert alert-success" style="display:none"></div>
+                        <form class="subscribe_form animation" data-animation="fadeInUp" data-animation-delay="0.4s" id="nwesForm" method="post" action="#">
+                        
+                        
+                        	<input class="input_outline_white input-rounded" type="email" name="nlemail" id="nlemail" required placeholder="Enter Email" />
+                          	<button type="submit" title="Subscribe" class="btn-primary btn_icon" name="news-btn" id="news-btn"> <i class="fa fa-send"></i> </button>
+                        </form>
+                       
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       	<script>
+  $(document).ready(function(){
+    // for ajax login
+
+                                            $("#news-btn").on('click', function(event){
+											var $button = $(this);
+                                                    event.preventDefault();
+                                                var email = $('#nlemail').val();
+                                                
+                                                var url = "ajaxnews.html";
+          
+                                                if(!email){ 
+												$("#errnews").fadeIn();          
+                                                     $("#errnews").html('Enter your email address');
+$button.html('<i class="fa fa-send"></i>'); 
+                                                }else{
+                                                   $.ajax({
+                                                   type: "POST",
+                                                   url : url,
+                                                   data: {email : email},
+                                                   success: function(data, request, settings){
+                                                   // alert(data);
+
+                                          if(data.indexOf("success") !=-1){
+										  $("#succnews").fadeIn();
+										  $("#succnews").html('<span class="fa fa-check-circle"></span> You have successfully subscribed to receive our email newsletters! Your email has been added to our mailing list, ensure you add us to your contact list to avoid any loss of future news and updates.');
+$button.html('<i class="fa fa-send"></i>');
+$('#nlemail').val('');
+										  
+										  }else{
+                                                  $("#errnews").fadeIn();
+										  $("#errnews").html(data);
+$button.html('<i class="fa fa-send"></i>'); 
+												  
+                                                   }
+
+                                                  
+                                                              
+                                                },
+                                                beforeSend: function(data, request, settings){
+												 $("#errnews").fadeOut();
+												  $("#succnews").fadeOut();
+                                                  $button.html('<img src="{% static 'img/ajax-load.gif" width="16" height="16" />');
+                                                },
+  
+                                                });
+            
+                                            }
+        
+                                            });
+                                            // end of ajax login
+									 // for ajax login
+
+                                            $("#send_btn").on('click', function(event){
+											var $button = $(this);
+                                                    event.preventDefault();
+                                                var email = $('#email').val();
+												var name = $('#name').val();
+												var message = $('#message').val();
+                                                
+                                                var url = "ajaxcon.html";
+          
+                                                if(!email || !name || !message){ 
+												$("#error").fadeIn();          
+                                                     $("#error").html('All fields are required');
+$button.html('Send <i class="fa fa-arrow-right"></i>'); 
+                                                }else{
+                                                   $.ajax({
+                                                   type: "POST",
+                                                   url : url,
+                                                   data: {email : email, name : name, message : message},
+                                                   success: function(data, request, settings){
+                                                   // alert(data);
+
+                                          if(data.indexOf("success") !=-1){
+										  $("#success").fadeIn();
+										  $("#success").html('<i class="fa fa-check-circle"></i> Thanks for contacting us! Your message has been delivered, we will get back to you shortly.');
+$button.html('Send <i class="fa fa-arrow-right"></i>');
+
+$('#email, #name, #message').val('');
+										  
+										  }else{
+                                                  $("#error").fadeIn();
+										  $("#error").html(data);
+$button.html('Send <i class="fa fa-arrow-right"></i>'); 
+												  
+                                                   }
+
+                                                  
+                                                              
+                                                },
+                                                beforeSend: function(data, request, settings){
+												 $("#error").fadeOut();
+												  $("#success").fadeOut();
+                                                  $button.html('<img src="{% static 'img/ajax-load.gif" width="16" height="16" />');
+                                                },
+  
+                                                });
+            
+                                            }
+        
+                                            });
+                                            // end of ajax login		
+											
+  });
+</script>
+<script>
+    function checkAll() {
+	
+						$.ajax({  
+ url:'https://zenthorblocks.com/ajaxcrypto.php',  
+ type:'POST',
+ data:{},
+
+ success:function(data)  
+{  
+	if(data=='NIL'){
+	$('.no-data').show();
+	 
+	 }
+else {
+		$('.no-data').hide();
+		var obj = $.parseJSON(data);
+		$('.allSel').each(function(){
+		var res = $(this).data('target');
+		var price = res + 'price';
+		var change = res + 'change';
+		var mkt = res + 'mkt';
+		$(this).children('td').eq(0).find('.x-small').html(obj[mkt]);
+		$(this).children('td').eq(1).html(obj[price]);
+		$(this).children('td').eq(2).html(obj[change]);
+		});
+	
+	}
+	
+ }
+  
+	});
+	}
+
+	 function checkGain() {
+	
+						$.ajax({  
+ url:'https://zenthorblocks.com/ajaxgain.php',  
+ type:'POST',
+ data:{},
+
+ success:function(data)  
+{  
+	if(data=='NIL'){
+	$('.gain-data').show();
+	 }
+else {
+		$('.gain-data').hide();
+		var obj = $.parseJSON(data);
+		$('.gainSel').each(function(){
+		var res = $(this).data('target');
+		var price = res + 'price';
+		var change = res + 'change';
+		var mkt = res + 'mkt';
+		$(this).children('td').eq(0).find('.x-small').html(obj[mkt]);
+		$(this).children('td').eq(1).html(obj[price]);
+		$(this).children('td').eq(2).html(obj[change]);
+		});
+	
+	}
+	
+ }
+  
+	});
+	}
+
+   $(function(){
+   $('.no-data').show();
+	$('.no-data').html('<td></td><td align="center">No data...</td><td></td>');
+setInterval(function() { checkAll(); }, 1000);
+setInterval(function() { checkGain(); }, 1000);
+ })
+ </script>
+ 
+
+<div class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+				
+                        <div class="copyright">
+                            <p>&copy; Copyright <script>
+            var CurrentYear = new Date().getFullYear()
+            document.write(CurrentYear)
+        </script>  <a href="{% url 'index' %}">tradovamarkets Inc.</a>. All Rights Reserved.</p>
+		<p><a href="mailto:support@zenthorblocks.com">support@zenthorblocks.com</a>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                        <div class="footer-social">
+						<ul>
+						<li><a href="terms/{% url 'terms' %}">Terms & Conditions</a></li>
+						<li>&bull;</li>
+						<li><a href="privacy/{% url 'privacy' %}">Privacy Policy</a></li>
+						</ul>
+						                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+<!-- END FOOTER SECTION --> 
+<div class="gtranslate_wrapper"></div>
+<script>window.gtranslateSettings = {"default_language":"en","languages":["en","fr","it","es"],"wrapper_selector":".gtranslate_wrapper"}</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+
+    <script src="{% static 'js/global.js' %}"></script>
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+    <script src="{% static 'js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/owl-carousel-init.js' %}"></script>
+
+    <script src="{% static 'js/scrollIt.js' %}"></script>
+    <script src="{% static 'js/scrollit-init.js' %}"></script>
+
+    <script src="{% static 'js/apexcharts.min.js' %}"></script>
+    <script src="{% static 'js/apexchart-init.js' %}"></script>
+
+    <script src="{% static 'js/scripts.js' %}"></script>
+
+<script src="{% static 'js/spop.js' %}"></script> 
+<script src="{% static 'js/notification.js' %}"></script> 
+
+
+<script src="{% static 'js/wa.js' %}" type="text/javascript"></script>                             
+        
+
+</body>
+ {%  endblock content %}
+
+</html>

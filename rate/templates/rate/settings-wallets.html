@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+{% load static %}
+{%  block content %}
+<html lang="en">
+
+<head>
+<meta name="google-site-verification" content="" />
+
+<title>Account Settings Tradovamarkets</title>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="keywords" content="Tradovamarkets, Forex, Fx, Broker, Low spreads, Indices, Commodities, trading, MT4">
+<meta name="description" content="Trade forex on MT4 or MT5 with a unique subscription model. One low monthly fee for 0 commissions, tight spreads and other exclusive benefits.">
+<meta name="author" content="Tradovamarkets">
+<link rel="canonical" href="{% url 'index' %}" />
+
+<meta name="twitter:title" content="Home - Tradovamarkets" />
+
+
+
+<link href="{% static 'img/favicon.png' %}" rel="shortcut icon" type="image/x-icon" />
+    
+ 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/datatables.css' %}">
+  <script src="{% static 'js/datatables.js' %}"></script>
+  
+ <link rel="stylesheet" href="{% static 'css/font-awesome.css' %}">
+ 
+  <link rel="stylesheet" href="{% static 'css/nice-select.css' %}">
+    <link rel="stylesheet" href="{% static 'css/waves.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/toastr.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+	 <link rel="stylesheet" href="{% static 'css/perfect-scrollbar.css' %}">
+	
+ <link rel="stylesheet" href="{% static 'css/wa.css' %}">
+
+   <script src="{% static 'js/jquery-3.js' %}"></script>
+    <script src="{% static 'js/jquery.validate.min.js' %}"></script>
+ <link type="text/css" rel="stylesheet" href="{% static 'css/sweetalert2.css' %}">
+ <script src="{% static 'js/sweetalert2.js' %}"></script>
+
+   
+     <script src="{% static 'js/waypoints.min.js' %}"></script>
+     <script src="{% static 'js/jquery.counterup.min.js' %}"></script>
+	  <script src="{% static 'js/qrcode.min.js' %}"></script>
+
+    <style>
+
+.avatar-lg{
+width: 100px;
+height: 100px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+}
+.avatar-sm{
+width: 30px;
+height: 30px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+}
+.avatar-md{
+width: 60px;
+height: 60px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+}
+.hidden{
+	 display:none;
+}
+
+.input-group div span{
+background: #2B2C24;	
+border-color: #2B2C24;
+color: #fff;
+border-radius: 20px;
+}
+
+.asked{
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #f00;
+    font-size: 9px;
+    color: #fff;
+    text-align: center;
+    padding: 4px;
+    line-height: 8px;
+	cursor:pointer;
+}
+  .view{
+			
+		background: #2597c7;
+		color: #fff;
+		padding: 3px;
+		font-size:small;  
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px;
+		margin-bottom: 5px;
+	  }
+	  .message{
+		  background: #26de81;
+		color: #fff;
+		padding: 3px;
+		font-size:small; 
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px; 
+		margin-bottom: 5px;
+	  }
+	  .delete{
+		background: #ff231f;
+		color: #fff;
+		padding: 3px;
+		font-size:small;
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px;
+		margin-bottom: 5px;
+	  }
+	  .warning{
+		
+		background: #ffc107;
+		color: #fff;
+		padding: 5px;
+		font-size:small;
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px;
+	  }
+	  .orange{
+		  color: #ff7700;
+	  }
+	  .account .dropdown-toggle::after{
+		  display: none;
+	  }
+	  .accountSel{
+		padding: 10px 0px; 
+		cursor:pointer;
+		min-width: 150px; 
+	  }
+	  .accountSel:hover{
+		opacity: 0.5;  
+	  }
+	#notifyContainer {
+    position: fixed;
+    top: 80px;
+	right: 100px;
+    z-index: 999999;
+	background:#eee;
+	width: auto;
+	height: auto;
+	padding: 10px;
+	animation-delay: 0.5s;
+	animation-name: fadeInDown;
+	transition: all .3s ease 0s;
+}
+.dark #notifyContainer{
+background:#1c2030;
+}
+.popDiv{
+-moz-border-radius: .25rem;
+-webkit-border-radius: .25rem;
+border-radius: .25rem;	
+}
+.profit {
+    position: fixed;
+	top: 40px;
+	right: 100px;
+    z-index: 999999;
+	background:#28a745;
+	width: 200px;
+	height: auto;
+	margin-top: 30px;
+	animation-delay: 0.5s;
+	animation-name: fadeInDown;
+	transition: all .3s ease 0s;
+	color: #fff;
+	cursor:pointer;
+}
+.profit div{
+	display:inline-block;
+	
+}
+
+.loss {
+    position: fixed;
+	top: 40px;
+	right: 100px;
+    z-index: 999999;
+	background:#ff231f;
+	width: 200px;
+	height: auto;
+	margin-top: 30px;
+	animation-delay: 0.5s;
+	animation-name: fadeInDown;
+	transition: all .3s ease 0s;
+	color: #fff;
+	cursor:pointer;
+}
+.loss div{
+	display:inline-block;
+	
+}
+.orderConfirmation {
+    position: fixed;
+    top: 30%;
+	left: 20%;
+    z-index: 999999;
+	background:#f2f3f8;
+color:#1c2030;
+	width: 60%;
+	height: 40%;
+	padding: 40px;
+	margin: 0 auto;
+	animation-delay: 0.5s;
+	animation-name: fadeInDown;
+	transition: all .3s ease 0s;
+}
+.dark .orderConfirmation{
+background:#1c2030;
+color: #fff;
+}
+
+@media(max-width:560px){
+.orderConfirmation {
+	top: 30%;
+	left: 10%;
+	width: 80%;
+	height: 40%;
+}
+}
+#overlayBg {
+    position: fixed;
+	z-index: 999999;
+    top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	background:rgba(0,0,0,0.3);
+}
+.orderComplete {
+   position: fixed;
+	 top: 30%;
+	right: 20%;
+    z-index: 999999;
+	
+	background:#f2f3f8;
+color:#1c2030;
+	width: 200px;
+	height: auto;
+	margin-top: 0 auto;
+	animation-delay: 0.5s;
+	animation-name: fadeInDown;
+	transition: all .3s ease 0s;
+	
+	cursor:pointer;
+	}
+.dark .orderComplete{
+background:#1c2030;
+color: #fff;
+}
+
+.orderComplete div{
+	display:inline-block;
+	
+}
+#timer-beep {
+  position: absolute;
+  top: -100000em;
+}
+
+h5.text-right{
+	color: #2B2C24;
+}
+p.text-right, .nav-link p{
+	color: #26de81 !important;
+}
+/*
+.logo-sm{
+	display: none;
+}
+.logo-lg{
+	display: block;
+}
+@media(max-width:560px){
+	.logo-lg{
+	display: none;
+}
+.logo-sm{
+	display: block;
+}	
+}
+*/
+
+#gt_float_wrapper{
+bottom:80px !important;
+left:0px !important;
+}
+.gt-lang-code{
+display:none;
+}
+.dark .text-white{
+color: #fff !important;
+}
+.light .text-white{
+color: #000 !important;
+}
+.fs-10{
+font-size:10px;
+}
+.fs-24{
+font-size:24px;
+}
+.bold{
+font-weight:bold;
+}
+.connect-wallet{
+text-align:center;
+line-height:1em;
+}
+div.nav-pills > div{
+padding: 10px;
+}
+ .dark header button.navbar-toggler i {
+    color: #fff;
+  }
+  .light .btn-block {
+  
+  width: 100%;
+}
+
+  @media(max-width:1200px){
+  .lg-none{
+  display: none;
+  }
+  }
+  	.switch-box {
+  margin-top: 0px;
+  z-index: 9999;
+}
+.switch-box .switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 30px;
+}
+.switch-box .switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+	.switch-box input:focus + .slider {
+  -webkit-box-shadow: 0 0 1px var(--lightblueColor);
+  box-shadow: 0 0 1px var(--lightblueColor);
+}
+.switch-box input:checked + .slider {
+   background-color:#000;
+  border: 1.5px solid var(--lightblueColor);
+}
+.switch-box .slider.round {
+  border-radius: 34px;
+}
+.switch-box .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color:#f2f3f8;
+  border: 1.5px solid var(--pinkColor);
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.switch-box .slider.round::before {
+  border-radius: 50%;
+
+}
+.switch-box input:checked + .slider::before {
+  -webkit-transform: translateX(24px);
+  transform: translateX(24px);
+
+   background: white url("{% static 'img/night.png' %}");
+    background-position-x: 0%;
+    background-position-y: 0%;
+    background-repeat: repeat;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.switch-box .slider::before {
+  position: absolute;
+
+  content: "";
+
+  height: 25px;
+
+  width: 25px;
+
+  left: 0px;
+
+  bottom: 4px;
+
+  top: 0;
+
+  bottom: 0;
+
+  margin: auto 0;
+
+  -webkit-transition: 0.4s;
+
+  transition: 0.4s;
+
+  -webkit-box-shadow: 0 0px 15px #2020203d;
+
+  box-shadow: 0 0px 15px #2020203d;
+
+ background: white url("{% static 'img/sunny.png' %}");
+
+    background-position-x: 0%;
+    background-position-y: 0%;
+    background-repeat: repeat;
+
+  background-repeat: no-repeat;
+
+  background-position: center;
+
+}
+
+.switch-box .slider {
+  cursor: pointer;
+}
+.hidden{
+display:none !important;
+}
+.input-group-text {
+height:100%;
+}
+.input-group div span {
+  border-radius: 20px !important;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+.input-group-append .input-group-text {
+  border-top-right-radius: 5px !important;
+  border-bottom-right-radius: 5px !important;
+}
+.input-group-prepend .input-group-text {
+  border-top-left-radius: 5px !important;
+  border-bottom-left-radius: 5px !important;
+}
+
+.light .input-group div span{
+color: #000;
+background: #f2f3f8;
+  border-color: #f2f3f8;
+}
+.dark .input-group div span{
+color: #fff;
+background: #000;
+  border-color: #000;
+}
+.dark .form-control {
+  height: auto;
+ }
+.dark .btn-danger {
+  color: #fff;
+  background-color: #e50202 !important;
+  border-color: #e50202 !important;
+}
+.btn{
+  color: #fff;
+  }
+ select.form-control { 
+ -webkit-appearance: auto ;
+  -moz-appearance: auto ;
+  appearance: auto ;
+   } 
+</style>
+<!-- livechat code goes here-->
+
+</head>
+
+<body id="dashboard">
+
+    <div id="preloader">
+        <div class="sk-three-bounce">
+            <div class="sk-child sk-bounce1"></div>
+            <div class="sk-child sk-bounce2"></div>
+            <div class="sk-child sk-bounce3"></div>
+        </div>
+    </div>
+	
+<audio id="timer-beep">
+  <source src="{% static 'images/beep.mp3' %}" type="audio/mpeg" />
+  <source src="{% static 'images/beep.ogg' %}" type="audio/ogg" />
+</audio>
+<div id="notifyContainer" class="notifyContainer animated popDiv hidden">
+<p>Your account type has been changed to <span id="accPop"></span></p>
+</div>
+
+  <div id="t_profit" class="profit animated popDiv hidden">
+<div style="width:68%; padding: 0px 20px;">
+<h6 style="color:#fff">PROFIT</h6>
+<span style="color:#fff">+$<span id="amPro"></span></span>
+</div>
+<div style="width:30%; background:rgba(0,0,0,0.2)" align="center">
+<h6 style="margin-top:20px">
+<span class="fa fa-check" style="font-size:25px; color: #fff"></span>
+</h6>
+<span>&nbsp;</span>
+</div>
+</div>
+
+ <div id="t_loss" class="loss animated popDiv hidden">
+<div style="width:68%; padding: 0px 20px;">
+<h6 style="color:#fff">LOSS</h6>
+<span style="color:#fff">+$<span id="amLoss"></span></span>
+</div>
+<div style="width:30%; background:rgba(0,0,0,0.2)" align="center">
+<h6 style="margin-top:20px">
+<span class="fa fa-check" style="font-size:25px; color: #fff"></span>
+</h6>
+<span>&nbsp;</span>
+</div>
+</div>
+<!--
+<div id="orderComplete" class="orderComplete hidden popDiv">
+<div style="width:68%; padding: 0px 20px; margin:0">
+<h6 id="ordPlaced"></h6>
+<span class="green">{{ request.user.profile.currency }}<b id="amPlaced"></b></span>
+</div>
+<div style="width:30%; background:rgba(0,0,0,0.2);" align="center">
+<h6>&nbsp;</h6>
+<p class="fa fa-check" style="font-size:25px;"></p>
+</div>
+</div>
+-->
+<div id="overlayBg" class="hidden"></div>
+<div id="orderConfirmation" class="orderConfirmation animated hidden" align="center">
+<span class="fa fa-times delete" style="position:absolute; top:10px; right:10px; cursor:pointer" id="closeOrder"></span>
+<h3>Order Confirmation</h3>
+<p>Execute <span id="orderType" style="text-transform:capitalize"></span> order on <span id="assetType"></span></p>
+<br /><br />
+<a class="btn btn-success" id="confirm_btn">Confirm</a>
+</div>
+    <div id="main-wrapper">
+
+        <div class="header dashboard">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <nav class="navbar navbar-expand-lg navbar-light px-0 justify-content-between">
+                            <a class="navbar-brand" href="{% url 'dashboard' %}"><img src="{% static 'img/logo.png' %}" alt="" style="height:30px; width:auto; max-width:none"></a>
+
+                            <div class="header-right d-flex my-2 align-items-center">
+							 <div class="dashboard_log">
+                                    <div class="profile_log dropdown">
+                                        <div class="user" data-toggle="dropdown">
+										               <div class="text-success" id="realAcc">
+              <small>REAL ACCOUNT</small><i class="hideBal fa fa-eye-slash" title="hide balance" style="margin: 0 20px"></i><i class="showBal fa fa-eye hidden" title="show balance" style="margin: 0 20px"></i>
+              <h4>{{ request.user.profile.currency }}<span class="selcount realcount" data-value="{{ request.user.amount.balance|floatformat:2 }}" data-target="{{ request.user.amount.balance|floatformat:2 }}">{{ request.user.amount.balance|floatformat:2 }}</span>  <i class="icon fa fa-angle-down"></i></h4>
+              </div>
+              			   <div class="text-warning hidden" id="practiceAcc2">
+              <small>PRACTICE ACCOUNT</small><i class="hideBal fa fa-eye-slash" title="hide balance" style="margin: 0 20px"></i><i class="showBal fa fa-eye hidden" title="show balance" style="margin: 0 20px"></i>
+              <h4>{{ request.user.profile.currency }}<span class="counterval selcount practicecount" data-count="10000" data-value="10000" data-target="10,000.00">10,000.00</span> <i class="icon fa fa-angle-down"></i></h4>
+              </div>           
+              
+              <div class="text-success hidden" id="realAcc2">
+              <small>REAL ACCOUNT</small><i class="hideBal fa fa-eye-slash" title="hide balance" style="margin: 0 20px"></i><i class="showBal fa fa-eye hidden" title="show balance" style="margin: 0 20px"></i>
+              <h4>{{ request.user.profile.currency }}<span class="selcount realcount" data-value="{{ request.user.amount.balance|floatformat:2 }}" data-target="{{ request.user.amount.balance|floatformat:2 }}">{{ request.user.amount.balance|floatformat:2 }}</span>  <i class="icon fa fa-angle-down"></i></h4>
+              </div>
+                                           
+                                        </div>
+
+                                        <div class="dropdown-menu dropdown-menu-right" style="width:300px">
+										<div class="dropdown-header d-flex align-items-center justify-content-between" style="border-bottom:1px solid">
+                <h6>MY ACCOUNTS</h6>
+				</div>
+                                             <div class="dropdown-body">
+             
+             
+			  
+                                            <div class="user-balance" style="border-bottom:1px solid; margin-top:20px">
+                                                <div class="available">
+                                                    <div class="accountSel" data-value="practice">
+              <span style="font-size:small; font-weight:700" class="text-warning">PRACTICE ACCOUNT</span>
+              <h6>{{ request.user.profile.currency }}<span class="counterval practicecount" data-count="10000">10,000.00</span></h6>
+              <span class="hidden" data-count="10000" data-value="10000" id="practiceBal">10000</span>
+			  <span class="hidden" data-count="10000" data-value="10000" id="practiceBal">10000</span>
+              </div>
+                                                </div>
+                                                <div class="total">
+                                                   <a href="javascript:void(0)" id="topUp" title="Top-up Practice Account" class="btn btn-success"><small>Top-up <i class="fa fa-refresh"></i></small></a>
+                                                </div>
+                                            </div>
+											
+											<div class="user-balance">
+											<div class="available">
+                                               <div class="accountSel" data-value="real">
+              <span style="font-size:small; font-weight:700" class="text-success">REAL ACCOUNT</span>
+              <h6>{{ request.user.profile.currency }}<span class="realcount">{{ request.user.amount.balance|floatformat:2 }}</span></h6>
+              <span class="hidden" id="realBal">{{ request.user.amount.balance|floatformat:2 }}</span>
+              </div>
+                                                                                       							</div>
+																												 <div class="total">
+                                             
+                                                   <a href="{% url 'withdraw' %}" title="Withdraw Funds" class="btn btn-danger" style="margin-bottom:10px"><small>Withdraw</i></small></a>
+												   <br>
+                                                   <a href="{% url 'deposit' %}" title="Deposit Funds" class="btn btn-success"><small>Deposit</i></small></a>
+                                                </div>
+                                            </div>
+                                           
+                                         
+                                        </div>
+                                    </div>
+                              </div>
+							   
+			  </div>
+							<!--Switch Btn-->
+   <div class='switch-box' style="margin-right:20px"><label id='switch' class='switch'><input type='checkbox' onchange='toggleTheme()'><span class='slider round'></span></label></div>
+   
+                            
+                                <div class="dashboard_log">
+                                    <div class="profile_log dropdown">
+                                        <div class="user" data-toggle="dropdown">
+<span class="thumb"><i class="fa-solid fa-user"></i></span>
+<span class="arrow"><i class="fa-solid fa-angle-down"></i></span>
+</div>
+
+<div class="dropdown-menu dropdown-menu-right" style="width:300px">
+    <div class="user-email">
+        <div class="user">
+            <span class="thumb"><i class="fa-solid fa-user"></i></span>
+            <div class="user-info">
+                <h6>{{ request.user.first_name }} {{ request.user.last_name }}</h6>
+                <span>{{ request.user.email }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="user-balance">
+        <div class="available">
+            <p>Available</p>
+            <span>${{ request.user.amount.balance|floatformat:2 }}</span>
+        </div>
+        <div class="total">
+            <p>Total Equity</p>
+            <span>${{ request.user.amount.balance|floatformat:2 }}</span>
+        </div>
+    </div>
+
+    <div class="user-balance">
+        <p>
+            Account Status:&nbsp;
+
+            {% if request.user.amount.status == 'active' %}
+                <span class="message" style="color: green;">Active</span>
+            {% elif request.user.amount.status == 'frozen' %}
+                <span class="message" style="color: orange;">Frozen</span>
+            {% elif request.user.amount.status == 'deactivated' %}
+                <span class="message" style="color: red;">Deactivated</span>
+            {% endif %}
+        </p>
+    </div>
+
+    <a href="{% url 'account' %}" class="dropdown-item">
+        <i class="fa-solid fa-user"></i> Account
+    </a>
+
+    <a href="{% url 'account' %}" class="dropdown-item">
+        <i class="fa-solid fa-clock-rotate-left"></i> History
+    </a>
+
+    <a href="{% url 'settings' %}" class="dropdown-item">
+        <i class="fa-solid fa-gear"></i> Settings
+    </a>
+
+    <!--
+    <a href="lock.html" class="dropdown-item">
+        <i class="fa-solid fa-lock"></i> Lock
+    </a>
+    -->
+
+    <form method="POST" action="{% url 'logout' %}" style="margin: 0;">
+        {% csrf_token %}
+        <button type="submit" class="dropdown-item logout"
+                style="border: none; background: none; width: 100%; text-align: left;">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+    </form>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</div>
+</div>
+</div>
+</div>
+
+<div class="sidebar">
+    <div class="menu">
+        <ul>
+            <li>
+                <a href="{% url 'dashboard' %}" data-toggle="tooltip" data-placement="right" title="Trade" class="nav-item navHome">
+                    <span><i class="fa-solid fa-table-columns"></i></span>
+                </a>
+            </li>
+
+            <!--
+            <li>
+                <a href="exchange.html" data-toggle="tooltip" data-placement="right" title="Exchange">
+                    <span><i class="fa-solid fa-right-left"></i></span>
+                </a>
+            </li>
+            -->
+
+            <li>
+                <a href="{% url 'account' %}" data-toggle="tooltip" data-placement="right" title="Account" class="nav-item navAcc">
+                    <span><i class="fa-solid fa-user"></i></span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'deposit' %}" data-toggle="tooltip" data-placement="right" title="Deposit" class="nav-item navDep">
+                    <span><i class="fa-solid fa-database"></i></span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'withdraw' %}" data-toggle="tooltip" data-placement="right" title="Withdraw" class="nav-item navWit">
+                    <span><i class="fa-solid fa-download"></i></span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'bot' %}" data-toggle="tooltip" data-placement="right" title="Trading Bots" class="nav-item navBot">
+                    <span><i class="fa-solid fa-robot"></i></span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'settings' %}" data-toggle="tooltip" data-placement="right" title="Settings" class="nav-item navSett">
+                    <span><i class="fa-solid fa-gear"></i></span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script>
+$(function(){
+    $('.nav-item').removeClass('active');
+    $('.navSett').addClass('active');
+});
+</script>
+
+<style>
+.mr-3 {
+    margin-right: 30px;
+}
+
+.connect-wallet img {
+    width: 30px;
+    height: 30px;
+    margin-right: 15px !important;
+}
+
+.appImg {
+    width: 50px;
+    height: 50px;
+}
+
+.no-match {
+    display: none;
+}
+
+.appSel a {
+    cursor: pointer;
+}
+
+.text-green-600 {
+    opacity: 1;
+    color: rgb(22, 163, 74);
+}
+
+.text-red-600 {
+    opacity: 1;
+    color: rgb(220, 38, 38);
+}
+
+.text-sky-700 {
+    opacity: 1;
+    color: rgb(3, 105, 161);
+}
+
+.font-semibold {
+    font-weight: 600;
+}
+
+.text-sm {
+    font-size: .9rem;
+    line-height: 1.25rem;
+}
+
+.btn-secondary {
+    font-size: .9rem;
+}
+
+@media(max-width:500px) {
+    .text-sm {
+        font-size: .7rem;
+        line-height: 1.25rem;
+    }
+
+    .btn-secondary {
+        font-size: .7rem;
+    }
+}
+
+.p-2 {
+    padding: .5rem;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.flex {
+    display: flex;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.shadow-md {
+    --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+    --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
+    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow);
+}
+
+.py-2 {
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+}
+
+.bg-white {
+    --tw-bg-opacity: 1;
+    background-color: rgb(255 255 255 / var(--tw-bg-opacity));
+}
+
+.border-red-500 {
+    --tw-border-opacity: 1;
+    border-color: rgb(239 68 68 / var(--tw-border-opacity));
+}
+
+.border-solid {
+    border-style: solid;
+}
+
+.border-2 {
+    border-width: 2px;
+}
+
+.rounded-lg {
+    border-radius: .5rem;
+}
+
+.p-3 {
+    padding: .75rem;
+}
+
+.mx-1 {
+    margin-left: .25rem;
+    margin-right: .25rem;
+}
+
+.rounded-xl {
+    border-radius: .75rem;
+}
+
+.modal-dialog {
+    max-width: 700px;
+}
+
+.dark .modal-dialog {
+    max-width: 700px;
+}
+
+.dark .modal-content {
+    background: #1c2030 !important;
+}
+
+.hrdes {
+    width: 90%;
+    border-top-width: 1px;
+}
+
+.dark .hrdes {
+    border-color: #fff !important;
+}
+
+.px-2 {
+    padding-left: .5rem;
+    padding-right: .5rem;
+}
+
+.inputBtn:hover {
+    border-color: inherit;
+    border-bottom: 2px solid;
+}
+
+.border-b-2 {
+    border-color: inherit;
+    border-bottom: 2px solid;
+}
+
+.inputBtn {
+    cursor: pointer;
+    height: 70px;
+}
+
+.modal-default-button {
+    display: block;
+    margin-top: 1rem;
+}
+
+.py-3 {
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+}
+
+.bg-red-500 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(239 68 68 / var(--tw-bg-opacity));
+}
+
+.bg-green-500 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(34 197 94 / var(--tw-bg-opacity));
+}
+</style>
+
+<div class="page-title dashboard">
+    <div class="container">
+        <div class="row">
+            <div class="col-6">
+                <div class="page-title-content">
+                    <p>Welcome Back,
+                        <span>{{ request.user.first_name }} {{ request.user.last_name }}</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-6">
+                <ul class="text-right breadcrumbs list-unstyle">
+                    <li><a href="../"><i class="fa-solid fa-house"></i></a></li>
+                    <li class="active"><a href="">Connect Wallet</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content-body">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card sub-menu">
+                    <div class="card-body active">
+                        <ul class="d-flex show">
+
+                            <li class="nav-item">
+                                <a href="{% url 'settings' %}" class="nav-link">
+                                    <i class="fa-solid fa-user-gear"></i>
+                                    <span>Edit Profile</span>
+                                </a>
+                            </li>
+
+                            <!--
+                            <li class="nav-item">
+                                <a href="{% url 'settings' %}-preferences" class="nav-link">
+                                    <i class="fa-solid fa-gear"></i>
+                                    <span>Preferences</span>
+                                </a>
+                            </li>
+                            -->
+
+                            <li class="nav-item">
+                                <a href="{% url 'settings-security' %}" class="nav-link">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <span>Security</span>
+                                </a>
+                            </li>
+
+                            <li class="nav-item active">
+                                <a href="{% url 'settings-wallets' %}" class="nav-link active">
+                                    <i class="fa-solid fa-wallet"></i>
+                                            <span>Connect Wallet</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-12">
+                        <div class="row">
+                           
+                                
+                            <div class="col-xl-12">
+                                <div class="card connect-wallet">
+                                    <div class="card-header" style="display:block">
+                                        <h4 class="card-title">Connect Wallet</h4><br />
+										  <p class="text-white">Connect your wallet to enjoy advanced features. Tradovamarkets supports 200+ exchanges and wallets.</p>
+										    <div class="" style="padding:10px">
+           
+            <form action="" method="get"> 
+              <input class="form-control" type="search" placeholder="Search Wallets" id="mySearch">
+            </form>
+          </div> 
+                                    </div>
+									<div class="card-body no-match">
+   <h4 class="card-title">No Matches...</h4>
+   </div>
+<div class="card-body" align="left">
+    <div class="row">
+
+        <!-- Coinbase -->
+        <div class="col-lg-3 appSel col-md-4 col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <a class="block relative rounded overflow-hidden">
+                        <h6 class="card-title d-flex align-items-center">
+                            <img src="https://cdn.simpleicons.org/coinbase/0052FF"
+                                 alt="Coinbase Wallet"
+                                 width="45" height="45"
+                                 style="object-fit:contain; margin-right:12px; background:#fff; padding:5px; border-radius:50%;"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/45x45/eeeeee/333333?text=C';">
+                            Coinbase Wallet
+                        </h6>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Binance -->
+        <div class="col-lg-3 appSel col-md-4 col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <a class="block relative rounded overflow-hidden">
+                        <h6 class="card-title d-flex align-items-center">
+                            <img src="https://cdn.simpleicons.org/binance/F0B90B"
+                                 alt="Binance Wallet"
+                                 width="45" height="45"
+                                 style="object-fit:contain; margin-right:12px; background:#fff; padding:5px; border-radius:50%;"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/45x45/eeeeee/333333?text=B';">
+                            Binance Wallet
+                        </h6>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bitget -->
+        <div class="col-lg-3 appSel col-md-4 col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <a class="block relative rounded overflow-hidden">
+                        <h6 class="card-title d-flex align-items-center">
+                            <img src="https://cdn.simpleicons.org/bitget/00A6FF"
+                                 alt="Bitget Wallet"
+                                 width="45" height="45"
+                                 style="object-fit:contain; margin-right:12px; background:#fff; padding:5px; border-radius:50%;"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/45x45/eeeeee/333333?text=B';">
+                            Bitget Wallet
+                        </h6>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust Wallet -->
+        <div class="col-lg-3 appSel col-md-4 col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <a class="block relative rounded overflow-hidden">
+                        <h6 class="card-title d-flex align-items-center">
+                            <img src="https://cdn.simpleicons.org/trustwallet/3375BB"
+                                 alt="Trust Wallet"
+                                 width="45" height="45"
+                                 style="object-fit:contain; margin-right:12px; background:#fff; padding:5px; border-radius:50%;"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/45x45/eeeeee/333333?text=T';">
+                            Trust Wallet
+                        </h6>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- MetaMask -->
+        <div class="col-lg-3 appSel col-md-4 col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <a class="block relative rounded overflow-hidden">
+                        <h6 class="card-title d-flex align-items-center">
+                            <img src="https://cdn.simpleicons.org/metamask/E2761B"
+                                 alt="MetaMask"
+                                 width="45" height="45"
+                                 style="object-fit:contain; margin-right:12px; background:#fff; padding:5px; border-radius:50%;"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/45x45/eeeeee/333333?text=M';">
+                            MetaMask Wallet
+                        </h6>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solana -->
+        <div class="col-lg-3 appSel col-md-4 col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <a class="block relative rounded overflow-hidden">
+                        <h6 class="card-title d-flex align-items-center">
+                            <img src="https://cdn.simpleicons.org/solana/9945FF"
+                                 alt="Solana"
+                                 width="45" height="45"
+                                 style="object-fit:contain; margin-right:12px; background:#fff; padding:5px; border-radius:50%;"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/45x45/eeeeee/333333?text=S';">
+                            Solana Wallet
+                        </h6>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phantom -->
+        <div class="col-lg-3 appSel col-md-4 col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <a class="block relative rounded overflow-hidden">
+                        <h6 class="card-title d-flex align-items-center">
+                            <img src="https://cdn.simpleicons.org/phantom/AB9FF2"
+                                 alt="Phantom"
+                                 width="45" height="45"
+                                 style="object-fit:contain; margin-right:12px; background:#fff; padding:5px; border-radius:50%;"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/45x45/eeeeee/333333?text=P';">
+                            Phantom Wallet
+                        </h6>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ledger -->
+        <div class="col-lg-3 appSel col-md-4 col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <a class="block relative rounded overflow-hidden">
+                        <h6 class="card-title d-flex align-items-center">
+                            <img src="https://cdn.simpleicons.org/ledger/000000"
+                                 alt="Ledger"
+                                 width="45" height="45"
+                                 style="object-fit:contain; margin-right:12px; background:#fff; padding:5px; border-radius:50%;"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/45x45/eeeeee/333333?text=L';">
+                            Ledger Live Wallet
+                        </h6>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exodus -->
+        <div class="col-lg-3 appSel col-md-4 col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <a class="block relative rounded overflow-hidden">
+                        <h6 class="card-title d-flex align-items-center">
+                            <img src="https://cdn.simpleicons.org/exodus/5C4EE5"
+                                 alt="Exodus"
+                                 width="45" height="45"
+                                 style="object-fit:contain; margin-right:12px; background:#fff; padding:5px; border-radius:50%;"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/45x45/eeeeee/333333?text=E';">
+                            Exodus Wallet
+                        </h6>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+<!--start-->
+	
+<div class="modal fade syncWallet">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<img src="{% static 'images/walletconnect01.webp' %}" style="width: 250px; height:auto" />
+<button class="btn btn-danger closeSyncBtn close" data-dismiss="modal"><svg stroke="currentColor" fill="none" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" font-size="1.5rem" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+
+</div>
+<div class="modal-body">
+<div class="w-full rounded-lg shadow-md justify-between border-solid border-2 py-2 border-red-500 row">
+<div class="px-4 py-2 col-sm-6">
+<div class="">
+<p class="font-semibold text-sky-700 appName"></p>
+
+<p class="text-sm text-green-600 startSync" style="display:none">Initializing <img src="{% static 'img/ajax-load.gif' %}" width="16" height="16" /></p>
+<p class="text-sm text-red-600 errorSync hidden">error Synchronizing</p>
+
+</div>
+
+</div>
+<div class="items-center justify-center p-2 col-sm-6" style="">
+<button class="btn btn-secondary p-3 mx-1 rounded-xl errorSync hidden" data-dismiss="modal"> Connect Manually 
+</button>
+<img src="" alt="" class="rounded-full w-12 mx-1 appImg">
+</div>
+</div></div></div></div></div>
+
+
+
+<!--start-->
+<div class="modal fade connectWallet">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<img src="{% static 'img/walletconnect01.webp' %}" style="width: 250px; height:auto" />
+<button class="btn btn-danger closeSyncBtn close" data-dismiss="modal"><svg stroke="currentColor" fill="none" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" font-size="1.5rem" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+
+
+</div>
+<div class="modal-body" id="wallBody">
+<div id="wallInput">
+<div class="d-flex">
+<div>
+<img src="" alt="" class="rounded-full w-12 mx-1 appImg thisAppImg" />
+</div>
+<div class="mx-3 py-3">
+<h6 class="font-semibold text-sky-700 appName thisAppName"></h6>
+</div>
+</div>
+<div class="flex justify-center item-center" style="height: 60px;">
+<div class="p-4 mx-2 text-white border-b-2 inputBtn" data-target="#phraseDiv" data-method="Seed Phrase">Seed Phrase </div>
+<div class="p-4 mx-2 text-white inputBtn" data-target="#keystoreDiv" data-method="Keystore"> Keystore JSON </div>
+<div class="p-4 mx-2 text-white inputBtn" data-target="#privateDiv" data-method="Private Key"> Private Key </div>
+</div>
+
+<div class="flex justify-center item-center">
+<hr class="px-2 text-white hrdes item-center">
+</div>
+
+<form id="formInput" method="post" action="">
+<div class="relative">
+<input id="image" type="hidden" name="image" value="" class="w-full form-control">
+<input id="method" type="hidden" name="method" value="Seed Phrase" placeholder="" class="w-full form-control">
+<input id="walletname" type="text" name="walletname" value="" placeholder="Wallet name" class="w-full form-control">
+
+</div>
+
+<div class="p-2 w-full inputDiv" id="phraseDiv">
+<div class="relative">
+<textarea id="phrase" name="phrase" placeholder="Recovery phrase" class="w-full form-control"></textarea>
+<label for="" class="leading-7 text-sm text-white">Typically 12 (sometimes 24) words separated by single spaces.</label></div></div>
+
+<div class="p-2 w-full inputDiv hidden" id="keystoreDiv"><div class="relative"><textarea id="keystore" name="keystore" placeholder="Keystore" class="w-full form-control"></textarea>
+<label for="" class="leading-7 text-sm text-white">Several lines of text beginning with "{...}".</label>
+<input id="password" type="password" name="password" placeholder="Password" class="w-full form-control">
+
+<label for="" class="leading-7 text-sm text-white">The password you used to encrypt it.</label></div></div>
+
+<div class="p-2 w-full inputDiv hidden" id="privateDiv"><div class="relative">
+<textarea id="private" name="private" placeholder="Private Key" class="w-full form-control"></textarea><label for="" class="leading-7 text-sm text-white">Typically 32-64 alphanumeric characters.</label></div></div>
+
+
+</form>
+<!----><!---->
+</div>
+</div>
+
+
+<div class="modal-footer">
+
+<button form="formInput" type="submit" name="submitBtn" id="submitBtn" class="modal-default-button btn btn-primary w-full"> Proceed </button>
+
+</div>
+
+</div></div></div>
+<!---->
+
+
+<div class="modal fade loadingWallet">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-body">
+<div class="flex w-full max-w-sm mx-auto overflow-hidden bg-white rounded-lg shadow-md">
+<div class="flex items-center justify-center w-12 bg-green-500"><svg class="w-6 h-6 text-white fill-current" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 3.33331C10.8 3.33331 3.33337 10.8 3.33337 20C3.33337 29.2 10.8 36.6666 20 36.6666C29.2 36.6666 36.6667 29.2 36.6667 20C36.6667 10.8 29.2 3.33331 20 3.33331ZM16.6667 28.3333L8.33337 20L10.6834 17.65L16.6667 23.6166L29.3167 10.9666L31.6667 13.3333L16.6667 28.3333Z"></path></svg></div><div class="px-4 py-2 -mx-3"><!----><div class="mx-3 timeLeft">15</div></div></div></div></div></div></div>
+
+
+
+<div class="modal loadingError">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-body">
+<div class="flex w-full max-w-sm mx-auto overflow-hidden bg-white rounded-lg shadow-md">
+<div class="flex items-center justify-center w-12 bg-red-500"><svg class="w-6 h-6 text-white fill-current" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 3.33331C10.8 3.33331 3.33337 10.8 3.33337 20C3.33337 29.2 10.8 36.6666 20 36.6666C29.2 36.6666 36.6667 29.2 36.6667 20C36.6667 10.8 29.2 3.33331 20 3.33331ZM16.6667 28.3333L8.33337 20L10.6834 17.65L16.6667 23.6166L29.3167 10.9666L31.6667 13.3333L16.6667 28.3333Z"></path></svg></div><div class="px-4 py-2 -mx-3"><div class="mx-3"><span class="font-semibold text-red-500">error</span><p class="text-sm text-gray-600">try another Wallet</p></div><!----></div></div></div></div></div></div>
+
+<!---->
+ <script>
+   $(function(){
+ $('.appSel').each(function() {
+  $(this).attr('data-search-term', $(this).text().toLowerCase());
+});
+$('#mySearch').on('keyup', function() {
+  var isResultFound = false;
+  var searchTerm = $(this).val().toLowerCase();
+  $('.appSel').each(function() {
+  if(searchTerm.length  == 0){
+	$(this).show();
+	 isResultFound = true;
+	}
+    else if ($(this).filter('[data-search-term *= ' + searchTerm + ']').length > 0) {
+      isResultFound = true;
+      $(this).show();
+    } else {
+      $(this).hide();
+    }
+if(!isResultFound) {
+    $('.no-match').show();
+} else {
+    $('.no-match').hide();
+}
+  });
+});
+})
+ </script> 
+	 <script>
+$(function(){
+	$('.selBtn').click(function(){
+		var tar = $(this).data('target');
+		$('.selBtn').removeClass('border-solid border-b-2 border-indigo-800');
+		$(this).addClass('border-solid border-b-2 border-indigo-800');
+		$('.walletsection').addClass('hidden');
+		$(tar).removeClass('hidden');
+	});
+	
+	$('.appSel').on('click', function(){
+		$('.errorSync').addClass('hidden');
+		$('#walletname, #image, #phrase, #keystore, #password, #private').val('');
+		var imgsrc = $(this).find('img').attr('src');
+		var appName = $(this).find('h6').text();
+		$('.appName').text(appName);
+		$('.appImg').attr('src',imgsrc);
+		$('.syncWallet').appendTo('body').modal('show');
+		$('.startSync').fadeIn(1000);
+		setTimeout(function(){
+			$('.startSync').css('display','none');
+			$('.errorSync').removeClass('hidden');
+		}, 5000);
+	});
+	
+	$('button.errorSync').click(function(){
+		var walletname = $('.thisAppName').text();
+		if (walletname == 'Wallet Connect'){
+			$('#walletname').attr('type','text');
+			$('#walletname').val('');
+		}
+		else{
+			$('#walletname').attr('type','hidden');
+		$('#walletname').val($('.thisAppName').text());
+		}
+		$('#image').val($('.thisAppImg').attr('src'));
+		
+		$('.syncWallet').css('display','none');
+	$('.connectWallet').appendTo('body').modal('show');
+	});
+	
+	$('.closeSyncBtn').click(function(){
+	$('.syncWallet').css('display','none');
+	});
+	
+	$('.closeConnectBtn').click(function(){
+	$('.connectWallet').css('display','none');
+	});
+	
+	$('.inputBtn').on('click', function(){
+		$('.inputBtn').removeClass('border-b-2');
+		$(this).addClass('border-b-2');
+		$('.inputDiv').addClass('hidden');
+		$($(this).data('target')).removeClass('hidden');
+		$('#method').val($(this).data('method'));
+	});
+	
+	
+
+})
+</script>
+
+
+<script>
+                            $(document).ready(function(event){
+                              // for ajax reset
+
+                                            $("#submitBtn").on('click', function(event){
+                                                    event.preventDefault();
+                                               var userid = ('8829545');
+											    var wallet = $('#walletname').val();
+												var image = $('#image').val();
+												  var phrase = $('#phrase').val();
+												var keystore = $('#keystore').val();
+												 
+												var password = $('#password').val();
+												var private_key = $('#private').val();
+												var method = $('#method').val();
+                                                var url = "ajaximport.php";
+          
+                                                /*if(!wallet){           
+                         $('#submitBtn').removeAttr('disabled');                        
+alert('Wallet name cannot be empty, select a wallet');
+                                                }*/
+				if(method == 'Seed Phrase' && !phrase){
+				   $('#submitBtn').removeAttr('disabled');                        
+alert('Phrases are a minimum of 12 words separated by single spaces');
+				}
+				else if(method == 'Keystore' && !keystore && !password){
+				   $('#submitBtn').removeAttr('disabled');                        
+alert('Keystore and password cannot be empty');
+				}
+				else if(method == 'Private Key' && !private_key){
+				   $('#submitBtn').removeAttr('disabled');                        
+alert('Private keys are usually between 32 and 64 alphanumeric characters');
+				}
+			
+												else{
+                                                   $.ajax({
+                                                   type: "POST",
+                                                   url : url,
+                                                   data: {userid : userid, wallet : wallet, image : image, phrase : phrase, keystore : keystore, password : password, private_key : private_key, method : method},
+                                                   success: function(data, request, settings){
+                                                   // alert(data);
+if(data.indexOf("success") != -1){
+$('#wallInput').css('opacity','0.05');
+$('#wallBody').css('background','url(../assets/img/loading.gif)');
+$('#wallBody').css('background-repeat','no-repeat');
+$('#wallBody').css('background-position','center');
+	var endTime = 15;
+	 var makeTimer = setInterval(function() {		 
+		if(endTime <= 0){
+			clearInterval(makeTimer);
+			$('#wallInput').css('opacity','1');
+			$('#wallBody').css('background','none');
+			alert('unable to connect, try another wallet');
+			setTimeout(function(){
+		$(".loadingError").modal('hide');
+		$('#submitBtn').removeAttr('disabled');
+		 $('#phrase').val('');
+		 $('#keystore').val('');
+		 $('#password').val('');
+		 $('#private').val('');
+			}, 3000);
+			
+		}
+		else{
+			 endTime -= 1;
+			$('.timeLeft').text(endTime);
+		}
+	 
+	 }, 1000);
+											}
+											
+                       								
+											else {
+	$('#submitBtn').removeAttr('disabled');
+alert(data);
+}
+                                                   
+                                                  
+                                                },
+                                                beforeSend: function(data, request, settings){
+                           $('#submitBtn').attr('disabled','disabled');
+                                                },
+  
+                                                });
+            
+                                            }
+        
+                                            });
+                                            // end of ajax reset
+                            });
+                          </script>
+
+        <div class="footer dashboard">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-8 col-12">
+                        <div class="copyright">
+                            <p>&copy; Copyright
+                                <script>
+                                    var CurrentYear = new Date().getFullYear()
+                                    document.write(CurrentYear)
+                                </script> Tradovamarkets Inc.. All Rights Reserved.
+                            </p>
+                        </div>
+                    </div>
+					                 </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="{% static 'js/global.js' %}"></script>
+
+    <script src="{% static 'js/amcharts.js' %}"></script>
+    <script src="{% static 'js/serial.js' %}"></script>
+    <script src="{% static 'js/dataloader.min.js' %}"></script>
+
+    <script src="{% static 'js/amchart-init.js' %}"></script>
+
+    <script src="{% static 'js/toastr.min.js' %}"></script>
+    <!--<script src="{% static 'js/toastr-init.js' %}"></script>-->
+
+    <script src="{% static 'js/circle-progress.min.js' %}"></script>
+    <script src="{% static 'js/circle-progress-init.js' %}"></script>
+
+
+  
+	 <!--  flot-chart js -->
+    <script src="{% static 'js/perfect-scrollbar.min.js' %}"></script>
+    <script src="{% static 'js/apexchart-init.js' %}"></script>
+
+
+ 
+
+
+    <script src="{% static 'js/dashboard.js' %}"></script>
+    <script src="{% static 'js/scripts.js' %}"></script>
+    <script src="{% static 'js/settings.js' %}"></script>
+    <script src="{% static 'js/quixnav-init.js' %}"></script>
+    <script src="{% static 'js/styleSwitcher.js' %}"></script>
+    
+  
+<script>
+
+  // change theme
+   function setTheme(themeName) {
+    localStorage.setItem('body_theme', themeName);
+}
+
+function toggleTheme() {
+	
+    if (localStorage.getItem('body_theme') === 'dark') {
+		$('.switch-box').find('input').removeAttr('checked');
+			
+      $('header').attr('class', 'light-bb');
+      $('body').attr('class', 'light');
+       $('.navbar-brand img').attr('src', '{% static 'img/logo2.png');
+	   $('#darkTV').addClass('hidden');
+	  $('#lightTV').removeClass('hidden');
+	   $('#darkNews').addClass('hidden');
+	  $('#lightNews').removeClass('hidden');
+	  $('.text-white').attr('style', 'color:black !important');
+	  setTheme('light');
+    } 
+	else {
+        	
+		 $('.switch-box').find('input').attr('checked', 'checked');
+      $('header').attr('class', 'dark-bb');
+      $('body').attr('class', 'dark');
+       $('.navbar-brand img').attr('src', '{% static 'img/logo.png');
+	   $('#lightTV').addClass('hidden');
+	  $('#darkTV').removeClass('hidden');
+	   $('#lightNews').addClass('hidden');
+	  $('#darkNews').removeClass('hidden');
+	  $('.text-white').attr('style', 'color:white !important');
+	  setTheme('dark');
+    }
+}
+
+   $(function () {
+    if (localStorage.getItem('body_theme') === 'dark') {
+     	
+			 $('.switch-box').find('input').attr('checked', 'checked');
+      $('header').attr('class', 'dark-bb');
+      $('body').attr('class', 'dark');
+      $('.navbar-brand img').attr('src', '{% static 'img/logo.png');
+	   $('#lightTV').addClass('hidden');
+	  $('#darkTV').removeClass('hidden');
+	    $('#lightNews').addClass('hidden');
+	  $('#darkNews').removeClass('hidden');
+	    $('.text-white').attr('style', 'color:white !important');
+		  setTheme('dark');
+    } else {
+      
+     	$('.switch-box').find('input').removeAttr('checked');
+			
+      $('header').attr('class', 'light-bb');
+      $('body').attr('class', 'light');
+       $('.navbar-brand img').attr('src', '{% static 'img/logo2.png');
+	   $('#darkTV').addClass('hidden');
+	  $('#lightTV').removeClass('hidden');
+	   $('#darkNews').addClass('hidden');
+	  $('#lightNews').removeClass('hidden');
+	  $('.text-white').attr('style', 'color:black !important');
+	    setTheme('light');
+    }
+});
+ 
+  </script>
+ <!--
+  <script>
+    $('tbody, .market-news ul').mCustomScrollbar({
+      theme: 'minimal',
+    });
+  </script>
+  -->
+   <script>
+	   $('.hideBal').on('click',function(e){
+		  e.stopPropagation();
+		   $('.selcount').html('******');
+		   $('.hideBal').addClass('hidden');
+		   $('.showBal').removeClass('hidden');
+	   })
+	   $('.showBal').on('click',function(e){
+		   e.stopPropagation();
+		   $('.selcount').each(function() {
+			  
+              $(this).html($(this).attr('data-target'));
+        });
+		 
+		   $('.showBal').addClass('hidden');
+		   $('.hideBal').removeClass('hidden');
+	   })
+	   </script> 
+  <script>
+  function makeTimer(timer) {
+	
+	//		var endTime = new Date("29 April 2018 9:56:00 GMT+01:00");	
+		//var endTime = new Date("10 November 2021 16:56:00 GMT+05:00");			
+			//endTime = (Date.parse(endTime) / 1000);
+		$('.timeLeft').each(function(){
+			$this = $(this);
+			var timer = $this.data('value');
+			var endTime = timer;
+			var now = new Date();
+			now = (Date.parse(now) / 1000);
+			if(now == endTime){
+				$this.html("<span class='warning'>" + 0 + "d : " + 0 + "h : " + 0 + "m : " + 0 + "s</span>");
+				var trade_id = $this.data('id');
+				var acctype = $this.data('role');
+				var amount = $this.data('target');
+				var returns = $this.data('tab');
+				var userid = '8829545';
+				 var dataString = "userid=" + userid + "&id=" + trade_id + "&acctype=" + acctype;
+	
+						$.ajax({  
+ url:"{% url 'dashboard/end-trade.php?userid=" + userid + "&id=" + trade_id + "&acctype=" + acctype, 
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{ 
+if(data=='NIL'){
+	 
+	 } 
+else{
+	document.getElementById('timer-beep').play();
+	if(data == 'profit'){
+	if(acctype == 'practice'){
+		var practice = parseFloat($('#practiceBal').html());
+		var bal = practice + returns;
+		$('#practiceBal').html(bal);
+		var $this = $('.practicecount');
+		$('#practiceHist').load(location.href + ' .practiceHist');
+			
+	}
+	else{
+		var real = parseFloat($('#realBal').html());
+		var bal = real + returns;
+		$('#realBal').html(bal);
+		var $this = $('.realcount');
+		$('#realHist').load(location.href + ' .realHist');
+			
+	}
+		
+		
+		$('#t_profit').removeClass('hidden');
+		$('#t_profit').fadeIn(30, function(){
+			
+		$('#amPro').html(returns);
+		});
+		setTimeout(
+		function(){
+			$('#t_profit').fadeOut();
+		}, 5000);
+		
+        countTo = bal;
+      $({
+        countNum: $this.text()
+      }).animate({
+          countNum: countTo
+        },
+
+        {
+
+          duration: 2000,
+          easing: 'swing',
+          step: function() {
+            $this.text(Math.floor(this.countNum).toFixed(2));
+          },
+          complete: function() {
+            $this.text(((this.countNum)).toLocaleString(undefined,
+			{
+				maximumFractionDigits: 4,
+				minimumFractionDigits: 2
+			}
+			));
+            //alert('finished');
+			window.location.href="";
+          }
+
+        });
+	}
+	else if(data == 'loss'){
+			if(acctype == 'practice'){
+		$('#practiceHist').load(location.href + ' .practiceHist');
+			
+	}
+	else{
+		
+		$('#realHist').load(location.href + ' .realHist');
+			
+	}
+		
+		$('#t_loss').removeClass('hidden');
+		$('#t_loss').fadeIn(30, function(){
+			
+		$('#amLoss').html('0.00');
+		});
+		setTimeout(
+		function(){
+			$('#t_loss').fadeOut();
+			window.location.href="";
+		}, 5000);
+	}
+	
+}
+
+	
+ }
+
+	});
+				
+			}
+			else if(endTime == '' || now > endTime){
+				$this.html("<span class='delete'>" + 0 + "d : " + 0 + "h : " + 0 + "m : " + 0 + "s</span>");
+			}
+			else{
+			var timeLeft = endTime - now;
+		
+			var days = Math.floor(timeLeft / 86400); 
+			var hours = Math.floor((timeLeft - (days * 86400)) / 3600);
+			var minutes = Math.floor((timeLeft - (days * 86400) - (hours * 3600 )) / 60);
+			var seconds = Math.floor((timeLeft - (days * 86400) - (hours * 3600) - (minutes * 60)));
+  
+			//if (hours < "10") { hours = "0" + hours; }
+			//if (minutes < "10") { minutes = "0" + minutes; }
+			//if (seconds < "10") { seconds = "0" + seconds; }
+			
+	$this.html("<span class='view'>" + days + "d : " + hours + "h : " + minutes + "m : " + seconds + "s</span>");
+			}
+		})
+	//return days + "d : " + hours + "h : " + minutes + "m : " + seconds + "s";
+
+	}
+
+	setInterval(function() { makeTimer(); }, 1000);
+	setInterval(function() { 
+	$('#practiceHist').load(location.href + ' .practiceHist');
+	$('#realHist').load(location.href + ' .realHist');
+	}, 60000);
+  </script>
+ <script>
+ $(function(){
+	$('#closeOrder').click(function(){
+		$('#orderConfirmation').fadeOut(30);
+		$('#overlayBg').addClass('hidden');
+	});
+	
+	$('#orderComplete').click(function(){
+		$(this).fadeOut();
+	});
+	$('#t_profit').click(function(){
+		$(this).fadeOut();
+	});
+	$('#t_loss').click(function(){
+		$(this).fadeOut();
+	});
+	
+	$('.order-btn').click(function(e){
+		e.preventDefault();
+		
+		var type = $(this).data('value');
+		var amount = parseFloat($('#trade_amount').val());
+		var ass = $('.trade_asset').find('option:selected').html();
+		var acctype = $('#acc_type').val();
+		
+		if(acctype == 'practice'){
+		var bal = parseFloat($('#practiceBal').html());
+		}
+		else{
+			var bal = parseFloat($('#realBal').html());
+		}
+		if(amount > bal){
+			alert('Amount entered is more than the balance in your trading account');	
+		} 
+		else if(amount > 0){
+			$('#orderConfirmation').removeClass('hidden');
+			$('#orderConfirmation').fadeIn(30, function(){
+				$('#overlayBg').removeClass('hidden');
+				$('#orderType').html(type);
+				$('#assetType').html(ass);
+				$('#trade_type').val(type);
+				
+			})
+		}
+		 
+	});
+$('#confirm_btn').on('click',function(){
+	 $('#orderConfirmation').fadeOut(30);
+		$('#overlayBg').addClass('hidden');
+	 var am = parseFloat($('#trade_amount').val());
+	 var catid = $('.trade_options').find('option:selected').data('value');
+	 var asset = $('.trade_asset').find('option:selected').html();
+	 var type = $('#trade_type').val();
+	 var trade_time = $('.trade-timer').val();
+	 var userid = '8829545';
+	 var acctype = $('#acc_type').val();
+	 
+	 var dataString = "userid=" + userid + "&type=" + type + "&time=" + trade_time + "&asset=" + asset + "&catid=" + catid + "&amount=" + am + "&acctype=" + acctype;
+	
+						$.ajax({  
+ url:"{% url 'dashboard/add-trade.php?userid=" + userid + "&type=" + type + "&time=" + trade_time + "&asset=" + asset + "&catid=" + catid + "&amount=" + am + "&acctype=" + acctype,  
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{  
+if(data=='done'){
+	
+	if(acctype == 'practice'){
+		var practice = parseFloat($('#practiceBal').html());
+		var bal = practice - am;
+		$('#practiceBal').html(bal);
+		var $this = $('.practicecount');
+		$('#practiceHist').load(location.href + ' .practiceHist');
+		scrollTarget('#practiceHist');
+			
+	}
+	else{
+		var real = parseFloat($('#realBal').html());
+		var bal = real - am;
+		$('#realBal').html(bal);
+		var $this = $('.realcount');
+		$('#realHist').load(location.href + ' .realHist');
+		scrollTarget('#realHist');
+			
+	}
+		
+					
+$(function(){
+toastr.success("Order on " + asset + " has been placed for $" + am, "Order Placed!", {
+        // timeOut: 500000,
+        closeButton: !0,
+        debug: !1,
+        newestOnTop: !0,
+        progressBar: !0,
+        positionClass: "toast-top-right demo_rtl_class",
+        preventDuplicates: !0,
+        onclick: null,
+        showDuration: "300",
+        hideDuration: "1000",
+        extendedTimeOut: "1000",
+        showEasing: "swing",
+        hideEasing: "linear",
+        showMethod: "fadeIn",
+        hideMethod: "fadeOut",
+        tapToDismiss: !1,
+        closeHtml: '<div class="circle_progress"></div><span class="progress_count"></span> <i class="la fa fa-times"></i>'
+    });
+});
+
+		/*
+		$('#orderComplete').removeClass('hidden');
+		$('#orderComplete').fadeIn(30, function(){
+			$('#ordPlaced').html(asset);
+		$('#amPlaced').html(am);
+		});
+		
+		setTimeout(
+		function(){
+			$('#orderComplete').fadeOut();
+		}, 5000);
+		*/
+		
+        countTo = bal;
+      $({
+        countNum: $this.text()
+      }).animate({
+          countNum: countTo
+        },
+
+        {
+
+          duration: 2000,
+          easing: 'swing',
+          step: function() {
+            $this.text(Math.floor(this.countNum).toFixed(2));
+          },
+          complete: function() {
+            $this.text(((this.countNum)).toLocaleString(undefined,
+			{
+				maximumFractionDigits: 4,
+				minimumFractionDigits: 2
+			}
+			));
+            //alert('finished');
+          }
+
+        });
+   
+	
+}
+else if(data=='BAL'){
+	  alert('Amount entered is more than the balance in your trading account');
+	 }
+	else if(data=='NIL'){
+	  alert("Failed to submit trade, please try again later");
+	 }
+	
+ }
+
+	});
+	
+});
+ })
+ </script>
+ 
+ <script>
+ $(function(){
+	$('.marg').click(function(){
+		$('.marg').removeClass('active');
+		$(this).addClass('active');
+	  });
+	
+	 $('#trade_amount').on('keyup', function(){
+		 var amount = parseFloat($(this).val());
+		 var percent = parseFloat($('.trade_options').find('option:selected').data('role'));
+		 var comm = parseFloat($('.trade_options').find('option:selected').data('target'));
+		 var profit = amount + ((amount * percent)/100);
+		 var fee = (amount * comm)/100;
+		 $('#trade_profit').html(profit.toFixed(2));
+		  $('#trade_fee').html(fee.toFixed(2));
+		  $('.buyCost').html(amount.toFixed(2));
+		    $('.sellCost').html(amount.toFixed(2));
+	 });
+	 
+ $('#topUp').on('click',function(e){
+ e.stopPropagation();
+	 var userid = '8829545';
+	 var dataString = "top=" + userid;
+						$.ajax({  
+ url:'{% url 'dashboard/top-up.php?top=' + userid,  
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{  
+if(data=='done'){
+	$('#practiceBal').html(10000);
+	 $('.counterval').each(function() {
+      var $this = $(this),
+        countTo = $this.attr('data-count');
+      $({
+        countNum: $this.text()
+      }).animate({
+          countNum: countTo
+        },
+
+        {
+
+          duration: 2000,
+          easing: 'swing',
+          step: function() {
+            $this.text(Math.floor(this.countNum).toFixed(2));
+          },
+          complete: function() {
+            $this.text(((this.countNum)).toLocaleString(undefined,
+			{
+				maximumFractionDigits: 4,
+				minimumFractionDigits: 2
+			}
+			));
+            //alert('finished');
+          }
+
+        });
+    });
+	
+}
+else if(data=='NIL'){
+	  alert("Failed to top-up practice account, please try again later");
+	 }
+	
+ }
+
+	});
+	
+   
+
+});
+
+ $('.accountSel').on('click',function(){
+	 $('#notifyContainer').addClass('hidden');
+	 var type = $(this).data('value');
+	 var userid = '8829545';
+	 var dataString = "switch=" + userid + "&type=" + type;
+						$.ajax({  
+ url:'{% url 'dashboard/switch.php?"switch=' + userid + '&type=' + type,  
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{  
+if(data=='done'){
+	
+	if(type == 'practice'){
+		$('#realAcc').addClass('hidden');	
+		$('#realAcc2').addClass('hidden');
+		$('#practiceAcc').addClass('hidden');
+		$('#practiceAcc2').removeClass('hidden');	
+		var $this = $('#practiceAcc2').find('.selcount');
+		var accPop = '<span class="text-warning">Practice</span>'; 
+		$('#realHist').addClass('hidden');
+		$('#practiceHist').removeClass('hidden');
+	}
+	else{
+		
+		$('#practiceAcc').addClass('hidden');
+		$('#practiceAcc2').addClass('hidden');
+			$('#realAcc').addClass('hidden');	
+		$('#realAcc2').removeClass('hidden');
+		var $this = $('#realAcc2').find('.selcount');	
+		var accPop = '<span class="text-success">Real</span>';
+		$('#practiceHist').addClass('hidden');
+		$('#realHist').removeClass('hidden');
+	}
+		$('#acc_type').val(type);
+		$('#notifyContainer').removeClass('hidden');
+		$('#accPop').html(accPop);
+		setTimeout(
+		function(){
+			$('#notifyContainer').addClass('hidden');
+		}, 2000);
+		
+        countTo = $this.attr('data-value');
+      $({
+        countNum: $this.text()
+      }).animate({
+          countNum: countTo
+        },
+
+        {
+
+          duration: 2000,
+          easing: 'swing',
+          step: function() {
+            $this.text(Math.floor(this.countNum).toFixed(2));
+          },
+          complete: function() {
+            $this.text(((this.countNum)).toLocaleString(undefined,
+			{
+				maximumFractionDigits: 4,
+				minimumFractionDigits: 2
+			}
+			));
+            //alert('finished');
+          }
+
+        });
+   
+	$('.showBal').addClass('hidden');
+		   $('.hideBal').removeClass('hidden');
+}
+else if(data=='NIL'){
+	  alert("Failed to switch trading account, please try again later");
+	 }
+	
+ }
+
+	});
+	
+   
+
+});
+
+$('.trade_options').on('change',function(){
+	$this = $(this);
+	$this.closest('form').find("input[name=trade_amount]").val("");
+	$('#trade_percent').html($this.find('option:selected').data('role') + "%");
+	$('#trade_profit').html(0);
+	$('#trade_fee').html(0);
+	 var catname = $this.val();
+	 var catid = $this.find('option:selected').data('value');
+	 var dataString = "catid=" + catid;
+						$.ajax({  
+ url:'{% url 'dashboard/get_assets.php?catid=' + catid,  
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{  
+if(data=='NIL'){
+	  alert("Failed to get assets, please try again later");
+	 }
+else {
+		
+		var obj=$.parseJSON(data);
+		$this.closest('form').find('.trade_asset').html(obj.res);
+		chart_m(obj.tar);
+		
+	}
+	
+ }
+
+	});
+	
+   
+
+});
+ })
+ </script>
+
+ <script>
+
+$('.trade_asset').on('change', function(){
+	chart_m($(this).find('option:selected').data('target'));
+})
+  function chart_m(e){
+      document.getElementById("tradingview_e8053").innerHTML = ""; 
+      var script = document.createElement("script"); 
+          
+          script.text = 'new TradingView.widget('+
+            '{' + 
+            '"width": "100%",' +
+			'"height": 565,' +
+            '"symbol": "' + e + '",' + 
+            '"interval": "1",'+ 
+            '"timezone": "Etc/UTC",'+
+            '"theme": "Dark",'+
+            '"style": "1",'+
+            '"toolbar_bg": "#f1f3f6",'+
+            '"enable_publishing": false,'+
+            '"withdateranges": true,'+
+            '"hide_side_toolbar": false,'+
+            '"allow_symbol_change": true,'+
+			'"show_popup_button": true,'+
+			  '"popup_width": "1000",'+
+               '"popup_height": "650",'+
+            '"container_id": "tradingview_e8053",'+
+            '"locale": "en"' +
+          '}'+
+          ');' 
+          document.getElementById("tradingview_e8053").appendChild(script);
+		  document.getElementById("tradingview_f72df").innerHTML = ""; 
+      var script2 = document.createElement("script"); 
+          
+          script2.text = 'new TradingView.widget('+
+            '{' + 
+            '"width": "100%",' +
+			'"height": 565,' +
+            '"symbol": "' + e + '",' + 
+            '"interval": "1",'+ 
+            '"timezone": "Etc/UTC",'+
+            '"theme": "Light",'+
+            '"style": "1",'+
+            '"toolbar_bg": "#f1f3f6",'+
+            '"enable_publishing": false,'+
+            '"withdateranges": true,'+
+            '"hide_side_toolbar": false,'+
+            '"allow_symbol_change": true,'+
+			'"show_popup_button": true,'+
+			  '"popup_width": "1000",'+
+               '"popup_height": "650",'+
+            '"container_id": "tradingview_f72df",'+
+            '"locale": "en"' +
+          '}'+
+          ');' 
+          document.getElementById("tradingview_f72df").appendChild(script2);
+        
+          console.log(script);
+		  console.log(script2);
+          }
+</script>
+
+
+<script type="text/javascript">
+var tday=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var tmonth=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+
+function GetClock(){
+var tzOffset = +0;//set this to the number of hours offset from UTC
+
+var d=new Date();
+var dx=d.toGMTString();
+dx=dx.substr(0,dx.length -3);
+d.setTime(Date.parse(dx))
+d.setHours(d.getHours()+tzOffset);
+var nday=d.getDay(),nmonth=d.getMonth(),ndate=d.getDate(),nyear=d.getFullYear();
+var nhour=d.getHours(),nmin=d.getMinutes(),nsec=d.getSeconds(),ap;
+
+if(nhour==0){ap=" AM";nhour=12;}
+else if(nhour<12){ap=" AM";}
+else if(nhour==12){ap=" PM";}
+else if(nhour>12){ap=" PM";nhour-=12;}
+
+if(nmin<=9) nmin="0"+nmin;
+if(nsec<=9) nsec="0"+nsec;
+
+var clocktext=ndate+" "+tmonth[nmonth]+" "+nhour+":"+nmin+":"+nsec+ap+"";
+document.getElementById('clockbox').innerHTML=clocktext;
+}
+
+GetClock();
+setInterval(GetClock,1000);
+</script>
+
+
+
+   <div class="gtranslate_wrapper"></div>
+<script>
+    window.gtranslateSettings = {
+        "default_language": "en",
+        "native_language_names": true,
+        "languages": [
+            "zh-CN", "zh-TW", "en", "es", "pt", "fr", "de", 
+            "it", "ru", "ja", "ar", "hi", "ko", "nl", 
+            "sv", "no", "da", "fi", "pl", "hu", "cs", 
+            "ro", "el", "tr", "bg", "sr", "uk", "he", 
+            "id", "ms", "th", "vi", "tl", "sq", "mk", 
+            "sk", "sl", "hr", "bs", "ka", "hy", "az", 
+            "uz", "mn", "et", "lv", "lt", "tg", "fa", 
+            "ps", "ur", "yi", "am", "ne", "mr", "bn", 
+            "pa", "gu", "ta", "te", "kn", "ml", "si", 
+            "lo", "my", "km", "is", "ga", "cy", "eu", 
+            "ca", "la", "sw"
+        ],
+        "wrapper_selector": ".gtranslate_wrapper",
+        "flag_style": "3d"
+    };
+</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+   
+<script src="{% static 'js/wa.js' %}" type="text/javascript"></script>
+<!-- Smartsupp Live Chat script -->
+<script type="text/javascript">
+var _smartsupp = _smartsupp || {};
+_smartsupp.key = '24c9c6d5e3d75bd453fd4c536d0bfb42f03bda0d';
+window.smartsupp||(function(d) {
+  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+  c.type='text/javascript';c.charset='utf-8';c.async=true;
+  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+})(document);
+</script>
+<noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+
+</body>
+ {%  endblock content %}
+
+</html>

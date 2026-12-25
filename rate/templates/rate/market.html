@@ -1,0 +1,929 @@
+  
+<!DOCTYPE html>
+{% load static %}
+{%  block content %}
+<html lang="en">
+
+
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- Meta -->
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bitcoin is the currency of the future & tradovamarkets  is the largest cloud mining company on the market. Mine bitcoin through the cloud, get started today!" />
+<link rel="canonical" href="../{% url 'index' %}" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Home - tradovamarkets" />
+<meta property="og:description" content="Bitcoin is the currency of the future & tradovamarkets  is the largest cloud mining company on the market. Mine bitcoin through the cloud, get started today!" />
+<meta property="og:url" content="../{% url 'index' %}" />
+<meta property="og:site_name" content="tradovamarkets" />
+<meta property="og:image" content="{% static 'img/og.png' %}" />
+<meta name="twitter:image" content="{% static 'img/og.png' %}" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@Zenthor" />
+<meta name="twitter:description" content="Bitcoin is the currency of the future & tradovamarkets is the largest cloud mining company on the market. Mine bitcoin through the cloud, get started today!" />
+<meta name="twitter:title" content="Home - tradovamarkets" />
+
+
+<!-- SITE TITLE -->
+<title>tradovamarkets Platform and Signals</title>
+<!-- Favicon Icon -->
+<link rel="shortcut icon" type="image/png" href="{% static 'img/favicon.png' %}">
+    <!-- favicon -->
+    
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+   
+ 
+
+
+<!-- Font Awesome CSS -->
+<link rel="stylesheet" href="{% static 'css/font-awesome.css' %}" >
+<link rel="stylesheet" href="{% static 'css/ionicons.css' %}" >
+
+    <link rel="stylesheet" href="{% static 'css/nice-select.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+<!-- Latest Bootstrap min CSS -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+
+<!-- Magnific Popup CSS -->
+<link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+<link rel="stylesheet" href="{% static 'css/spop.css' %}">
+
+   <link href="{% static 'css/wa.css' %}" rel="stylesheet" type="text/css">
+<!-- Latest jQuery --> 
+<script src="{% static 'js/jquery-3.js' %}"></script> 
+    <script src="{% static 'js/jquery.validate.min.js' %}"></script> 
+   
+  <style>
+ #gt_float_wrapper{
+bottom:80px !important;
+left: 0px !important;
+z-index:1000 !important;
+}
+.gt-lang-code{
+display:none;
+}
+.swal2-popup{
+font-size:16px;
+}
+.header .navigation .navbar ul > li{
+width:auto;
+}
+.btn-primary{
+background-image: linear-gradient(to right, #ff6600 0%,#ff8c40 51%,#ff6600);
+border:none;
+}
+.thumb {
+  height: 32px;
+  width: 32px;
+  border-radius: 50px;
+  border: 1px solid;
+  display: inline-block;
+  margin-right: 7px;
+  background: none;
+  color: #fff;
+  text-align: center;
+  padding: 3px 0;
+}
+.dark .thumb {
+  height: 32px;
+  width: 32px;
+  border-radius: 50px;
+  border: 1px solid;
+  display: inline-block;
+  margin-right: 7px;
+  background: none;
+  color: inherit;
+  text-align: center;
+  padding: 3px 0;
+}
+.thumb i {
+  font-size: 18px;
+  line-height: 1.3;
+}
+.dark .thumb i {
+  font-size: 18px;
+  line-height: 1.3;
+}
+@media only screen and (max-width: 991px) {
+  .signin-btn {
+    position: absolute;
+    right: 73px;
+    top: 15px;
+  }
+}
+.py-14{
+margin-top: 28px;
+}
+.py-md-16{
+margin-top:32px;
+}
+.header .navigation .navbar .collapse {
+  justify-content: flex-start;
+}
+.header .navigation .navbar ul > li > a, .signin-btn a {
+color: #fff;
+}
+.navbar-light .navbar-nav .nav-link:focus, .navbar-light .navbar-nav .nav-link:hover {
+  color: rgba(255,255,255,.7);
+}
+.navbar-toggler {
+  background: #fff;
+}
+.navbar-light .navbar-toggler {
+  color: rgba(255,255,255,.55) !important;
+}
+.avatar-lg{
+width: 100px;
+height: 100px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+}
+.avatar-sm{
+width: 30px;
+height: 30px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+vertical-align:middle;
+}
+.avatar-md{
+width: 60px;
+height: 60px;
+border-radius: 100%;
+-moz-border-radius: 100%;
+-webkit-border-radius: 100%;
+-o-border-radius: 100%;	
+}
+
+ .green{
+		  background: #26de81;
+		color: #fff;
+		padding: 7px 15px;
+		font-size:small; 
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px; 
+	
+	  }
+	  .red{
+		background: #ff231f;
+		color: #fff;
+		padding: 7px 15px;
+		font-size:small;
+		-moz-border-radius: 5px;
+		-ms-border-radius: 5px;
+		-webkit-border-radius: 5px;
+		border-radius: 5px;
+		
+	  }
+	  .mr-5{
+	  margin-right:5px;
+	  }
+	  .x-small{
+	  	font-size: 12px;
+		font-weight:normal;
+	  }
+</style>
+
+
+    
+<!--chat code goes here-->
+<!-- Smartsupp Live Chat script -->
+<script type="text/javascript">
+var _smartsupp = _smartsupp || {};
+_smartsupp.key = '24c9c6d5e3d75bd453fd4c536d0bfb42f03bda0d';
+window.smartsupp||(function(d) {
+  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+  c.type='text/javascript';c.charset='utf-8';c.async=true;
+  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+})(document);
+</script>
+<noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+
+
+  
+</head>
+<body id="landing">
+
+    <div id="preloader">
+        <div class="sk-three-bounce">
+            <div class="sk-child sk-bounce1"></div>
+            <div class="sk-child sk-bounce2"></div>
+            <div class="sk-child sk-bounce3"></div>
+        </div>
+    </div>
+
+    <div id="main-wrapper">
+
+        <div class="header bg-dark">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="navigation">
+                            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                                <a class="navbar-brand" href="../{% url 'index' %}"><img src="{% static 'img/logo-white.png' %}" alt="" style="height: 30px; max-width:none"></a>
+                                <button class="navbar-toggler" type="button" data-toggle="collapse"
+                                    data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown"
+                                    aria-expanded="false" aria-label="Toggle navigation">
+                                    <span class="navbar-toggler-icon"></span>
+                                </button>
+                                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                                    <ul class="navbar-nav">
+                                                                                
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="../{% url 'index' %}">Home</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="{% url 'index' %}">Markets</a>
+                                        </li>
+										 <li class="nav-item">
+                                            <a class="nav-link" href="../dashboard/{% url 'index' %}">Trade</a>
+                                        </li>
+										 <li class="nav-item">
+                                            <a class="nav-link" href="../dashboard/account/{% url 'index' %}">Wallet</a>
+                                        </li>
+										
+                                     
+                                       
+                                        
+
+                                    </ul>
+                                </div>
+                                                                <div class="signin-btn">
+                                     <span class="thumb"><i class="fa fa-user"></i></span> <a class="" href="../login/{% url 'index' %}">Log in / Register</a>
+                                </div>
+								                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+ <style>
+.form {
+	position: relative;
+}
+
+.input-rounded {
+  border-radius: 50px;
+}
+input {
+  border: 1px solid;
+  padding: 10px 20px;
+    padding-right: 20px;
+  width: 100%;
+}
+.input-group-text{
+  border-radius: 50px;
+  background:none;
+  height:100%;
+ border-right: none;
+}
+label{
+ height:100%;
+ }
+.form-control{
+background:none;
+  border-left: none;
+}
+.form-control.active, .form-control:active, .form-control:focus, .form-control:hover {
+background: none;
+border-color: #eff0f6;
+}
+.no-match, .no-data, .new-match, .new-data, .mkt-match, .mkt-data, .gain-match, .gain-data, .lose-match, .lose-data{
+display:none;
+}
+._td:first-child {
+  text-align: left;
+  width: 33.33%;
+}
+._td:nth-child(2), ._td:nth-child(3) {
+  text-align: right;
+  width: 33.33%;
+}
+input::placeholder{
+text-transform:capitalize;
+}
+.allSel, .gainSel, .loseSel, .newSel, .mktSel{
+display: flex;
+}
+.nav-tabs .nav-link{
+color: #000;
+}
+</style>
+    <!-- section -->
+    <section class="wrapper mt-18 mt-lg-5">
+      <div class="container pt-10" style="min-height:100vh; margin-top:80px">
+        <div class="row gy-6">
+		<div class="col-12 text-center">
+
+                    <ul class="nav nav-tabs tab_nav_s2 " id="pills-tab" role="tablist">
+                      <li class="nav-item animation" data-animation="fadeInUp" data-animation-delay="0.5s" style="width:20%">
+                        <a class="nav-link active" data-toggle="tab" href="#tab1">Hot <i class="fa fa-fire text-warning"></i></a>
+                      </li>
+                      <li class="nav-item animation" data-animation="fadeInUp" data-animation-delay="0.6s" style="width:20%">
+                        <a class="nav-link" data-toggle="tab" href="#tab2">Gainers <i class="fa fa-long-arrow-up text-success"></i></a>
+                      </li>
+                      <li class="nav-item animation" data-animation="fadeInUp" data-animation-delay="0.7s" style="width:20%">
+                        <a class="nav-link" data-toggle="tab" href="#tab3">Losers <i class="fa fa-long-arrow-down text-danger"></i></a>
+                      </li>
+					   <li class="nav-item animation" data-animation="fadeInUp" data-animation-delay="0.7s" style="width:20%">
+                        <a class="nav-link" data-toggle="tab" href="#tab4">New</a>
+                      </li>
+					   <li class="nav-item animation" data-animation="fadeInUp" data-animation-delay="0.7s" style="width:20%">
+                        <a class="nav-link" data-toggle="tab" href="#tab5">Market Cap</a>
+                      </li>
+                    
+                    </ul>
+					 <div class="tab-content" style="margin-top:30px">
+					<div class="tab-pane fade show active form" id="tab1" role="tabpanel">
+					<form>
+				
+					<div class="input-group">
+					<div class="input-group-append">
+<label for="cryptoSearch">
+					 <span class="input-group-text"> <i class="fa fa-search"></i>
+					 </span>
+					 </label>
+					 </div>
+                      	<input class="form-control input-rounded" type="text" name="" id="cryptoSearch" placeholder="Search" style="text-transform:uppercase" />
+						  </div>
+						
+							</form>
+							<div class="list-box mt-4">
+							<div class="d-flex" style="width:100%">
+							<div style="width:33%; text-align:left">Pair / Cap</div>
+							<div style="width:33%; text-align:right">Price</div>
+							<div style="width:33%; text-align:right">24h Change%</div>
+							</div>
+							<div class="list-items" style="margin-bottom:40px">
+							
+							</div>
+						<div class="no-match mt-4" align="center">
+						No data...
+						</div>
+						<div class="no-data mt-4" align="center">
+						
+						</div>
+							
+							</div>
+					
+						</div>
+						<div class="tab-pane fade" id="tab2" role="tabpanel">
+
+					<form>
+				
+					<div class="input-group">
+					<div class="input-group-append">
+<label for="gainSearch">
+					 <span class="input-group-text"> <i class="fa fa-search"></i>
+					 </span>
+					 </label>
+					 </div>
+                      	<input class="form-control input-rounded" type="text" name="" id="gainSearch" placeholder="Search" style="text-transform:uppercase" />
+						  </div>
+						
+							</form>
+							<div class="list-box mt-4">
+							<div class="d-flex" style="width:100%">
+							<div style="width:33%; text-align:left">Pair / Cap</div>
+							<div style="width:33%; text-align:right">Price</div>
+							<div style="width:33%; text-align:right">24h Change%</div>
+							</div>
+							<div class="list-items" style="margin-bottom:40px">
+							
+							</div>
+						<div class="gain-match mt-4" align="center">
+						No data...
+						</div>
+						<div class="gain-data mt-4" align="center">
+						
+						</div>
+							
+							</div>
+					
+						
+					</div>
+					<div class="tab-pane fade" id="tab3" role="tabpanel">
+  	<form>
+				
+					<div class="input-group">
+					<div class="input-group-append">
+<label for="loseSearch">
+					 <span class="input-group-text"> <i class="fa fa-search"></i>
+					 </span>
+					 </label>
+					 </div>
+                      	<input class="form-control input-rounded" type="text" name="" id="loseSearch" placeholder="Search" style="text-transform:uppercase" />
+						  </div>
+						
+							</form>
+							<div class="list-box mt-4">
+							<div class="d-flex" style="width:100%">
+							<div style="width:33%; text-align:left">Pair / Cap</div>
+							<div style="width:33%; text-align:right">Price</div>
+							<div style="width:33%; text-align:right">24h Change%</div>
+							</div>
+							<div class="list-items" style="margin-bottom:40px">
+							
+							</div>
+						<div class="lose-match mt-4" align="center">
+						No data...
+						</div>
+						<div class="lose-data mt-4" align="center">
+						
+						</div>
+							
+							</div>
+					
+						
+					</div>
+					
+					<div class="tab-pane fade form" id="tab4" role="tabpanel">
+					<form>
+				
+					<div class="input-group">
+					<div class="input-group-append">
+<label for="newSearch">
+					 <span class="input-group-text"> <i class="fa fa-search"></i>
+					 </span>
+					 </label>
+					 </div>
+                      	<input class="form-control input-rounded" type="text" name="" id="newSearch" placeholder="Search" style="text-transform:uppercase" />
+						  </div>
+						
+							</form>
+							<div class="list-box mt-4">
+							<div class="d-flex" style="width:100%">
+							<div style="width:33%; text-align:left">Pair / Cap</div>
+							<div style="width:33%; text-align:right">Price</div>
+							<div style="width:33%; text-align:right">24h Change%</div>
+							</div>
+							<div class="list-items" style="margin-bottom:40px">
+							
+							</div>
+						<div class="new-match mt-4" align="center">
+						No data...
+						</div>
+						<div class="new-data mt-4" align="center">
+						
+						</div>
+							
+							</div>
+					
+						</div>
+						
+						<div class="tab-pane fade form" id="tab5" role="tabpanel">
+					<form>
+				
+					<div class="input-group">
+					<div class="input-group-append">
+<label for="mktSearch">
+					 <span class="input-group-text"> <i class="fa fa-search"></i>
+					 </span>
+					 </label>
+					 </div>
+                      	<input class="form-control input-rounded" type="text" name="" id="mktSearch" placeholder="Search" style="text-transform:uppercase" />
+						  </div>
+						
+							</form>
+							<div class="list-box mt-4">
+							<div class="d-flex" style="width:100%">
+							<div style="width:33%; text-align:left">Pair</div>
+							<div style="width:33%; text-align:right">Price</div>
+							<div style="width:33%; text-align:right">Mkt Cap</div>
+							</div>
+							<div class="list-items" style="margin-bottom:40px">
+							
+							</div>
+						<div class="mkt-match mt-4" align="center">
+						No data...
+						</div>
+						<div class="mkt-data mt-4" align="center">
+						
+						</div>
+							
+							</div>
+					
+						</div>
+
+ </div>
+            </div>
+          </div>
+          </div>
+      </section>
+   
+   
+   <script>
+    function checkAll() {
+	
+						$.ajax({  
+ url:'https://zenthorblocks.com/ajaxcrypto.php',  
+ type:'POST',
+ data:{},
+
+ success:function(data)  
+{  
+	if(data=='NIL'){
+	$('.no-data').show();
+	 $('.no-data').html('No data...');
+	 }
+else {
+		$('.no-data').hide();
+		var obj = $.parseJSON(data);
+		$('.allSel').each(function(){
+		var res = $(this).data('target');
+		var price = res + 'price';
+		var change = res + 'change';
+		var mkt = res + 'mkt';
+		$(this).children('div').eq(0).find('.x-small').html(obj[mkt]);
+		$(this).children('div').eq(1).html(obj[price]);
+		$(this).children('div').eq(2).html(obj[change]);
+		});
+	
+	}
+	
+ }
+  
+	});
+	}
+	 function checkNew() {
+	
+						$.ajax({  
+ url:'https://zenthorblocks.com/ajaxnew.php',  
+ type:'POST',
+ data:{},
+
+ success:function(data)  
+{  
+	if(data=='NIL'){
+	$('.new-data').show();
+	 $('.new-data').html('No data...');
+	 }
+else {
+		$('.new-data').hide();
+		var obj = $.parseJSON(data);
+		$('.newSel').each(function(){
+		var res = $(this).data('target');
+		var price = res + 'price';
+		var change = res + 'change';
+		var mkt = res + 'mkt';
+		$(this).children('div').eq(0).find('.x-small').html(obj[mkt]);
+		$(this).children('div').eq(1).html(obj[price]);
+		$(this).children('div').eq(2).html(obj[change]);
+		});
+	
+	}
+	
+ }
+  
+	});
+	}
+	
+	 function checkMkt() {
+	
+						$.ajax({  
+ url:'https://zenthorblocks.com/ajaxmkt.php',  
+ type:'POST',
+ data:{},
+
+ success:function(data)  
+{  
+	if(data=='NIL'){
+	$('.mkt-data').show();
+	 $('.mkt-data').html('No data...');
+	 }
+else {
+		$('.mkt-data').hide();
+		var obj = $.parseJSON(data);
+		$('.mktSel').each(function(){
+		var res = $(this).data('target');
+		var price = res + 'price';
+		var mkt = res + 'mkt';
+		$(this).children('div').eq(1).html(obj[price]);
+		$(this).children('div').eq(2).html(obj[mkt]);
+		});
+	
+	}
+	
+ }
+  
+	});
+	}
+	
+	 function checkGain() {
+	
+						$.ajax({  
+ url:'https://zenthorblocks.com/ajaxgain.php',  
+ type:'POST',
+ data:{},
+
+ success:function(data)  
+{  
+	if(data=='NIL'){
+	$('.gain-data').show();
+	 $('.gain-data').html('No data...');
+	 }
+else {
+		$('.gain-data').hide();
+		var obj = $.parseJSON(data);
+		$('.gainSel').each(function(){
+		var res = $(this).data('target');
+		var price = res + 'price';
+		var change = res + 'change';
+		var mkt = res + 'mkt';
+		$(this).children('div').eq(0).find('.x-small').html(obj[mkt]);
+		$(this).children('div').eq(1).html(obj[price]);
+		$(this).children('div').eq(2).html(obj[change]);
+		});
+	
+	}
+	
+ }
+  
+	});
+	}
+	 function checkLose() {
+	
+						$.ajax({  
+ url:'https://zenthorblocks.com/ajaxlose.php',  
+ type:'POST',
+ data:{},
+
+ success:function(data)  
+{  
+	if(data=='NIL'){
+	$('.lose-data').show();
+	 $('.lose-data').html('No data...');
+	 }
+else {
+		$('.lose-data').hide();
+		var obj = $.parseJSON(data);
+		$('.loseSel').each(function(){
+		var res = $(this).data('target');
+		var price = res + 'price';
+		var change = res + 'change';
+		var mkt = res + 'mkt';
+		$(this).children('div').eq(0).find('.x-small').html(obj[mkt]);
+		$(this).children('div').eq(1).html(obj[price]);
+		$(this).children('div').eq(2).html(obj[change]);
+		});
+	
+	}
+	
+ }
+  
+	});
+	}
+   $(function(){
+   $('.no-data').show();
+	$('.no-data').html('Loading...');
+setInterval(function() { checkAll(); }, 1000);
+setInterval(function() { checkNew(); }, 1000);
+setInterval(function() { checkMkt(); }, 1000);
+setInterval(function() { checkGain(); }, 1000);
+setInterval(function() { checkLose(); }, 1000);
+ })
+ </script>
+ 
+  <script>
+   $(function(){
+ $('.allSel').each(function() {
+  $(this).attr('data-search-term', $(this).find('.text').text().toUpperCase());
+});
+$('#cryptoSearch').on('keyup', function() {
+  var isResultFound = false;
+  var searchTerm = $(this).val().toUpperCase();
+  $('.allSel').each(function() {
+  $this = $(this);
+  if(searchTerm.length  == 0){
+	$this.show();
+	 isResultFound = true;
+	}
+    else if ($(this).filter('[data-search-term *= ' + searchTerm + ']').length > 0) {
+      isResultFound = true;
+      $this.show();
+    } else {
+      $this.hide();
+    }
+if(!isResultFound) {
+    $('.no-match').show();
+} else {
+    $('.no-match').hide();
+}
+  });
+});
+})
+ </script> 
+ <script>
+   $(function(){
+ $('.newSel').each(function() {
+  $(this).attr('data-search-term', $(this).find('.text').text().toUpperCase());
+});
+$('#newSearch').on('keyup', function() {
+  var isResultFound = false;
+  var searchTerm = $(this).val().toUpperCase();
+  $('.newSel').each(function() {
+  $this = $(this);
+  if(searchTerm.length  == 0){
+	$this.show();
+	 isResultFound = true;
+	}
+    else if ($(this).filter('[data-search-term *= ' + searchTerm + ']').length > 0) {
+      isResultFound = true;
+      $this.show();
+    } else {
+      $this.hide();
+    }
+if(!isResultFound) {
+    $('.new-match').show();
+} else {
+    $('.new-match').hide();
+}
+  });
+});
+})
+ </script>
+ <script>
+   $(function(){
+ $('.mktSel').each(function() {
+  $(this).attr('data-search-term', $(this).find('.text').text().toUpperCase());
+});
+$('#mktSearch').on('keyup', function() {
+  var isResultFound = false;
+  var searchTerm = $(this).val().toUpperCase();
+  $('.mktSel').each(function() {
+  $this = $(this);
+  if(searchTerm.length  == 0){
+	$this.show();
+	 isResultFound = true;
+	}
+    else if ($(this).filter('[data-search-term *= ' + searchTerm + ']').length > 0) {
+      isResultFound = true;
+      $this.show();
+    } else {
+      $this.hide();
+    }
+if(!isResultFound) {
+    $('.mkt-match').show();
+} else {
+    $('.mkt-match').hide();
+}
+  });
+});
+})
+ </script>  
+ <script>
+   $(function(){
+ $('.gainSel').each(function() {
+  $(this).attr('data-search-term', $(this).find('.text').text().toUpperCase());
+});
+$('#gainSearch').on('keyup', function() {
+  var isResultFound = false;
+  var searchTerm = $(this).val().toUpperCase();
+  $('.gainSel').each(function() {
+  $this = $(this);
+  if(searchTerm.length  == 0){
+	$this.show();
+	 isResultFound = true;
+	}
+    else if ($(this).filter('[data-search-term *= ' + searchTerm + ']').length > 0) {
+      isResultFound = true;
+      $this.show();
+    } else {
+      $this.hide();
+    }
+if(!isResultFound) {
+    $('.gain-match').show();
+} else {
+    $('.gain-match').hide();
+}
+  });
+});
+})
+ </script>  
+ <script>
+   $(function(){
+ $('.loseSel').each(function() {
+  $(this).attr('data-search-term', $(this).find('.text').text().toUpperCase());
+});
+$('#loseSearch').on('keyup', function() {
+  var isResultFound = false;
+  var searchTerm = $(this).val().toUpperCase();
+  $('.loseSel').each(function() {
+  $this = $(this);
+  if(searchTerm.length  == 0){
+	$this.show();
+	 isResultFound = true;
+	}
+    else if ($(this).filter('[data-search-term *= ' + searchTerm + ']').length > 0) {
+      isResultFound = true;
+      $this.show();
+    } else {
+      $this.hide();
+    }
+if(!isResultFound) {
+    $('.lose-match').show();
+} else {
+    $('.lose-match').hide();
+}
+  });
+});
+})
+ </script>  
+
+<div class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+				
+                        <div class="copyright">
+                            <p>&copy; Copyright <script>
+            var CurrentYear = new Date().getFullYear()
+            document.write(CurrentYear)
+        </script>  <a href="{% url 'index' %}">tradovamarkets Inc.</a>. All Rights Reserved.</p>
+		<p><a href="mailto:support@zenthorblocks.com">support@zenthorblocks.com</a>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                        <div class="footer-social">
+						<ul>
+						<li><a href="{% url 'terms' %}">Terms & Conditions</a></li>
+						<li>&bull;</li>
+						<li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
+						</ul>
+						                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+<!-- END FOOTER SECTION --> 
+ <div class="gtranslate_wrapper"></div>
+<script>
+    window.gtranslateSettings = {
+        "default_language": "en",
+        "native_language_names": true,
+        "languages": [
+            "zh-CN", "zh-TW", "en", "es", "pt", "fr", "de", 
+            "it", "ru", "ja", "ar", "hi", "ko", "nl", 
+            "sv", "no", "da", "fi", "pl", "hu", "cs", 
+            "ro", "el", "tr", "bg", "sr", "uk", "he", 
+            "id", "ms", "th", "vi", "tl", "sq", "mk", 
+            "sk", "sl", "hr", "bs", "ka", "hy", "az", 
+            "uz", "mn", "et", "lv", "lt", "tg", "fa", 
+            "ps", "ur", "yi", "am", "ne", "mr", "bn", 
+            "pa", "gu", "ta", "te", "kn", "ml", "si", 
+            "lo", "my", "km", "is", "ga", "cy", "eu", 
+            "ca", "la", "sw"
+        ],
+        "wrapper_selector": ".gtranslate_wrapper",
+        "flag_style": "3d"
+    };
+</script>
+<script src="../../cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+
+ 
+
+    <script src="{% static 'js/global.js' %}"></script>
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+    <script src="{% static 'js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/owl-carousel-init.js' %}"></script>
+
+    <script src="{% static 'js/scrollIt.js' %}"></script>
+    <script src="{% static 'js/scrollit-init.js' %}"></script>
+
+    <script src="{% static 'js/apexcharts.min.js' %}"></script>
+    <script src="{% static 'js/apexchart-init.js' %}"></script>
+
+    <script src="{% static 'js/scripts.js' %}"></script>
+
+<script src="{% static 'js/spop.js' %}"></script> 
+<script src="{% static 'js/notification.js' %}"></script> 
+
+
+<script src="{% static 'js/wa.js' %}" type="text/javascript"></script>                             
+
+             
+
+</body>
+
+ {%  endblock content %}
+</html>
+

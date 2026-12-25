@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+{% load static %}
+{% block content %}
+<html lang="en">
+
+<head>
+    <meta name="google-site-verification" content="">
+
+    <title>Account Overview tradovamarkets</title>
+
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="keywords" content="tradovamarkets, Forex, Fx, Broker, Low spreads, Indices, Commodities, trading, MT4">
+    <meta name="description" content="Trade forex on MT4 or MT5 with a unique subscription model.">
+    <meta name="author" content="tradovamarkets">
+
+    <meta name="twitter:title" content="Home - tradovamarkets">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Material Design Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.png' %}" rel="shortcut icon" type="image/x-icon">
+
+    <!-- Existing stylesheets -->
+    <link rel="stylesheet" href="{% static 'css/datatables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/nice-select.css' %}">
+    <link rel="stylesheet" href="{% static 'css/waves.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/toastr.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/perfect-scrollbar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/wa.css' %}">
+    <link rel="stylesheet" href="{% static 'css/page.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sweetalert2.css' %}">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Existing scripts -->
+    <script src="{% static 'js/jquery-3.js' %}"></script>
+    <script src="{% static 'js/jquery.validate.min.js' %}"></script>
+    <script src="{% static 'js/datatables.js' %}"></script>
+    <script src="{% static 'js/sweetalert2.js' %}"></script>
+    <script src="{% static 'js/waypoints.min.js' %}"></script>
+    <script src="{% static 'js/jquery.counterup.min.js' %}"></script>
+    <script src="{% static 'js/qrcode.min.js' %}"></script>
+
+    <style>
+        .avatar-lg {
+            width: 100px;
+            height: 100px;
+            border-radius: 100%;
+        }
+
+        .avatar-sm {
+            width: 30px;
+            height: 30px;
+            border-radius: 100%;
+        }
+
+        .avatar-md {
+            width: 60px;
+            height: 60px;
+            border-radius: 100%;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Font Awesome */
+        .fa-solid,
+        .fa-regular,
+        .fa-brands {
+            display: inline-block;
+        }
+
+        /* Material Design Icons */
+        .mdi {
+            display: inline-block;
+            line-height: 1;
+        }
+    </style>
+
+
+</head>
+
+<body id="dashboard">
+
+    <div id="preloader">
+        <div class="sk-three-bounce">
+            <div class="sk-child sk-bounce1"></div>
+            <div class="sk-child sk-bounce2"></div>
+            <div class="sk-child sk-bounce3"></div>
+        </div>
+    </div>
+	
+<audio id="timer-beep">
+  <source src="{% static 'images/beep.mp3' %}" type="audio/mpeg" />
+  <source src="{% static 'images/beep.ogg' %}" type="audio/ogg" />
+</audio>
+<div id="notifyContainer" class="notifyContainer animated popDiv hidden">
+<p>Your account type has been changed to <span id="accPop"></span></p>
+</div>
+
+  <div id="t_profit" class="profit animated popDiv hidden">
+<div style="width:68%; padding: 0px 20px;">
+<h6 style="color:#fff">PROFIT</h6>
+<span style="color:#fff">+$<span id="amPro"></span></span>
+</div>
+<div style="width:30%; background:rgba(0,0,0,0.2)" align="center">
+<h6 style="margin-top:20px">
+<span class="fa fa-check" style="font-size:25px; color: #fff"></span>
+</h6>
+<span>&nbsp;</span>
+</div>
+</div>
+
+ <div id="t_loss" class="loss animated popDiv hidden">
+<div style="width:68%; padding: 0px 20px;">
+<h6 style="color:#fff">LOSS</h6>
+<span style="color:#fff">+$<span id="amLoss"></span></span>
+</div>
+<div style="width:30%; background:rgba(0,0,0,0.2)" align="center">
+<h6 style="margin-top:20px">
+<span class="fa fa-check" style="font-size:25px; color: #fff"></span>
+</h6>
+<span>&nbsp;</span>
+</div>
+</div>
+<!--
+<div id="orderComplete" class="orderComplete hidden popDiv">
+<div style="width:68%; padding: 0px 20px; margin:0">
+<h6 id="ordPlaced"></h6>
+<span class="green">{{ request.user.profile.currency }}<b id="amPlaced"></b></span>
+</div>
+<div style="width:30%; background:rgba(0,0,0,0.2);" align="center">
+<h6>&nbsp;</h6>
+<p class="fa fa-check" style="font-size:25px;"></p>
+</div>
+</div>
+-->
+<div id="overlayBg" class="hidden"></div>
+<div id="orderConfirmation" class="orderConfirmation animated hidden" align="center">
+<span class="fa fa-times delete" style="position:absolute; top:10px; right:10px; cursor:pointer" id="closeOrder"></span>
+<h3>Order Confirmation</h3>
+<p>Execute <span id="orderType" style="text-transform:capitalize"></span> order on <span id="assetType"></span></p>
+<br /><br />
+<a class="btn btn-success" id="confirm_btn">Confirm</a>
+</div>
+    <div id="main-wrapper">
+
+        <div class="header dashboard">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <nav class="navbar navbar-expand-lg navbar-light px-0 justify-content-between">
+                            <a class="navbar-brand" href="{% url 'dashboard' %}"><img src="{% static 'img/logo.png' %}" alt="" style="height:30px; width:auto; max-width:none"></a>
+
+                            <div class="header-right d-flex my-2 align-items-center">
+							 <div class="dashboard_log">
+                                    <div class="profile_log dropdown">
+                                        <div class="user" data-toggle="dropdown">
+										               <div class="text-success" id="realAcc">
+              <small>REAL ACCOUNT</small><i class="hideBal fa fa-eye-slash" title="hide balance" style="margin: 0 20px"></i><i class="showBal fa fa-eye hidden" title="show balance" style="margin: 0 20px"></i>
+              <h4>{{ request.user.profile.currency }}<span class="selcount realcount" data-value="    {{ request.user.amount.balance|floatformat:2 }}" data-target="    {{ request.user.amount.balance|floatformat:2 }}">    {{ request.user.amount.balance|floatformat:2 }}</span>  <i class="icon fa fa-angle-down"></i></h4>
+              </div>
+              			   <div class="text-warning hidden" id="practiceAcc2">
+              <small>PRACTICE ACCOUNT</small><i class="hideBal fa fa-eye-slash" title="hide balance" style="margin: 0 20px"></i><i class="showBal fa fa-eye hidden" title="show balance" style="margin: 0 20px"></i>
+              <h4>{{ request.user.profile.currency }}<span class="counterval selcount practicecount" data-count="10000" data-value="10000" data-target="10,000.00">10,000.00</span> <i class="icon fa fa-angle-down"></i></h4>
+              </div>           
+              
+              <div class="text-success hidden" id="realAcc2">
+              <small>REAL ACCOUNT</small><i class="hideBal fa fa-eye-slash" title="hide balance" style="margin: 0 20px"></i><i class="showBal fa fa-eye hidden" title="show balance" style="margin: 0 20px"></i>
+              <h4>{{ request.user.profile.currency }}<span class="selcount realcount" data-value="    {{ request.user.amount.balance|floatformat:2 }}" data-target="    {{ request.user.amount.balance|floatformat:2 }}">    {{ request.user.amount.balance|floatformat:2 }}</span>  <i class="icon fa fa-angle-down"></i></h4>
+              </div>
+                                           
+                                        </div>
+
+                                        <div class="dropdown-menu dropdown-menu-right" style="width:300px">
+										<div class="dropdown-header d-flex align-items-center justify-content-between" style="border-bottom:1px solid">
+                <h6>MY ACCOUNTS</h6>
+				</div>
+                                             <div class="dropdown-body">
+             
+             
+			  
+                                            <div class="user-balance" style="border-bottom:1px solid; margin-top:20px">
+                                                <div class="available">
+                                                    <div class="accountSel" data-value="practice">
+              <span style="font-size:small; font-weight:700" class="text-warning">PRACTICE ACCOUNT</span>
+              <h6>{{ request.user.profile.currency }}<span class="counterval practicecount" data-count="10000">10,000.00</span></h6>
+              <span class="hidden" data-count="10000" data-value="10000" id="practiceBal">10000</span>
+			  <span class="hidden" data-count="10000" data-value="10000" id="practiceBal">10000</span>
+              </div>
+                                                </div>
+                                                <div class="total">
+                                                   <a href="javascript:void(0)" id="topUp" title="Top-up Practice Account" class="btn btn-success"><small>Top-up <i class="fa fa-refresh"></i></small></a>
+                                                </div>
+                                            </div>
+											
+											<div class="user-balance">
+											<div class="available">
+                                               <div class="accountSel" data-value="real">
+              <span style="font-size:small; font-weight:700" class="text-success">REAL ACCOUNT</span>
+              <h6>{{ request.user.profile.currency }}<span class="realcount">    {{ request.user.amount.balance|floatformat:2 }}</span></h6>
+              <span class="hidden" id="realBal">    {{ request.user.amount.balance|floatformat:2 }}</span>
+              </div>
+                                                                                       							</div>
+																												 <div class="total">
+                                             
+                                                   <a href="{% url 'withdraw' %}" title="Withdraw Funds" class="btn btn-danger" style="margin-bottom:10px"><small>Withdraw</i></small></a>
+												   <br>
+                                                   <a href="{% url 'deposit' %}" title="Deposit Funds" class="btn btn-success"><small>Deposit</i></small></a>
+                                                </div>
+                                            </div>
+                                           
+                                         
+                                        </div>
+                                    </div>
+                              </div>
+							   
+			  </div>
+							<!--Switch Btn-->
+   
+                            
+                                <div class="dashboard_log">
+                                    <div class="profile_log dropdown">
+                                        <div class="user" data-toggle="dropdown">
+                                            <span class="thumb"><i class="fa-solid fa-user"></i></span>
+                                            <span class="arrow"><i class="fa-solid fa-angle-down"></i></span>
+                                        </div>
+
+                                        <div class="dropdown-menu dropdown-menu-right" style="width:300px">
+                                            <div class="user-email">
+                                                <div class="user">
+                                                    <span class="thumb"><i class="fa-solid fa-user"></i></span>
+                                                    <div class="user-info">
+                                                        <h6>{{ request.user.first_name }} {{ request.user.last_name }}</h6>
+                                                        <span>{{ request.user.email }}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="user-balance">
+                                                <div class="available">
+                                                    <p>Available</p>
+                                                    <span>{{ request.user.profile.currency }}   {{ request.user.amount.balance|floatformat:2 }}</span>
+                                                </div>
+                                              <div class="total">
+                                                    <p>Total Equity</p>
+                                                    <span>{{ request.user.profile.currency }}   {{ request.user.amount.balance|floatformat:2 }}</span>
+                                                </div>
+                                            </div>
+											<div class="user-balance">
+                                               
+<p>
+    Account Status:&nbsp;
+
+    {% if request.user.amount.status == 'active' %}
+        <span class="message" style="color: green;">Active</span>
+
+    {% elif request.user.amount.status == 'frozen' %}
+        <span class="message" style="color: orange;">Frozen</span>
+
+    {% elif request.user.amount.status == 'deactivated' %}
+        <span class="message" style="color: red;">Deactivated</span>
+    {% endif %}
+</p>
+                                                                                            
+                                            </div>
+                                            <a href="{% url 'account' %}" class="dropdown-item">
+                                                <i class="fa-solid fa-user"></i> Account
+                                            </a>
+                                            <a href="{% url 'account' %}" class="dropdown-item">
+                                                <i class="fa-solid fa-clock-rotate-left"></i> History
+                                            </a>
+                                            <a href="{% url 'settings' %}" class="dropdown-item">
+                                                <i class="fa-solid fa-gear"></i> Settings
+                                            </a>
+											<!--
+                                            <a href="lock.html" class="dropdown-item">
+                                                <i class="fa-solid fa-lock"></i> Lock
+                                            </a>-->
+<form method="POST" action="{% url 'logout' %}" style="margin: 0;">
+    {% csrf_token %}
+    <button type="submit" class="dropdown-item logout"
+            style="border: none; background: none; width: 100%; text-align: left;">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </button>
+</form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="menu">
+                <ul>
+                    <li>
+                        <a href="{% url 'dashboard' %}" data-toggle="tooltip" data-placement="right" title="Trade" class="nav-item navHome">
+                            <span><i class="fa-solid fa-grip" style="font-size:24px;"></i></span>
+                        </a>
+                    </li>
+                   <!-- <li>
+                        <a href="exchange.html" data-toggle="tooltip" data-placement="right" title="Exchange">
+                            <span><i class="fa-solid fa-tumblr-reblog"></i></span>
+                        </a>
+                    </li>-->
+                    <li>
+                        <a href="{% url 'account' %}" data-toggle="tooltip" data-placement="right" title="Account" class="nav-item navAcc">
+                            <span><i class="fa-solid fa-user"></i></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'deposit' %}" data-toggle="tooltip" data-placement="right" title="Deposit" class="nav-item navDep">
+                            <span><i class="fa-solid fa-database"></i></span>
+                        </a>
+                    </li>
+					 <li>
+                        <a href="{% url 'withdraw' %}" data-toggle="tooltip" data-placement="right" title="Withdraw" class="nav-item navWit">
+                            <span><i class="fa-solid fa-download"></i></span>
+                        </a>
+                    </li>
+					<li>
+                        <a href="{% url 'bot' %}" data-toggle="tooltip" data-placement="right" title="Trading Bots" class="nav-item navBot">
+                            <span><i class="fa-solid fa-robot"></i></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'settings' %}" data-toggle="tooltip" data-placement="right" title="Settings" class="nav-item navSett">
+                            <span><i class="fa-solid fa-gear"></i></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+ 
+<script>
+$(function(){
+$('.nav-item').removeClass('active');
+$('.navAcc').addClass('active');				
+})
+</script>
+   <link rel="stylesheet" type="text/css" href="{% static 'css/page.css' %}" />
+<style>
+.mr-3{
+margin-right: 30px;
+}
+</style>
+
+        <div class="page-title dashboard">
+            <div class="container">
+                <div class="row">
+                    <div class="col-6">
+                        <div class="page-title-content">
+                            <p>Welcome Back,
+                                <span> {{ request.user.first_name }} {{ request.user.last_name }}</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <ul class="text-right breadcrumbs list-unstyle">
+                             <li><a href="../"><i class="fa-solid fa-home"></i></a></li>
+                            <li class="active"><a href="">Account</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="card sub-menu">
+                            <div class="card-body active">
+                                <ul class="d-flex show">
+                                    <li class="nav-item active">
+                                        <a href="{% url 'account' %}" class="nav-link active">
+                                            <i class="fa-solid fa-bullseye"></i>
+                                            <span>Overview</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="{% url 'deposit' %}" class="nav-link">
+                                            <i class="fa-solid fa-database"></i>
+                                            <span>Deposit</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="{% url 'withdraw' %}" class="nav-link">
+                                            <i class="fa-solid fa-download"></i>
+                                            <span>Withdraw</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="{% url 'signal' %}" class="nav-link">
+                                            <i class="fa-solid fa-signal"></i>
+                                            <span>Signal</span>
+                                        </a>
+                                    </li>
+									<!--<li class="nav-item">
+                                        <a href="{% url 'swap" class="nav-link">
+                                            <i class="fa-solid fa-swap-horizontal"></i>
+                                            <span>Swap</span>
+                                        </a>
+                                    </li>-->
+									  <li class="nav-item">
+                                        <a href="{% url 'copytrade' %}" class="nav-link">
+                                            <i class="fa-solid fa-laptop"></i>
+                                            <span>Copy Trading</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="{% url 'referrals' %}" class="nav-link">
+                                            <i class="fa-solid fa-diamond"></i>
+                                            <span>Referrals</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 col-md-6">
+                        <div class="card profile_card">
+                            <div class="card-body">
+                                <div class="media">
+{% if request.user.avatar and request.user.avatar.image %}
+    <img class="mr-3 rounded-circle mr-0 mr-sm-3"
+         src="{{ request.user.avatar.image.url }}"
+         width="60" height="60" alt="">
+{% else %}
+    <img class="mr-3 rounded-circle mr-0 mr-sm-3"
+         src="{% static 'images/avatar.png' %}"
+         width="60" height="60" alt="">
+{% endif %}                                    <div class="media-body">
+                                        <span>Hello</span>
+                                        <h4 class="mb-2">{{ request.user.first_name }} {{ request.user.last_name }}</h4>
+                                        <p class="mb-1"> <span><i class="fa fa-phone mr-2 text-primary"></i></span> {{ request.user.profile.phone }}</p>
+                                        <p class="mb-1"> <span><i class="fa fa-envelope mr-2 text-primary"></i></span>
+                                            {{ request.user.email }}                                        </p>
+                                    </div>
+                                </div>
+
+                                <ul class="card-profile__info">
+
+                                   
+                                    <li>
+                                        <h5 class="text-danger mr-4">Last Log:</h5>
+<p>
+    Last Log:
+    {% if request.user.last_login %}
+        {{ request.user.last_login|date:"Y-m-d h:i A" }}
+    {% else %}
+        First Login
+    {% endif %}
+</p>                                      </span>
+                                    </li>
+                                </ul>
+                                
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-xl-6 col-lg-6 col-md-6">
+                        <div class="card acc_balance">
+                            <div class="card-header">
+                                <h4 class="card-title">Wallet</h4>
+                            </div>
+                            <div class="card-body">
+                                
+                                <div class="d-flex justify-content-between my-3">
+								<div>
+								<span>Available</span>
+                                <h3>{{ request.user.profile.currency }}   {{ request.user.amount.balance|floatformat:2 }}</h3>
+
+</div>
+                                    <div>
+                                        <p class="mb-1">Total Equity</p>
+                                        <h4>{{ request.user.profile.currency }}   {{ request.user.amount.balance|floatformat:2 }}</h4>
+                                    </div>
+									
+                                    
+									
+                                </div>
+
+                                
+
+                                <div class="btn-group mb-3">
+                                    <button class="btn btn-success" onclick="location.href='../deposit';">Deposit</button>
+                                    <button class="btn btn-danger" onclick="location.href='../withdraw';">Withdraw</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-12">
+                        <div class="row">
+                            <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+							                                <div class="card text-center pt-2">
+                                    <div class="card-body">
+                                        <p class="mb-1">Total Deposits</p>
+                                        <h4>$0.00</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                                <div class="card text-center pt-2">
+                                    <div class="card-body">
+                                        <p class="mb-1">Total Withdrawals</p>
+                                        <h4>${{ total_withdrawals|floatformat:2 }}</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                                <div class="card text-center pt-2">
+                                    <div class="card-body">
+                                        <p class="mb-1">Open Positions</p>
+                                        <h4>$0.00</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
+                                <div class="card text-center pt-2">
+                                    <div class="card-body">
+                                        <p class="mb-1">Total Orders</p>
+                                        <h4>$0.00</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+<div class="col-xl-12">
+    <div class="card" id="history">
+
+        <div class="card-header">
+            <h4 class="card-title">Transactions History</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="transaction-table table-responsive">
+
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Method</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for transaction in transactions %}
+
+                        <tr>
+                            <td>
+                                {{ transaction.reference }}
+                            </td>
+
+                            <td>
+                                {{ transaction.method }}
+                            </td>
+
+                            <td>
+                                {{ request.user.profile.currency }}{{ transaction.amount|floatformat:2 }}
+                            </td>
+
+                            <td>
+                                {% if transaction.status == 'Completed' %}
+                                    <span class="badge bg-success">
+                                        Completed
+                                    </span>
+
+                                {% elif transaction.status == 'Rejected' %}
+                                    <span class="badge bg-danger">
+                                        Rejected
+                                    </span>
+
+                                {% elif transaction.status == 'Processing' %}
+                                    <span class="badge bg-info">
+                                        Processing
+                                    </span>
+
+                                {% else %}
+                                    <span class="badge bg-warning">
+                                        Pending
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="4" class="text-center">
+                                No transaction history found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- Pagination -->
+
+            {% if page_obj.has_other_pages %}
+
+            <div class="pagination__wrapper text-center"
+                 style="margin-top:20px">
+
+                <ul class="pagination justify-content-center">
+
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?page={{ page_obj.previous_page_number }}#history">
+                            Previous
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% for num in page_obj.paginator.page_range %}
+
+                    <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                        <a class="page-link"
+                           href="?page={{ num }}#history">
+                            {{ num }}
+                        </a>
+                    </li>
+
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?page={{ page_obj.next_page_number }}#history">
+                            Next
+                        </a>
+                    </li>
+                    {% endif %}
+
+                </ul>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="footer dashboard">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-8 col-12">
+                        <div class="copyright">
+                            <p>&copy; Copyright
+                                <script>
+                                    var CurrentYear = new Date().getFullYear()
+                                    document.write(CurrentYear)
+                                </script> tradovamarkets Inc.. All Rights Reserved.
+                            </p>
+                        </div>
+                    </div>
+					                 </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="{% static 'js/global.js' %}"></script>
+
+    <script src="{% static 'js/amcharts.js' %}"></script>
+    <script src="{% static 'js/serial.js' %}"></script>
+    <script src="{% static 'js/dataloader.min.js' %}"></script>
+
+    <script src="{% static 'js/amchart-init.js' %}"></script>
+
+    <script src="{% static 'js/toastr.min.js' %}"></script>
+    <!--<script src="{% static 'js/toastr-init.js' %}"></script>-->
+
+    <script src="{% static 'js/circle-progress.min.js' %}"></script>
+    <script src="{% static 'js/circle-progress-init.js' %}"></script>
+
+
+  
+	 <!--  flot-chart js -->
+    <script src="{% static 'js/perfect-scrollbar.min.js' %}"></script>
+    <script src="{% static 'js/apexchart-init.js' %}"></script>
+
+
+ 
+
+<!-- Smartsupp Live Chat script -->
+<script type="text/javascript">
+var _smartsupp = _smartsupp || {};
+_smartsupp.key = '24c9c6d5e3d75bd453fd4c536d0bfb42f03bda0d';
+window.smartsupp||(function(d) {
+  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+  c.type='text/javascript';c.charset='utf-8';c.async=true;
+  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+})(document);
+</script>
+<noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+
+    <script src="{% static 'js/dashboard.js' %}"></script>
+    <script src="{% static 'js/scripts.js' %}"></script>
+    <script src="{% static 'js/settings.js' %}"></script>
+    <script src="{% static 'js/quixnav-init.js' %}"></script>
+    <script src="{% static 'js/styleSwitcher.js' %}"></script>
+    
+  
+<script>
+
+  // change theme
+   function setTheme(themeName) {
+    localStorage.setItem('body_theme', themeName);
+}
+
+function toggleTheme() {
+	
+    if (localStorage.getItem('body_theme') === 'dark') {
+		$('.switch-box').find('input').removeAttr('checked');
+			
+      $('header').attr('class', 'light-bb');
+      $('body').attr('class', 'light');
+       $('.navbar-brand img').attr('src', '{% static 'img/logo.png');
+	   $('#darkTV').addClass('hidden');
+	  $('#lightTV').removeClass('hidden');
+	   $('#darkNews').addClass('hidden');
+	  $('#lightNews').removeClass('hidden');
+	  $('.text-white').attr('style', 'color:black !important');
+	  setTheme('light');
+    } 
+	else {
+        	
+		 $('.switch-box').find('input').attr('checked', 'checked');
+      $('header').attr('class', 'dark-bb');
+      $('body').attr('class', 'dark');
+       $('.navbar-brand img').attr('src', '{% static 'img/logo.png');
+	   $('#lightTV').addClass('hidden');
+	  $('#darkTV').removeClass('hidden');
+	   $('#lightNews').addClass('hidden');
+	  $('#darkNews').removeClass('hidden');
+	  $('.text-white').attr('style', 'color:white !important');
+	  setTheme('dark');
+    }
+}
+
+   $(function () {
+    if (localStorage.getItem('body_theme') === 'dark') {
+     	
+			 $('.switch-box').find('input').attr('checked', 'checked');
+      $('header').attr('class', 'dark-bb');
+      $('body').attr('class', 'dark');
+      $('.navbar-brand img').attr('src', '{% static 'img/logo.png');
+	   $('#lightTV').addClass('hidden');
+	  $('#darkTV').removeClass('hidden');
+	    $('#lightNews').addClass('hidden');
+	  $('#darkNews').removeClass('hidden');
+	    $('.text-white').attr('style', 'color:white !important');
+		  setTheme('dark');
+    } else {
+      
+     	$('.switch-box').find('input').removeAttr('checked');
+			
+      $('header').attr('class', 'light-bb');
+      $('body').attr('class', 'light');
+       $('.navbar-brand img').attr('src', '{% static 'img/logo.png');
+	   $('#darkTV').addClass('hidden');
+	  $('#lightTV').removeClass('hidden');
+	   $('#darkNews').addClass('hidden');
+	  $('#lightNews').removeClass('hidden');
+	  $('.text-white').attr('style', 'color:black !important');
+	    setTheme('light');
+    }
+});
+ 
+  </script>
+ <!--
+  <script>
+    $('tbody, .market-news ul').mCustomScrollbar({
+      theme: 'minimal',
+    });
+  </script>
+  -->
+   <script>
+	   $('.hideBal').on('click',function(e){
+		  e.stopPropagation();
+		   $('.selcount').html('******');
+		   $('.hideBal').addClass('hidden');
+		   $('.showBal').removeClass('hidden');
+	   })
+	   $('.showBal').on('click',function(e){
+		   e.stopPropagation();
+		   $('.selcount').each(function() {
+			  
+              $(this).html($(this).attr('data-target'));
+        });
+		 
+		   $('.showBal').addClass('hidden');
+		   $('.hideBal').removeClass('hidden');
+	   })
+	   </script> 
+  <script>
+  function makeTimer(timer) {
+	
+	//		var endTime = new Date("29 April 2018 9:56:00 GMT+01:00");	
+		//var endTime = new Date("10 November 2021 16:56:00 GMT+05:00");			
+			//endTime = (Date.parse(endTime) / 1000);
+		$('.timeLeft').each(function(){
+			$this = $(this);
+			var timer = $this.data('value');
+			var endTime = timer;
+			var now = new Date();
+			now = (Date.parse(now) / 1000);
+			if(now == endTime){
+				$this.html("<span class='warning'>" + 0 + "d : " + 0 + "h : " + 0 + "m : " + 0 + "s</span>");
+				var trade_id = $this.data('id');
+				var acctype = $this.data('role');
+				var amount = $this.data('target');
+				var returns = $this.data('tab');
+				var userid = '8829545';
+				 var dataString = "userid=" + userid + "&id=" + trade_id + "&acctype=" + acctype;
+	
+						$.ajax({  
+ url:"{% url 'end-trade.php?userid=" + userid + "&id=" + trade_id + "&acctype=" + acctype, 
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{ 
+if(data=='NIL'){
+	 
+	 } 
+else{
+	document.getElementById('timer-beep').play();
+	if(data == 'profit'){
+	if(acctype == 'practice'){
+		var practice = parseFloat($('#practiceBal').html());
+		var bal = practice + returns;
+		$('#practiceBal').html(bal);
+		var $this = $('.practicecount');
+		$('#practiceHist').load(location.href + ' .practiceHist');
+			
+	}
+	else{
+		var real = parseFloat($('#realBal').html());
+		var bal = real + returns;
+		$('#realBal').html(bal);
+		var $this = $('.realcount');
+		$('#realHist').load(location.href + ' .realHist');
+			
+	}
+		
+		
+		$('#t_profit').removeClass('hidden');
+		$('#t_profit').fadeIn(30, function(){
+			
+		$('#amPro').html(returns);
+		});
+		setTimeout(
+		function(){
+			$('#t_profit').fadeOut();
+		}, 5000);
+		
+        countTo = bal;
+      $({
+        countNum: $this.text()
+      }).animate({
+          countNum: countTo
+        },
+
+        {
+
+          duration: 2000,
+          easing: 'swing',
+          step: function() {
+            $this.text(Math.floor(this.countNum).toFixed(2));
+          },
+          complete: function() {
+            $this.text(((this.countNum)).toLocaleString(undefined,
+			{
+				maximumFractionDigits: 4,
+				minimumFractionDigits: 2
+			}
+			));
+            //alert('finished');
+			window.location.href="";
+          }
+
+        });
+	}
+	else if(data == 'loss'){
+			if(acctype == 'practice'){
+		$('#practiceHist').load(location.href + ' .practiceHist');
+			
+	}
+	else{
+		
+		$('#realHist').load(location.href + ' .realHist');
+			
+	}
+		
+		$('#t_loss').removeClass('hidden');
+		$('#t_loss').fadeIn(30, function(){
+			
+		$('#amLoss').html('0.00');
+		});
+		setTimeout(
+		function(){
+			$('#t_loss').fadeOut();
+			window.location.href="";
+		}, 5000);
+	}
+	
+}
+
+	
+ }
+
+	});
+				
+			}
+			else if(endTime == '' || now > endTime){
+				$this.html("<span class='delete'>" + 0 + "d : " + 0 + "h : " + 0 + "m : " + 0 + "s</span>");
+			}
+			else{
+			var timeLeft = endTime - now;
+		
+			var days = Math.floor(timeLeft / 86400); 
+			var hours = Math.floor((timeLeft - (days * 86400)) / 3600);
+			var minutes = Math.floor((timeLeft - (days * 86400) - (hours * 3600 )) / 60);
+			var seconds = Math.floor((timeLeft - (days * 86400) - (hours * 3600) - (minutes * 60)));
+  
+			//if (hours < "10") { hours = "0" + hours; }
+			//if (minutes < "10") { minutes = "0" + minutes; }
+			//if (seconds < "10") { seconds = "0" + seconds; }
+			
+	$this.html("<span class='view'>" + days + "d : " + hours + "h : " + minutes + "m : " + seconds + "s</span>");
+			}
+		})
+	//return days + "d : " + hours + "h : " + minutes + "m : " + seconds + "s";
+
+	}
+
+	setInterval(function() { makeTimer(); }, 1000);
+	setInterval(function() { 
+	$('#practiceHist').load(location.href + ' .practiceHist');
+	$('#realHist').load(location.href + ' .realHist');
+	}, 60000);
+  </script>
+ <script>
+ $(function(){
+	$('#closeOrder').click(function(){
+		$('#orderConfirmation').fadeOut(30);
+		$('#overlayBg').addClass('hidden');
+	});
+	
+	$('#orderComplete').click(function(){
+		$(this).fadeOut();
+	});
+	$('#t_profit').click(function(){
+		$(this).fadeOut();
+	});
+	$('#t_loss').click(function(){
+		$(this).fadeOut();
+	});
+	
+	$('.order-btn').click(function(e){
+		e.preventDefault();
+		
+		var type = $(this).data('value');
+		var amount = parseFloat($('#trade_amount').val());
+		var ass = $('.trade_asset').find('option:selected').html();
+		var acctype = $('#acc_type').val();
+		
+		if(acctype == 'practice'){
+		var bal = parseFloat($('#practiceBal').html());
+		}
+		else{
+			var bal = parseFloat($('#realBal').html());
+		}
+		if(amount > bal){
+			alert('Amount entered is more than the balance in your trading account');	
+		} 
+		else if(amount > 0){
+			$('#orderConfirmation').removeClass('hidden');
+			$('#orderConfirmation').fadeIn(30, function(){
+				$('#overlayBg').removeClass('hidden');
+				$('#orderType').html(type);
+				$('#assetType').html(ass);
+				$('#trade_type').val(type);
+				
+			})
+		}
+		 
+	});
+$('#confirm_btn').on('click',function(){
+	 $('#orderConfirmation').fadeOut(30);
+		$('#overlayBg').addClass('hidden');
+	 var am = parseFloat($('#trade_amount').val());
+	 var catid = $('.trade_options').find('option:selected').data('value');
+	 var asset = $('.trade_asset').find('option:selected').html();
+	 var type = $('#trade_type').val();
+	 var trade_time = $('.trade-timer').val();
+	 var userid = '8829545';
+	 var acctype = $('#acc_type').val();
+	 
+	 var dataString = "userid=" + userid + "&type=" + type + "&time=" + trade_time + "&asset=" + asset + "&catid=" + catid + "&amount=" + am + "&acctype=" + acctype;
+	
+						$.ajax({  
+ url:"{% url 'add-trade.php?userid=" + userid + "&type=" + type + "&time=" + trade_time + "&asset=" + asset + "&catid=" + catid + "&amount=" + am + "&acctype=" + acctype,  
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{  
+if(data=='done'){
+	
+	if(acctype == 'practice'){
+		var practice = parseFloat($('#practiceBal').html());
+		var bal = practice - am;
+		$('#practiceBal').html(bal);
+		var $this = $('.practicecount');
+		$('#practiceHist').load(location.href + ' .practiceHist');
+		scrollTarget('#practiceHist');
+			
+	}
+	else{
+		var real = parseFloat($('#realBal').html());
+		var bal = real - am;
+		$('#realBal').html(bal);
+		var $this = $('.realcount');
+		$('#realHist').load(location.href + ' .realHist');
+		scrollTarget('#realHist');
+			
+	}
+		
+					
+$(function(){
+toastr.success("Order on " + asset + " has been placed for $" + am, "Order Placed!", {
+        // timeOut: 500000,
+        closeButton: !0,
+        debug: !1,
+        newestOnTop: !0,
+        progressBar: !0,
+        positionClass: "toast-top-right demo_rtl_class",
+        preventDuplicates: !0,
+        onclick: null,
+        showDuration: "300",
+        hideDuration: "1000",
+        extendedTimeOut: "1000",
+        showEasing: "swing",
+        hideEasing: "linear",
+        showMethod: "fadeIn",
+        hideMethod: "fadeOut",
+        tapToDismiss: !1,
+        closeHtml: '<div class="circle_progress"></div><span class="progress_count"></span> <i class="la fa fa-times"></i>'
+    });
+});
+
+		/*
+		$('#orderComplete').removeClass('hidden');
+		$('#orderComplete').fadeIn(30, function(){
+			$('#ordPlaced').html(asset);
+		$('#amPlaced').html(am);
+		});
+		
+		setTimeout(
+		function(){
+			$('#orderComplete').fadeOut();
+		}, 5000);
+		*/
+		
+        countTo = bal;
+      $({
+        countNum: $this.text()
+      }).animate({
+          countNum: countTo
+        },
+
+        {
+
+          duration: 2000,
+          easing: 'swing',
+          step: function() {
+            $this.text(Math.floor(this.countNum).toFixed(2));
+          },
+          complete: function() {
+            $this.text(((this.countNum)).toLocaleString(undefined,
+			{
+				maximumFractionDigits: 4,
+				minimumFractionDigits: 2
+			}
+			));
+            //alert('finished');
+          }
+
+        });
+   
+	
+}
+else if(data=='BAL'){
+	  alert('Amount entered is more than the balance in your trading account');
+	 }
+	else if(data=='NIL'){
+	  alert("Failed to submit trade, please try again later");
+	 }
+	
+ }
+
+	});
+	
+});
+ })
+ </script>
+ 
+ <script>
+ $(function(){
+	$('.marg').click(function(){
+		$('.marg').removeClass('active');
+		$(this).addClass('active');
+	  });
+	
+	 $('#trade_amount').on('keyup', function(){
+		 var amount = parseFloat($(this).val());
+		 var percent = parseFloat($('.trade_options').find('option:selected').data('role'));
+		 var comm = parseFloat($('.trade_options').find('option:selected').data('target'));
+		 var profit = amount + ((amount * percent)/100);
+		 var fee = (amount * comm)/100;
+		 $('#trade_profit').html(profit.toFixed(2));
+		  $('#trade_fee').html(fee.toFixed(2));
+		  $('.buyCost').html(amount.toFixed(2));
+		    $('.sellCost').html(amount.toFixed(2));
+	 });
+	 
+ $('#topUp').on('click',function(e){
+ e.stopPropagation();
+	 var userid = '8829545';
+	 var dataString = "top=" + userid;
+						$.ajax({  
+ url:'https://zenthorblocks.com/dashboard/top-up.php?top=' + userid,  
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{  
+if(data=='done'){
+	$('#practiceBal').html(10000);
+	 $('.counterval').each(function() {
+      var $this = $(this),
+        countTo = $this.attr('data-count');
+      $({
+        countNum: $this.text()
+      }).animate({
+          countNum: countTo
+        },
+
+        {
+
+          duration: 2000,
+          easing: 'swing',
+          step: function() {
+            $this.text(Math.floor(this.countNum).toFixed(2));
+          },
+          complete: function() {
+            $this.text(((this.countNum)).toLocaleString(undefined,
+			{
+				maximumFractionDigits: 4,
+				minimumFractionDigits: 2
+			}
+			));
+            //alert('finished');
+          }
+
+        });
+    });
+	
+}
+else if(data=='NIL'){
+	  alert("Failed to top-up practice account, please try again later");
+	 }
+	
+ }
+
+	});
+	
+   
+
+});
+
+ $('.accountSel').on('click',function(){
+	 $('#notifyContainer').addClass('hidden');
+	 var type = $(this).data('value');
+	 var userid = '8829545';
+	 var dataString = "switch=" + userid + "&type=" + type;
+						$.ajax({  
+ url:'https://zenthorblocks.com/dashboard/switch.php?"switch=' + userid + '&type=' + type,  
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{  
+if(data=='done'){
+	
+	if(type == 'practice'){
+		$('#realAcc').addClass('hidden');	
+		$('#realAcc2').addClass('hidden');
+		$('#practiceAcc').addClass('hidden');
+		$('#practiceAcc2').removeClass('hidden');	
+		var $this = $('#practiceAcc2').find('.selcount');
+		var accPop = '<span class="text-warning">Practice</span>'; 
+		$('#realHist').addClass('hidden');
+		$('#practiceHist').removeClass('hidden');
+	}
+	else{
+		
+		$('#practiceAcc').addClass('hidden');
+		$('#practiceAcc2').addClass('hidden');
+			$('#realAcc').addClass('hidden');	
+		$('#realAcc2').removeClass('hidden');
+		var $this = $('#realAcc2').find('.selcount');	
+		var accPop = '<span class="text-success">Real</span>';
+		$('#practiceHist').addClass('hidden');
+		$('#realHist').removeClass('hidden');
+	}
+		$('#acc_type').val(type);
+		$('#notifyContainer').removeClass('hidden');
+		$('#accPop').html(accPop);
+		setTimeout(
+		function(){
+			$('#notifyContainer').addClass('hidden');
+		}, 2000);
+		
+        countTo = $this.attr('data-value');
+      $({
+        countNum: $this.text()
+      }).animate({
+          countNum: countTo
+        },
+
+        {
+
+          duration: 2000,
+          easing: 'swing',
+          step: function() {
+            $this.text(Math.floor(this.countNum).toFixed(2));
+          },
+          complete: function() {
+            $this.text(((this.countNum)).toLocaleString(undefined,
+			{
+				maximumFractionDigits: 4,
+				minimumFractionDigits: 2
+			}
+			));
+            //alert('finished');
+          }
+
+        });
+   
+	$('.showBal').addClass('hidden');
+		   $('.hideBal').removeClass('hidden');
+}
+else if(data=='NIL'){
+	  alert("Failed to switch trading account, please try again later");
+	 }
+	
+ }
+
+	});
+	
+   
+
+});
+
+$('.trade_options').on('change',function(){
+	$this = $(this);
+	$this.closest('form').find("input[name=trade_amount]").val("");
+	$('#trade_percent').html($this.find('option:selected').data('role') + "%");
+	$('#trade_profit').html(0);
+	$('#trade_fee').html(0);
+	 var catname = $this.val();
+	 var catid = $this.find('option:selected').data('value');
+	 var dataString = "catid=" + catid;
+						$.ajax({  
+ url:'https://zenthorblocks.com/dashboard/get_assets.php?catid=' + catid,  
+ type:'POST',
+ data:dataString,
+
+ success:function(data)  
+{  
+if(data=='NIL'){
+	  alert("Failed to get assets, please try again later");
+	 }
+else {
+		
+		var obj=$.parseJSON(data);
+		$this.closest('form').find('.trade_asset').html(obj.res);
+		chart_m(obj.tar);
+		
+	}
+	
+ }
+
+	});
+	
+   
+
+});
+ })
+ </script>
+
+ <script>
+
+$('.trade_asset').on('change', function(){
+	chart_m($(this).find('option:selected').data('target'));
+})
+  function chart_m(e){
+      document.getElementById("tradingview_e8053").innerHTML = ""; 
+      var script = document.createElement("script"); 
+          
+          script.text = 'new TradingView.widget('+
+            '{' + 
+            '"width": "100%",' +
+			'"height": 565,' +
+            '"symbol": "' + e + '",' + 
+            '"interval": "1",'+ 
+            '"timezone": "Etc/UTC",'+
+            '"theme": "Dark",'+
+            '"style": "1",'+
+            '"toolbar_bg": "#f1f3f6",'+
+            '"enable_publishing": false,'+
+            '"withdateranges": true,'+
+            '"hide_side_toolbar": false,'+
+            '"allow_symbol_change": true,'+
+			'"show_popup_button": true,'+
+			  '"popup_width": "1000",'+
+               '"popup_height": "650",'+
+            '"container_id": "tradingview_e8053",'+
+            '"locale": "en"' +
+          '}'+
+          ');' 
+          document.getElementById("tradingview_e8053").appendChild(script);
+		  document.getElementById("tradingview_f72df").innerHTML = ""; 
+      var script2 = document.createElement("script"); 
+          
+          script2.text = 'new TradingView.widget('+
+            '{' + 
+            '"width": "100%",' +
+			'"height": 565,' +
+            '"symbol": "' + e + '",' + 
+            '"interval": "1",'+ 
+            '"timezone": "Etc/UTC",'+
+            '"theme": "Light",'+
+            '"style": "1",'+
+            '"toolbar_bg": "#f1f3f6",'+
+            '"enable_publishing": false,'+
+            '"withdateranges": true,'+
+            '"hide_side_toolbar": false,'+
+            '"allow_symbol_change": true,'+
+			'"show_popup_button": true,'+
+			  '"popup_width": "1000",'+
+               '"popup_height": "650",'+
+            '"container_id": "tradingview_f72df",'+
+            '"locale": "en"' +
+          '}'+
+          ');' 
+          document.getElementById("tradingview_f72df").appendChild(script2);
+        
+          console.log(script);
+		  console.log(script2);
+          }
+</script>
+
+
+<script type="text/javascript">
+var tday=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var tmonth=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+
+function GetClock(){
+var tzOffset = +0;//set this to the number of hours offset from UTC
+
+var d=new Date();
+var dx=d.toGMTString();
+dx=dx.substr(0,dx.length -3);
+d.setTime(Date.parse(dx))
+d.setHours(d.getHours()+tzOffset);
+var nday=d.getDay(),nmonth=d.getMonth(),ndate=d.getDate(),nyear=d.getFullYear();
+var nhour=d.getHours(),nmin=d.getMinutes(),nsec=d.getSeconds(),ap;
+
+if(nhour==0){ap=" AM";nhour=12;}
+else if(nhour<12){ap=" AM";}
+else if(nhour==12){ap=" PM";}
+else if(nhour>12){ap=" PM";nhour-=12;}
+
+if(nmin<=9) nmin="0"+nmin;
+if(nsec<=9) nsec="0"+nsec;
+
+var clocktext=ndate+" "+tmonth[nmonth]+" "+nhour+":"+nmin+":"+nsec+ap+"";
+document.getElementById('clockbox').innerHTML=clocktext;
+}
+
+GetClock();
+setInterval(GetClock,1000);
+</script>
+
+
+
+   <div class="gtranslate_wrapper"></div>
+<script>
+    window.gtranslateSettings = {
+        "default_language": "en",
+        "native_language_names": true,
+        "languages": [
+            "zh-CN", "zh-TW", "en", "es", "pt", "fr", "de", 
+            "it", "ru", "ja", "ar", "hi", "ko", "nl", 
+            "sv", "no", "da", "fi", "pl", "hu", "cs", 
+            "ro", "el", "tr", "bg", "sr", "uk", "he", 
+            "id", "ms", "th", "vi", "tl", "sq", "mk", 
+            "sk", "sl", "hr", "bs", "ka", "hy", "az", 
+            "uz", "mn", "et", "lv", "lt", "tg", "fa", 
+            "ps", "ur", "yi", "am", "ne", "mr", "bn", 
+            "pa", "gu", "ta", "te", "kn", "ml", "si", 
+            "lo", "my", "km", "is", "ga", "cy", "eu", 
+            "ca", "la", "sw"
+        ],
+        "wrapper_selector": ".gtranslate_wrapper",
+        "flag_style": "3d"
+    };
+</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+   
+<script src="{% static 'js/wa.js' %}" type="text/javascript"></script>
+<!-- Smartsupp Live Chat script -->
+<script type="text/javascript">
+var _smartsupp = _smartsupp || {};
+_smartsupp.key = '24c9c6d5e3d75bd453fd4c536d0bfb42f03bda0d';
+window.smartsupp||(function(d) {
+  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+  c.type='text/javascript';c.charset='utf-8';c.async=true;
+  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+})(document);
+</script>
+<noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+
+</body>
+ {%  endblock content %}
+
+</html>
